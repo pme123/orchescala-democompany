@@ -9,7 +9,7 @@
   "status": "draft",
   "description": "",
   "createdAt": "2026-10-06",
-  "updatedAt": "2026-10-22T16:48:39+02:00",
+  "updatedAt": "2026-11-11T14:47:56+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
@@ -50,7 +50,15 @@
               "id": "OutputmockedEndEvent",
               "kind": "end",
               "name": "output-mocked",
-              "status": "implemented"
+              "status": "implemented",
+              "patterns": [
+                {
+                  "id": "process-status",
+                  "params": {
+                    "processStatus": "output-mocked"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -60,7 +68,7 @@
       "id": "SendVerificationEmailTask",
       "kind": "service",
       "name": "E-Mail-Bestätigung senden",
-      "status": "implemented",
+      "status": "changed",
       "topic": "democompany-services-smtpV1-SendMail",
       "inputs": [
         {
@@ -274,7 +282,15 @@
                               "id": "SucceededEndEvent",
                               "kind": "end",
                               "name": "gebucht",
-                              "status": "implemented"
+                              "status": "implemented",
+                              "patterns": [
+                                {
+                                  "id": "process-status",
+                                  "params": {
+                                    "processStatus": "succeeded"
+                                  }
+                                }
+                              ]
                             }
                           ]
                         },
@@ -326,7 +342,15 @@
                               "id": "DeclinedEndEvent",
                               "kind": "end",
                               "name": "abgelehnt",
-                              "status": "implemented"
+                              "status": "implemented",
+                              "patterns": [
+                                {
+                                  "id": "process-status",
+                                  "params": {
+                                    "processStatus": "declined"
+                                  }
+                                }
+                              ]
                             }
                           ]
                         }
@@ -380,7 +404,15 @@
               "id": "NotVerifiedEndEvent",
               "kind": "end",
               "name": "nicht bestätigt",
-              "status": "implemented"
+              "status": "implemented",
+              "patterns": [
+                {
+                  "id": "process-status",
+                  "params": {
+                    "processStatus": "notVerified"
+                  }
+                }
+              ]
             }
           ]
         }
@@ -671,7 +703,7 @@
           "example": "\"0b1c9a4e-7a43-4f0e-9d39-3a3f6c2d8e11\""
         }
       ],
-      "description": "Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest: nach dem Opt-in läuft sie nicht mehr ab, bis der Berater entschieden hat."
+      "description": "Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest."
     },
     {
       "id": "t-2e07e7889c",
@@ -702,7 +734,7 @@
           "optional": true
         }
       ],
-      "description": "Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest: nach dem Opt-in läuft sie nicht mehr ab, bis der Berater entschieden hat."
+      "description": "Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest."
     },
     {
       "id": "t-64410ae9f8",
@@ -1096,7 +1128,7 @@
       "status": "draft",
       "inTypeId": "t-828ea31ba0",
       "outTypeId": "t-2e07e7889c",
-      "descr": "Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest: nach dem Opt-in läuft sie nicht mehr ab, bis der Berater entschieden hat."
+      "descr": "Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest."
     },
     {
       "id": "ia-0d7ee084dc",

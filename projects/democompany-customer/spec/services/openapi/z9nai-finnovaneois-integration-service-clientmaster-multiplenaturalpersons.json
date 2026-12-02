@@ -1,0 +1,1526 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Integration Service ClientMaster - MultipleNaturalPersons",
+        "description": "Package: finnova.api.client_master.multiple_natural_persons",
+        "version": "261013",
+        "license": {
+            "name": "Copyright Finnova AG Bankware",
+            "url": "https://www.finnova.com"
+        }
+    },
+    "tags": [
+        {
+            "name": "MultipleNaturalPersons"
+        }
+    ],
+    "consumes": [
+        "application/json"
+    ],
+    "produces": [
+        "application/json"
+    ],
+    "paths": {
+        "/api/ClientMaster/v1/MultipleNaturalPersons/ConstructMultipleNaturalPerson2": {
+            "get": {
+                "summary": "This function delivers a two-person master record with filled default values\n \n@since 7.2024",
+                "description": "source: F_ConstructMehrerePersonen_2 returns return OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2",
+                "operationId": "MultipleNaturalPersons_ConstructMultipleNaturalPerson2",
+                "responses": {
+                    "200": {
+                        "description": "A successful response.",
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsConstructMultipleNaturalPerson2Response"
+                        }
+                    },
+                    "default": {
+                        "description": "An unexpected error response.",
+                        "schema": {
+                            "$ref": "#/definitions/rpcStatus"
+                        }
+                    }
+                },
+                "tags": [
+                    "MultipleNaturalPersons"
+                ]
+            }
+        },
+        "/api/ClientMaster/v1/MultipleNaturalPersons/CreateClientDoubleImport1": {
+            "post": {
+                "summary": "Creates a two-person master record from two existing individual master records.",
+                "description": "The interface may only be used with enabled legal form and role concept (ClientParametrisation2.isRurEnabled). Otherwise, an error message is output.\n\nThe parameter CreateClientDoubleImport1.clientStatusCode is ignored if the CLC (client lifecycle) concept is enabled (ClientParametrisation2.isClcEnabled). Otherwise, the parameter needs to be set.\n\nThe legal status and the characteristic must be compatible with the main client type ClientMainType1.MULTIPLE_NATURAL_PERSONS.\n\nThe new naming law has been set for the two-person master record if at least one of the two individual master records has set the new naming law.\nIn this case, the options 'Last name before marriage' for wife and 'Wife's last name placed in front' for husband are disabled.\nIf neither of the two individual master records has set the new naming law, the following rule applies:\n- If the husband, irrespective of whether he is a main person or a partner, has placed the wife's last name in front, 'Last name before marriage' is also set for the woman.\n- If 'Last name before marriage' has only been set for the wife, this is taken over as such for the two-person master record \u2013 irrespective of whether the wife is the main person or the partner.\nThe behaviour regarding the new naming law or wife's last name placed in front and last name before marriage placed in front can be overridden with the parameter CreateClientDoubleImport1.isNewNamingLaw:\n1 = The new naming law has not been enabled and no last name is placed in front\n2 = New naming law applies for the two-person master record\n3 = Wife's last name is placed in front of the husband and therefore wife's last name before marriage is also placed in front\n4 = Last name before marriage is only placed in front for the wife\n\nIf this parameter is not set, the logic described above applies and the information is taken over from the individual masters.\nIf data inheritance has been enabled (ClientParametrisation2.isDataInheritanceEnabled):\n- The naming law and marital status of two-person and individual master records must match in the case of married couples.\n- The marital status of two-person and individual master records must match in the case of registered partnerships.\n\nIn the two-person master record, the marital status is set to the correct marital status of a married couple or registered partnership for both partners.\nThe marital status in the imported individual master record can differ from this. In this case, a message is output.\n\nThe parameter CreateClientDoubleImport1.martimonialPropertyRegimeCode can be used to determine a matrimonial property regime for a married couple or registered partnership.\nIn the case of other two-person master records, the parameter is ignored or if it is not filled, the matrimonial property regimes of the individual master records are taken over.\nThe message regarding differing matrimonial property regimes in the individual master records is also returned if the matrimonial property regime is provided.\nThe following applies to the matrimonial property regime: The matrimonial property regime of the main person is taken over for the partner in the two-person master record.\n\nIf a domicile address is also specified, this is always used for the two-person master record.\nIrrespective of the address type of the address provided, this is configured as the domicile address on the two-person master record.\nOnly if no domicile address is provided, it can be decided via the parameter CreateClientDoubleImport1.isAddressFromPartner whether the domicile address of the main person or partner should be imported.\nAn address of another address type cannot be imported from an individual master record as a domicile address for the two-person master record.\n\nThe attribute MultipleNaturalPersonIdentification1.messages in the returned structure can contain the following messages:\nMultipleNaturalPersonMessage1.messageType= NotificationType1.INFO, MultipleNaturalPersonMessage1.messageGroup ='EVENT', MultipleNaturalPersonMessage1.messageId ='PEP_CHECK' means that an event occurred during PEP check. Data is still saved.\nMultipleNaturalPersonMessage1.messageType= NotificationType1.WARNING, MultipleNaturalPersonMessage1.messageGroup='INCONSISTENCY', MultipleNaturalPersonMessage1.messageId ='CIVIL_STATUS' means that in the case of a married couple or registered partnership, the marital status of both partners is not the same.\nMultipleNaturalPersonMessage1.messageType= NotificationType1.WARNING, MultipleNaturalPersonMessage1.messageGroup='INCONSISTENCY', MultipleNaturalPersonMessage1.messageId ='MATRIMONIAL_PROPERTY_SCHEME' means that in the case of a married couple or registered partnership, the matrimonial property regime of both partners is not the same.\nMultipleNaturalPersonMessage1.messageType= NotificationType1.WARNING, MultipleNaturalPersonMessage1.messageGroup='IMPORT', MultipleNaturalPersonMessage1.messageId ='MAIN_PERSON' means that the main person has been imported without a link.\nMultipleNaturalPersonMessage1.messageType= NotificationType1.WARNING, MultipleNaturalPersonMessage1.messageGroup='IMPORT', MultipleNaturalPersonMessage1.messageId ='PARTNER' means that the partner has been imported without link.\n\nThe following pAPIs should be used to restrict the value ranges:\n- Characteristic CreateClientDoubleImport1.clientLegalCharateristicCode: Partner.GetCharactersForLegalStatus2\n- Characteristic II CreateClientDoubleImport1.clientLegalCharateristic2Code: Partner.GetCharactersForLegalStatus2\n- Matrimonial property regime CreateClientDoubleImport1.martimonialPropertyRegimeCode: Partner.GetMatrimonialPropertyRegimes2\n- Form of address CreateClientDoubleImport1.formOfAddressCode: Partner.GetFormOfAddressType2\n- Advisor CreateClientDoubleImport1.clientAdvisorKey: OrganizationalUnit.GetAllOrgUnitsByUserKeys1\n- Advisor role CreateClientDoubleImport1.clientAdvisorRole: OrganizationalUnit.GetAllOrgUnitsByUserKeys1\n\nError handling:\nThis method may return the following gRPC error codes with additional error details:\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ClientGenderFormOfAddressMismatch:\n    When creating a two-person master record from two individual master records, it was detected that the gender of the main person or partner does not match the genders in the selected double form of address. Please select a double form of address that matches the genders of both persons.\n    The gender of the main person or partner does not match the genders in the double form of address. The creation of a two-person master record from the parameters CreateClientDoubleImport1.clientMainKey and CreateClientDoubleImport1.clientPartnerKey has failed as the gender configuration in FormOfAddress2.gender and FormOfAddress2.genderPartnerDoubleFormOfAddress does not match.\n  * common.finnova.com.ClientMaritalStatusMismatch:\n    When creating a two-person master record from two individual master records, it has been determined that the marital status of the two individual master records does not match. If data inheritance is enabled, the marital statuses of two-person and individual master records need to be identical in the case of married couples or registered partnerships.\n    The marital status of two-person and individual master records is not identical. The creation of a two-person master record from the parameters CreateClientDoubleImport1.clientMainKey and CreateClientDoubleImport1.clientPartnerKey has failed, as with enabled data inheritance, the marital status needs to match between the individual master records and the two-person master record to be created.\n  * common.finnova.com.ClientNamingLawMismatch:\n    When creating a two-person master record from two individual master records, it has been determined that the naming law of the two individual master records does not match. This is particularly necessary if data inheritance is enabled if a married couple is concerned.\n    The naming law of two-person and individual master records is not identical. The creation of a two-person master record from the parameters CreateClientDoubleImport1.clientMainKey and CreateClientDoubleImport1.clientPartnerKey has failed, as with enabled data inheritance, the naming law needs to match between the individual master records and the two-person master record to be created.\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation for the creation of a two-person master record from existing individual master records has failed. Invalid input according to annotations: The transferred legal status is not permitted for two-person master records; the legal status and the characteristic do not match the required main client type ClientMainType1.MULTIPLE_NATURAL_PERSONS, or client advisor and client advisor role were not transmitted together in full. The parameters CreateClientDoubleImport1.clientMainKey, CreateClientDoubleImport1.clientPartnerKey and the associated configuration parameters contain invalid data.\n\n- NOT_FOUND\n  * common.finnova.com.NotFound:\n    The requested resource could not be found.\n    The required entities for the creation of a two-person master record have not been found or the authorisation is missing. The main person with CreateClientDoubleImport1.clientMainKey, the partner with CreateClientDoubleImport1.clientPartnerKeyor the client advisor do not exist in the database or the corresponding access permissions are missing.\n\n- FAILED_PRECONDITION\n  * common.finnova.com.InvalidParameterisation:\n    The parameterisation of the application is invalid or incomplete.\n    The parameterisation for the creation of a two-person master record from existing individual master records is incorrect. The legal form and role concept is not active or the gender of the partner is not defined in the case of a double form of address. The parameters CreateClientDoubleImport1.clientMainKey, CreateClientDoubleImport1.clientPartnerKey and other required configuration parameters cannot be processed correctly.\n  * common.finnova.com.JsonConversionError:\n    The JSON conversion of the return value for ensuring idempotence could not be performed.\n\n- UNAVAILABLE\n  * common.finnova.com.RequestInProgress:\n    The idempotent operation is already being performed. The request can be repeated. If the transaction is completed at the repeat time, the result is returned.\n \n@since 3.2025\n@change 6.2026, The parameter CreateClientDoubleImport1.clientStatusCode is no longer a mandatory field if the CLC concept has been enabled (ClientParametrisation2.isClcEnabled)\n\nsource: F_CreateDoppelstammImport_1 returns return OBJECT_TYPE of KDYI_CUSTOMER_IDENT",
+                "operationId": "MultipleNaturalPersons_CreateClientDoubleImport1",
+                "responses": {
+                    "200": {
+                        "description": "A successful response.",
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsCreateClientDoubleImport1Response"
+                        }
+                    },
+                    "default": {
+                        "description": "An unexpected error response.",
+                        "schema": {
+                            "$ref": "#/definitions/rpcStatus"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsCreateClientDoubleImport1Request"
+                        }
+                    }
+                ],
+                "tags": [
+                    "MultipleNaturalPersons"
+                ]
+            }
+        },
+        "/api/ClientMaster/v1/MultipleNaturalPersons/CreateMultipleNaturalPerson3": {
+            "post": {
+                "summary": "Creates a client as a two-person master record.",
+                "description": "Error handling:\nThis method may return the following gRPC error codes with additional error details:\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ClientCommunicationTypeLimitExceeded:\n    When creating a two-person master record, multiple communication entries of the same type cannot be entered for the specified communication type.\n    Inserting would result in multiple communication entries with the same 'communicationTypeCode', which is not permitted. Each communication type may only occur once in the 'communicatonData' collection.\n  * common.finnova.com.ClientForeignPhoneNumberNotAllowed:\n    A foreign telephone number is not allowed for the specified communication method.\n    According to program parameter, a foreign telephone number is not permitted for the specified 'communicationTypeCode'. The parameter 'isForeignPhoneNumberPermitted' needs to have been enabled in order to use foreign phone numbers for this type of communication.\n  * common.finnova.com.ClientOnlyOneRelevantCommEntryPerTypeAllowedError:\n    Only one communication entry marked as relevant per type is permitted.\n    Only one communication entry marked as relevant is permitted. The field 'isRelevantEntry' may only be set to true in the case of one single entry in the 'communicatonData' collection.\n  * common.finnova.com.ClientPhoneNumberInvalidFormat:\n    The formatting of the telephone number is invalid.\n    The formatting of the telephone number in the field 'numberOrAddress' does not conform to the defined formatting rules. Depending on the country code, correct formatting is defined in the fields 'exampleTelNumber1' and 'exampleTelNumber2' of the lookup view Country1.\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation for the creation of a client as a two-person master record has failed. The required parameters 'multipleNaturalPerson', 'domicileAddress', 'communicatonData' or 'advisorKey' contain invalid or incomplete data.\n\n- FAILED_PRECONDITION\n  * common.finnova.com.ClientMandatoryCommunicationDataMissing:\n    Missing mandatory communication data\n    Mandatory communication entries for the creation of a client as a two-person master record are missing. The parameter 'communicatonData' must contain the required fields 'communicationTypeCode' and 'numberOrAddress'.\n  * common.finnova.com.ClientMessagelessCorrespondenceRuleCreationFailed:\n    No corresponding correspondence rule could be created when setting the flag for dormant clients. The automatic creation of the required rule configuration to handle correspondence for dormant clients failed.\n    Correspondence rules cannot be created when setting the 'dormant' flag for the creation of a client as a two-person master record. The processing of the parameters 'multipleNaturalPerson', 'domicileAddress', 'communicatonData' and 'advisorKey' has failed due to this correspondence rule problem.\n  * common.finnova.com.ClientNameBeforeMarriageNotAllowed:\n    The marital status is 'single', but a last name before marriage has nevertheless been indicated. This is not permitted.\n    The fields for the last name before marriage ('lastNameBeforeMarriage', 'officialLastNameBeforeMarriage', 'lastNameBeforeMarriagePartner', 'officialLastNameBeforeMarriagePartner') must not be filled when creating multiple natural persons.\n  * common.finnova.com.ClientProgramParameterAddressArchiveRuleMissing:\n    The program parameter KD_RGL_ADR / GNR_ARCHIV is missing or has not been correctly defined.\n    The program parameter 'KD_RGL_ADR' or 'GNR_ARCHIV' for creating a client as a two-person master record is missing or has not been correctly defined. These parameters are required for correct processing of the parameters 'multipleNaturalPerson', 'domicileAddress', 'communicatonData' and 'advisorKey'.\n  * common.finnova.com.InvalidParameterisation:\n    The parameterisation of the application is invalid or incomplete.\n    The program parameters for the value range of the client numbers have not been defined correctly. The parameters 'clientNumberMinimum' and 'clientNumberMaximum' need to have been configured properly. In addition, the gender of the partner needs to have been defined in the case of a double form of address via the field 'genderPartnerDoubleFormOfAddress' in the lookup view FormOfAddress2.\n \n@since 7.2024\n@deprecated 10.2025, Is being replaced by CreateMultipleNaturalPerson4. Depending on the parameterisation, the field MultipleNaturalPerson2.sectorCode must not be provided. However, it can also be set as a mandatory field.\n@DECOMMISSIONED 10.2026\n\nsource: F_CreateMehrerePersonen_3 returns return OBJECT_TYPE of KDYI_CUSTOMER_IDENT",
+                "operationId": "MultipleNaturalPersons_CreateMultipleNaturalPerson3",
+                "responses": {
+                    "200": {
+                        "description": "A successful response.",
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsCreateMultipleNaturalPerson3Response"
+                        }
+                    },
+                    "default": {
+                        "description": "An unexpected error response.",
+                        "schema": {
+                            "$ref": "#/definitions/rpcStatus"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsCreateMultipleNaturalPerson3Request"
+                        }
+                    }
+                ],
+                "tags": [
+                    "MultipleNaturalPersons"
+                ]
+            }
+        },
+        "/api/ClientMaster/v1/MultipleNaturalPersons/CreateMultipleNaturalPerson4": {
+            "post": {
+                "summary": "Creates a client as a two-person master record.",
+                "description": "Error handling:\nThis method may return the following gRPC error codes with additional error details:\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ClientCommunicationTypeLimitExceeded:\n    When creating a two-person master record, multiple communication entries of the same type cannot be entered for the specified communication type.\n    Inserting would result in multiple communication entries with the same CommunicationData1.communicationTypeCode, which is not permitted. Each communication type may only occur once in the CreateMultipleNaturalPerson4.communicatonData collection.\n  * common.finnova.com.ClientForeignPhoneNumberNotAllowed:\n    A foreign telephone number is not allowed for the specified communication method.\n    According to the program parameter, a foreign telephone number is not permitted for the specified CommunicationData1.communicationTypeCode. The parameter CommunicationType1.isForeignPhoneNumberPermitted needs to be activated in order to use foreign telephone numbers for this type of communication.\n  * common.finnova.com.ClientOnlyOneRelevantCommEntryPerTypeAllowedError:\n    Only one communication entry marked as relevant per type is permitted.\n    Only one communication entry marked as relevant is permitted. The field CommunicationData1.isRelevantEntry may only be set to 'true' in case of a single entry in the CreateMultipleNaturalPerson4.communicatonDatacollection.\n  * common.finnova.com.ClientPhoneNumberInvalidFormat:\n    The formatting of the telephone number is invalid.\n    The formatting of the telephone number in the field CommunicationData1.numberOrAddress does not correspond to the defined formatting rules. Correct formatting has been defined depending on the country code in the fields Country1.exampleTelNumber1 and Country1.exampleTelNumber2 of the lookup view.\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation for the creation of a client as a two-person master record has failed. The required parameters CreateMultipleNaturalPerson4.multipleNaturalPerson, CreateMultipleNaturalPerson4.domicileAddress, CreateMultipleNaturalPerson4.communicatonData or CreateMultipleNaturalPerson4.advisorKey contain invalid or incomplete data.\n\n- FAILED_PRECONDITION\n  * common.finnova.com.ClientMandatoryCommunicationDataMissing:\n    Missing mandatory communication data\n    Mandatory communication entries for the creation of a client as a two-person master record are missing. Parameter CreateMultipleNaturalPerson4.communicatonData must contain the required fields CommunicationData1.communicationTypeCode and CommunicationData1.numberOrAddress.\n  * common.finnova.com.ClientMessagelessCorrespondenceRuleCreationFailed:\n    No corresponding correspondence rule could be created when setting the flag for dormant clients. The automatic creation of the required rule configuration to handle correspondence for dormant clients failed.\n    Correspondence rules cannot be created when setting the 'dormant' flag for the creation of a client as a two-person master record. Processing of the parameters CreateMultipleNaturalPerson4.multipleNaturalPerson, CreateMultipleNaturalPerson4.domicileAddress, CreateMultipleNaturalPerson4.communicatonData and CreateMultipleNaturalPerson4.advisorKey has failed due to this correspondence rule problem.\n  * common.finnova.com.ClientNameBeforeMarriageNotAllowed:\n    The marital status is 'single', but a last name before marriage has nevertheless been indicated. This is not permitted.\n    The fields for the last name before marriage (MultipleNaturalPerson2.lastNameBeforeMarriage, MultipleNaturalPerson2.officialLastNameBeforeMarriage, MultipleNaturalPerson2.lastNameBeforeMarriagePartner, MultipleNaturalPerson2.officialLastNameBeforeMarriagePartner) must not be filled when creating multiple natural persons.\n  * common.finnova.com.ClientProgramParameterAddressArchiveRuleMissing:\n    The program parameter KD_RGL_ADR / GNR_ARCHIV is missing or has not been correctly defined.\n    The program parameter 'KDWL_REGEL_PARAM_1.GNR_ARCHIV' for the creation of a client as two-person master record is missing or is not correctly defined. These parameters are required for correct processing of the parameters CreateMultipleNaturalPerson4.multipleNaturalPerson, CreateMultipleNaturalPerson4.domicileAddress, CreateMultipleNaturalPerson4.communicatonData and CreateMultipleNaturalPerson4.advisorKey.\n  * common.finnova.com.InvalidParameterisation:\n    The parameterisation of the application is invalid or incomplete.\n    The program parameters for the value range of the client numbers have not been defined correctly. In addition, the gender of the partner needs to have been defined in the case of a double form of address via the field FormOfAddress2.genderPartnerDoubleFormOfAddress in the lookup view.\n  * common.finnova.com.JsonConversionError:\n    The JSON conversion of the return value for ensuring idempotence could not be performed.\n\n- UNAVAILABLE\n  * common.finnova.com.RequestInProgress:\n    The idempotent operation is already being performed. The request can be repeated. If the transaction is completed at the repeat time, the result is returned.\n \n@since 10.2025\n@change 6.2026, If ClientParametrisation2.isOfficialNameAutoFilled is enabled, the official name fields (MultipleNaturalPerson2.officialLastName, MultipleNaturalPerson2.officialFirstName, MultipleNaturalPerson2.officialLastNamePartner, MultipleNaturalPerson2.officialFirstNamePartner) are automatically filled with the corresponding name fields, provided that they are blank.\n\nsource: F_CreateMehrerePersonen_4 returns return OBJECT_TYPE of KDYI_CUSTOMER_IDENT",
+                "operationId": "MultipleNaturalPersons_CreateMultipleNaturalPerson4",
+                "responses": {
+                    "200": {
+                        "description": "A successful response.",
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsCreateMultipleNaturalPerson4Response"
+                        }
+                    },
+                    "default": {
+                        "description": "An unexpected error response.",
+                        "schema": {
+                            "$ref": "#/definitions/rpcStatus"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsCreateMultipleNaturalPerson4Request"
+                        }
+                    }
+                ],
+                "tags": [
+                    "MultipleNaturalPersons"
+                ]
+            }
+        },
+        "/api/ClientMaster/v1/MultipleNaturalPersons/ReadMultipleNaturalPerson2": {
+            "post": {
+                "summary": "The interface reads all fields from the client master that are relevant for a two-person master record for a collection from technical numbers of the client of two-person master records and returns these as a collection.\nTransferred client keys need to be available on the database and as main type 2 (multiple private individuals).\nThis version must be used if ClientParametrisation2.isNoga25Enabled has been set to 1.\nThis method reads data from BORD if the feature is enabled, the collection is available, and read_from_fcs is not set to true.",
+                "description": "Error handling:\nThis method may return the following gRPC error codes with additional error details:\nDisclaimer: When data is read from BORD, only BORD related exceptions and annotation-based invalid argument exceptions will be thrown.\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation for the reading of clients as two-person master records has failed. The parameter 'clientKeys' contains invalid technical numbers or the transferred client keys are not available in the database as main type 2 (multiple private individuals).\n \n@since 7.2024\n\nsource: F_ReadMehrerePersonen_2 returns return COLLECTION of KDYI_MEHRERE_PERSONEN_2",
+                "operationId": "MultipleNaturalPersons_ReadMultipleNaturalPerson2",
+                "responses": {
+                    "200": {
+                        "description": "A successful response.",
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsReadMultipleNaturalPerson2Response"
+                        }
+                    },
+                    "default": {
+                        "description": "An unexpected error response.",
+                        "schema": {
+                            "$ref": "#/definitions/rpcStatus"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsReadMultipleNaturalPerson2Request"
+                        }
+                    }
+                ],
+                "tags": [
+                    "MultipleNaturalPersons"
+                ]
+            }
+        },
+        "/api/ClientMaster/v1/MultipleNaturalPersons/UpdateMultipleNaturalPerson4": {
+            "put": {
+                "summary": "The interface updates the client data relevant for a two-person master record in each case for a two-person master record and returns the client key.",
+                "description": "Error handling:\nThis method may return the following gRPC error codes with additional error details:\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation for the update of a client as a two-person master record has failed. The parameter 'multipleNaturalPerson' contains invalid or incomplete data.\n\n- NOT_FOUND\n  * common.finnova.com.NotFound:\n    The requested resource could not be found.\n    The client has not been found. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' has failed, as the specified client does not exist in the database with the 'clientKey'.\n\n- FAILED_PRECONDITION\n  * common.finnova.com.ClientMessagelessCorrespondenceRuleCreationFailed:\n    No corresponding correspondence rule could be created when setting the flag for dormant clients. The automatic creation of the required rule configuration to handle correspondence for dormant clients failed.\n    Correspondence rules cannot be created when setting the 'dormant' flag for the update of a client as a two-person master record. The processing of the parameter 'multipleNaturalPerson' failed due to this problem with correspondence rules.\n  * common.finnova.com.ClientMifidRequirementsUnsatisfied:\n    When updating a two-person master record, it has been determined that MiFID-relevant information is missing or invalid. The client cannot be modified as either an inactivation date has been set or required relationships required for MiFID compliance are missing.\n    The MiFID code has been parameterised as mandatory, but has not been provided. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' has failed, as the required MiFID code is missing.\n  * common.finnova.com.ClientMissingRelationships:\n    When updating a two-person master record, required relationships that are absolutely necessary for processing are missing.\n    The client does not have the specified relationships and must not be modified. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' is not permitted due to missing required client relationships.\n  * common.finnova.com.ClientNameBeforeMarriageNotAllowed:\n    The marital status is 'single', but a last name before marriage has nevertheless been indicated. This is not permitted.\n    The last name before marriage must not be filled for the update of a client as a two-person master record. The parameters 'lastNameBeforeMarriage' or 'officialLastNameBeforeMarriage' in the 'multipleNaturalPerson' object are not permitted and must remain blank.\n  * common.finnova.com.ClientProgramParameterAddressArchiveRuleMissing:\n    The program parameter KD_RGL_ADR / GNR_ARCHIV is missing or has not been correctly defined.\n    The program parameter 'KD_RGL_ADR' or 'GNR_ARCHIV' for updating a client as a two-person master record is missing or has not been correctly defined. These parameters are required for the correct processing of the 'multipleNaturalPerson' parameter.\n  * common.finnova.com.ClientRegulatoryRequirementNotActive:\n    The regulatory requirement (RuR) has not been enabled. The desired operation can only be performed if the system has been configured accordingly.\n    The legal form and role concept is not active. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' has failed, as the required legal form and role configuration has not been enabled.\n  * common.finnova.com.ClientRelationshipParameterisationError:\n    When updating a two-person master record, a configuration error has been detected in the parameterisation of the client relationships.\n    The parameterisation of the relationships is incorrect. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' has failed due to an incorrect configuration of the client relationship parameters.\n  * common.finnova.com.ClientTerminationDateSet:\n    The client has been closed, as a 'validUntilDate' (inactivation date) has been set. Further processing is not possible.\n    The client has been closed and must not be modified. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' is not permitted, as the inactivation date has been set and the client has already been closed.\n\n- ABORTED\n  * common.finnova.com.OptimisticLock:\n    The data record has been changed in the meantime \u2013 update not possible.\n    The update of the client as a two-person master record has failed due to an optimistic lock error. The parameter 'multipleNaturalPerson' contains a deprecated 'resourceVersionId', as the data has been changed by another user in the meantime.\n \n@since 7.2024\n@deprecated 9.2025, Replaced by UpdateMultipleNaturalPerson5.\nYou can now use the sector code for the new version.\n@DECOMMISSIONED 4.2026\n\nsource: F_UpdateMehrerePersonen_4 returns return NUMBER(22)",
+                "operationId": "MultipleNaturalPersons_UpdateMultipleNaturalPerson4",
+                "responses": {
+                    "200": {
+                        "description": "A successful response.",
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsUpdateMultipleNaturalPerson4Response"
+                        }
+                    },
+                    "default": {
+                        "description": "An unexpected error response.",
+                        "schema": {
+                            "$ref": "#/definitions/rpcStatus"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsUpdateMultipleNaturalPerson4Request"
+                        }
+                    }
+                ],
+                "tags": [
+                    "MultipleNaturalPersons"
+                ]
+            }
+        },
+        "/api/ClientMaster/v1/MultipleNaturalPersons/UpdateMultipleNaturalPerson5": {
+            "put": {
+                "summary": "The interface updates the client data relevant for a two-person master record in each case for a two-person master record and returns the client key.",
+                "description": "Error handling:\nThis method may return the following gRPC error codes with additional error details:\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation for the update of a client as a two-person master record has failed. The parameter 'multipleNaturalPerson' contains invalid or incomplete data.\n\n- NOT_FOUND\n  * common.finnova.com.NotFound:\n    The requested resource could not be found.\n    The client has not been found. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' has failed, as the specified client does not exist in the database with the 'clientKey'.\n\n- FAILED_PRECONDITION\n  * common.finnova.com.ClientMessagelessCorrespondenceRuleCreationFailed:\n    No corresponding correspondence rule could be created when setting the flag for dormant clients. The automatic creation of the required rule configuration to handle correspondence for dormant clients failed.\n    Correspondence rules cannot be created when setting the 'dormant' flag for the update of a client as a two-person master record. The processing of the parameter 'multipleNaturalPerson' failed due to this problem with correspondence rules.\n  * common.finnova.com.ClientMifidRequirementsUnsatisfied:\n    When updating a two-person master record, it has been determined that MiFID-relevant information is missing or invalid. The client cannot be modified as either an inactivation date has been set or required relationships required for MiFID compliance are missing.\n    The MiFID code has been parameterised as mandatory, but has not been provided. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' has failed, as the required MiFID code is missing.\n  * common.finnova.com.ClientMissingRelationships:\n    When updating a two-person master record, required relationships that are absolutely necessary for processing are missing.\n    The client does not have the specified relationships and must not be modified. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' is not permitted due to missing required client relationships.\n  * common.finnova.com.ClientNameBeforeMarriageNotAllowed:\n    The marital status is 'single', but a last name before marriage has nevertheless been indicated. This is not permitted.\n    The last name before marriage must not be filled for the update of a client as a two-person master record. The parameters 'lastNameBeforeMarriage' or 'officialLastNameBeforeMarriage' in the 'multipleNaturalPerson' object are not permitted and must remain blank.\n  * common.finnova.com.ClientTerminationDateSet:\n    The client has been closed, as a 'validUntilDate' (inactivation date) has been set. Further processing is not possible.\n    The client has been closed and must not be modified. The update of the client as a two-person master record with the parameter 'multipleNaturalPerson' is not permitted, as the inactivation date has been set and the client has already been closed.\n  * common.finnova.com.InvalidParameterisation:\n    The parameterisation of the application is invalid or incomplete.\n  * common.finnova.com.JsonConversionError:\n    The JSON conversion of the return value for ensuring idempotence could not be performed.\n\n- ABORTED\n  * common.finnova.com.OptimisticLock:\n    The data record has been changed in the meantime \u2013 update not possible.\n    The update of the client as a two-person master record has failed due to an optimistic lock error. The parameter 'multipleNaturalPerson' contains a deprecated 'resourceVersionId', as the data has been changed by another user in the meantime.\n\n- UNAVAILABLE\n  * common.finnova.com.RequestInProgress:\n    The idempotent operation is already being performed. The request can be repeated. If the transaction is completed at the repeat time, the result is returned.\n \n@since 10.2025\n\nsource: F_UpdateMehrerePersonen_5 returns return NUMBER(22)",
+                "operationId": "MultipleNaturalPersons_UpdateMultipleNaturalPerson5",
+                "responses": {
+                    "200": {
+                        "description": "A successful response.",
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsUpdateMultipleNaturalPerson5Response"
+                        }
+                    },
+                    "default": {
+                        "description": "An unexpected error response.",
+                        "schema": {
+                            "$ref": "#/definitions/rpcStatus"
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/multiple_natural_personsUpdateMultipleNaturalPerson5Request"
+                        }
+                    }
+                ],
+                "tags": [
+                    "MultipleNaturalPersons"
+                ]
+            }
+        }
+    },
+    "definitions": {
+        "NotificationType1EnumValues": {
+            "type": "string",
+            "enum": [
+                "NOTIFICATION_TYPE1_UNSPECIFIED",
+                "NOTIFICATION_TYPE1_INFO",
+                "NOTIFICATION_TYPE1_WARNING",
+                "NOTIFICATION_TYPE1_ERROR",
+                "NOTIFICATION_TYPE1_CONFIRMATION",
+                "NOTIFICATION_TYPE1_VALIDATION"
+            ],
+            "default": "NOTIFICATION_TYPE1_UNSPECIFIED",
+            "description": "This enum categorises the different types of messages that can be generated within the system. It is used for the classification of messages in order to simplify the decision for the API consumer as to how to proceed with the respective message. This enum is used in numerous business objects, including addresses, payments, natural persons, organisations and relationships.\n\n@since 5.2021\nbuf:lint:ignore ENUM_VALUE_PREFIX\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: ALQE_MELDUNGSTYP_1 VARCHAR2(20)\n\n - NOTIFICATION_TYPE1_UNSPECIFIED: Unspecified\n - NOTIFICATION_TYPE1_INFO: Denotes messages that are purely informative and do not require any immediate action. These messages are only intended to notify the user of a particular state or process in the system.\n\nsource: INFO\n - NOTIFICATION_TYPE1_WARNING: Marks warnings that indicate potential problems or unusual situations that may require attention. The process may continue despite these warnings, but it is recommended to take the warning into account.\n\nsource: WARNUNG\n - NOTIFICATION_TYPE1_ERROR: Identifies error messages that indicate serious problems that prevent the successful completion of an operation. In the event of errors, correction or intervention is usually required before the process can be continued.\n\nsource: FEHLER\n - NOTIFICATION_TYPE1_CONFIRMATION: Designates confirmation messages that provide positive feedback about a successfully completed procedure. These messages confirm to the user that a requested action was performed as expected.\n\nsource: BESTAETIGUNG\n - NOTIFICATION_TYPE1_VALIDATION: Indicates validation messages that relate to the validation of data or inputs. These messages provide information about the result of a validation process and may indicate any necessary adjustments.\n\nsource: VALIDIERUNG"
+        },
+        "multiple_natural_personsAddress2": {
+            "type": "object",
+            "properties": {
+                "clientKey": {
+                    "type": "string",
+                    "description": "Client key\n\nMax length: 22 characters\n\nsource: KD_LNR NUMBER(22)"
+                },
+                "addressTypeCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Address type\n\nMax digits: 2\nRelated lookup-view: AddressType1\n\nsource: ADR_TYP_CD NUMBER(2)"
+                },
+                "communicationGroupKey": {
+                    "type": "string",
+                    "description": "Reference to communication data\n\nMax length: 22 characters\n\nsource: KD_EMAIL_LNR NUMBER(22)"
+                },
+                "validFromDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Earliest date of posting\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: VON_DAT DATE"
+                },
+                "validUntilDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "End date (incl.)\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: BIS_DAT DATE"
+                },
+                "recipientReference": {
+                    "type": "string",
+                    "description": "Address line: Recipient reference\n\nMax length: 35 characters\nCID\n\nsource: EMPF_REF VARCHAR2(35)"
+                },
+                "recipientReferenceAddition": {
+                    "type": "string",
+                    "description": "Additional recipient reference\n\nMax length: 35 characters\nCID\n\nsource: EMPF_REF_ZUS VARCHAR2(35)"
+                },
+                "streetName": {
+                    "type": "string",
+                    "description": "Street designation\n\nMax length: 25 characters\nCID\n\nsource: STRASSE_BEZ VARCHAR2(25)"
+                },
+                "houseNumber": {
+                    "type": "string",
+                    "description": "House number\n\nMax length: 9 characters\n\nsource: HAUSNUMMER VARCHAR2(9)"
+                },
+                "poBoxCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "PO box code\n\nMax digits: 2\nRelated lookup-view: PoBox1\n\nsource: POSTFACH_CD NUMBER(2)"
+                },
+                "poBoxNumber": {
+                    "type": "string",
+                    "description": "PO box number\n\nMax length: 35 characters\n\nsource: POSTFACH_NR VARCHAR2(35)"
+                },
+                "poBox": {
+                    "type": "string",
+                    "description": "PO box\n\nMax length: 35 characters\nCID\n\nsource: POSTFACH VARCHAR2(35)"
+                },
+                "placeName": {
+                    "type": "string",
+                    "description": "Designation of the place\n\nMax length: 35 characters\nCID\n\nsource: ORT_BEZ VARCHAR2(35)"
+                },
+                "placeCode": {
+                    "type": "string",
+                    "description": "Key of the place\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR NUMBER(22)"
+                },
+                "postalCode": {
+                    "type": "string",
+                    "description": "Postcode\n\nMax length: 20 characters\nCID\n\nsource: PLZ VARCHAR2(20)"
+                },
+                "postcodeAddition": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Supplement to the postcode\n\nMax digits: 2\nCID\n\nsource: PLZ_ZUS NUMBER(2)"
+                },
+                "regionCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Region\n\nMax digits: 4\nRelated lookup-view: Region1\n\nsource: REGION_CD NUMBER(4)"
+                },
+                "countryCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Key of the country\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR NUMBER(4)"
+                },
+                "cantonCode": {
+                    "type": "string",
+                    "description": "Canton initials\n\nMax length: 2 characters\nRelated lookup-view: Canton1\n\nsource: KTN_NR VARCHAR2(2)"
+                },
+                "vatCountryCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Value added tax country (technical no.)\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_MWST NUMBER(4)"
+                },
+                "languageManualCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Correspondence language, manual\n\nMax digits: 4\nRelated lookup-view: Language1\n\nsource: SPRACHE_CD_MAN NUMBER(4)"
+                },
+                "languageAutomaticCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Correspondence language, automatic\n\nMax digits: 4\nRelated lookup-view: Language1\n\nsource: SPRACHE_CD_SYS NUMBER(4)"
+                },
+                "languageCalculatedCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Correspondence language, calculated\n\nMax digits: 4\nRelated lookup-view: Language1\n\nsource: SPRACHE_CD_BERECHNET NUMBER(4)"
+                },
+                "communicationTypeCode": {
+                    "type": "string",
+                    "description": "Communication type\n\nMax length: 4 characters\nRelated lookup-view: DispatchType1\n\nsource: MAIL_ART_CD VARCHAR2(4)"
+                },
+                "initiatorNamePaymentTransaction": {
+                    "type": "string",
+                    "description": "Address Name (Used only if addressTypeCode = 16)\n\nMax length: 70 characters\nCID\n\nsource: ZV_KD_BEZ VARCHAR2(70)"
+                },
+                "isAdvertisingUndesired": {
+                    "type": "boolean",
+                    "description": "Advertising permitted\n\nsource: KD_WERB_CD NUMBER(1)"
+                },
+                "isCoAddress": {
+                    "type": "boolean",
+                    "description": "Is the address a c/o address (Yes/No code)?\n\nsource: KD_CAREOF_CD NUMBER(1)"
+                },
+                "isCorrespondenceRule": {
+                    "type": "boolean",
+                    "description": "Address is used for a correspondence rule.\n\nsource: KORRRGL NUMBER(1)"
+                },
+                "isInvalid": {
+                    "type": "boolean",
+                    "description": "Address set as invalid\n\nsource: INVALID NUMBER(1)"
+                },
+                "resourceVersionId": {
+                    "type": "string",
+                    "description": "Current version of the resource\n\nMax length: 4000 characters\n\nsource: ROW_INFO VARCHAR2(4000)"
+                },
+                "isStreetNumberBeforeStreetName": {
+                    "type": "boolean",
+                    "description": "House number before street\n\nsource: KD_HSNR_VOR_STR_CD NUMBER(1)"
+                }
+            },
+            "description": "Types with the fields for the addresses.\n\nsource: KDYI_ADDRESS_2 Address2"
+        },
+        "multiple_natural_personsClientGuiType1": {
+            "type": "string",
+            "enum": [
+                "CLIENT_GUI_TYPE1_PRIVATE_INDIVIDUAL",
+                "CLIENT_GUI_TYPE1_MARITAL_UNION",
+                "CLIENT_GUI_TYPE1_TWO_PERSON_HOUSEHOLD",
+                "CLIENT_GUI_TYPE1_NUMBERED_ACCOUNT_HOLDER",
+                "CLIENT_GUI_TYPE1_COMPANIES_AND_OTHER",
+                "CLIENT_GUI_TYPE1_NUMBERED_ACCOUNT_HOLDER_COMPANY",
+                "CLIENT_GUI_TYPE1_OTHER_PRIVATE_COMMUNITY"
+            ],
+            "default": "CLIENT_GUI_TYPE1_PRIVATE_INDIVIDUAL",
+            "description": "Client type for the user interface to categorise different types of clients and business relationships\n\n@since 10.2022\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_TYP_1 NUMBER(1)\n\n - CLIENT_GUI_TYPE1_PRIVATE_INDIVIDUAL: Private individual as individual client\n\nsource: PRIVATE_EINZELPERSON\n - CLIENT_GUI_TYPE1_MARITAL_UNION: Married couple as joint client relationship of married partners\n\nsource: EHEGEMEINSCHAFT\n - CLIENT_GUI_TYPE1_TWO_PERSON_HOUSEHOLD: Two-person household as a common household of two persons\n\nsource: ZWEIER_GEMEINSCHAFT\n - CLIENT_GUI_TYPE1_NUMBERED_ACCOUNT_HOLDER: Numbered account holder with anonymous account maintenance\n\nsource: NUMMERNKUNDE\n - CLIENT_GUI_TYPE1_COMPANIES_AND_OTHER: Companies and other legal entities\n\nsource: FIRMEN_UND_SONSTIGE\n - CLIENT_GUI_TYPE1_NUMBERED_ACCOUNT_HOLDER_COMPANY: Numbered account holder as company structure with anonymous account maintenance\n\nsource: NUMMERNKUNDE_FIRMEN\n - CLIENT_GUI_TYPE1_OTHER_PRIVATE_COMMUNITY: Other private communities and associations\n\nsource: UEBRIGE_PRIVATGEM"
+        },
+        "multiple_natural_personsClientMainType1": {
+            "type": "string",
+            "enum": [
+                "CLIENT_MAIN_TYPE1_UNSPECIFIED",
+                "CLIENT_MAIN_TYPE1_NATURAL_PERSON",
+                "CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS",
+                "CLIENT_MAIN_TYPE1_ORGANISATION"
+            ],
+            "default": "CLIENT_MAIN_TYPE1_UNSPECIFIED",
+            "description": "Main type of the client for basic categorisation of various client types\n\n@since 10.2019\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_HTYP_1 NUMBER(1)\n\n - CLIENT_MAIN_TYPE1_UNSPECIFIED: Unspecified\n - CLIENT_MAIN_TYPE1_NATURAL_PERSON: Private individual as natural person\n\nsource: PRIVATE_EINZELPERSON\n - CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS: Multiple private individuals in a joint client relationship\n\nsource: MEHRERE_PRIVATPERSONEN\n - CLIENT_MAIN_TYPE1_ORGANISATION: Companies and other organisational entities\n\nsource: FIRMEN_UND_SONSTIGE"
+        },
+        "multiple_natural_personsCommunicationData1": {
+            "type": "object",
+            "properties": {
+                "clientKey": {
+                    "type": "string",
+                    "description": "Client key\n\nMax length: 22 characters\n\nsource: KD_LNR NUMBER(22)"
+                },
+                "communicationKey": {
+                    "type": "string",
+                    "description": "Technical key of the communication entry\n\nMax length: 22 characters\n\nsource: KD_EMAIL_KEY_LNR NUMBER(22)"
+                },
+                "communicationGroupKey": {
+                    "type": "string",
+                    "description": "Technical number of the connection between address and communication (not unique). Assigns one or more communication entries to one (or more) address.\n\nMax length: 22 characters\n\nsource: KD_EMAIL_LNR NUMBER(22)"
+                },
+                "addressTypeCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Contains the address type of the address for which the record is desired.\n\nMax digits: 2\nRelated lookup-view: AddressType1\n\nsource: KD_ADR_LNR NUMBER(2)"
+                },
+                "communicationTypeCode": {
+                    "type": "string",
+                    "description": "Communication type\n\nMax length: 4 characters\nRelated lookup-view: DispatchType1\n\nsource: MAIL_ART_CD VARCHAR2(4)"
+                },
+                "numberOrAddress": {
+                    "type": "string",
+                    "description": "Email address of the contract holder\n\nMax length: 50 characters\nCID\n\nsource: EMAIL_ADR VARCHAR2(50)"
+                },
+                "isRelevantEntry": {
+                    "type": "boolean",
+                    "description": "The communication entry is marked as relevant (only used for the domicile address)\n\nsource: KD_RELE_COM_CD NUMBER(1)"
+                },
+                "relevantEntryTypeCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Type of communication relevance (telephone, email, other)\n\nMax digits: 1\nRelated lookup-view: RelevantEntryType1\n\nsource: RELE_TYP NUMBER(1)"
+                },
+                "addressIdentification": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonAddressIdentification2List",
+                    "description": "Address relationships to the communication address\n\nsource: ADRESSEN COLLECTION of KDYI_ADDRESS_IDENTIFICATION_2"
+                },
+                "comment": {
+                    "type": "string",
+                    "description": "Comment\n\nMax length: 50 characters\n\nsource: TEXT_COM VARCHAR2(50)"
+                },
+                "isUsableForMarketing": {
+                    "type": "boolean",
+                    "description": "Can be used for marketing\n\nsource: KD_MKT_CD NUMBER(1)"
+                },
+                "isMaskedNumberCallNotAllowed": {
+                    "type": "boolean",
+                    "description": "Identification of numbers that are not to be called with a suppressed number (1: Suppression not desired).\n\nsource: KD_TEL_SUPR_CD NUMBER(1)"
+                },
+                "reachableFromTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Time from which the client is likely to be reachable.\n\nsource: ZEIT_VON DATETIME"
+                },
+                "reachableUntilTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Time until which the client is likely to be reachable.\n\nsource: ZEIT_BIS DATETIME"
+                },
+                "resourceVersionId": {
+                    "type": "string",
+                    "description": "Current version of the resource\n\nMax length: 2000 characters\n\nsource: ROW_INFO VARCHAR2(2000)"
+                }
+            },
+            "description": "Type with the fields for communication data including the associated addresses.\n\nsource: KDYI_ADRESSEN_KOMM_1 CommunicationData1"
+        },
+        "multiple_natural_personsConstructMultipleNaturalPerson2Response": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPerson": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPerson2",
+                    "description": "Returns client details of multiple persons\n\nsource: return OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2"
+                }
+            },
+            "description": "Response message for ConstructMultipleNaturalPerson2\n\nsource: return OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2"
+        },
+        "multiple_natural_personsCreateClientDoubleImport1Request": {
+            "type": "object",
+            "properties": {
+                "clientMainKey": {
+                    "type": "string",
+                    "description": "The technical client number of the main person.\n\nMax length: 22 characters\n\nsource: P_KdLnrMain NUMBER(22)"
+                },
+                "clientPartnerKey": {
+                    "type": "string",
+                    "description": "The technical client number of the partner.\n\nMax length: 22 characters\n\nsource: P_KdLnrPartner NUMBER(22)"
+                },
+                "clientStatusCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The status of the two-person master record.\n\nMax digits: 4\nRelated lookup-view: ClientStatus1\n\nsource: P_KdStatCd NUMBER(4)"
+                },
+                "clientCategoryCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The client category of the two-person master record.\n\nMax digits: 2\nRelated lookup-view: ClientCategory2\n\nsource: P_KdKatCd NUMBER(2)"
+                },
+                "clientLegalCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Legal status of the two-person master record.\n\nMax digits: 4\nRelated lookup-view: LegalStatus2\n\nsource: P_KdRstatCd NUMBER(4)"
+                },
+                "clientLegalCharateristicCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The characteristic of the legal status of the two-person master record.\n\nMax digits: 4\nRelated lookup-view: LegalStatusCharacteristic1\n\nsource: P_KdRstatAuspCd NUMBER(4)"
+                },
+                "clientLegalCharateristic2Code": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Characteristic II of the legal status of the two-person master record.\n\nMax digits: 4\nRelated lookup-view: LegalStatusCharacteristic1\n\nsource: P_KdRstatAuspCd2 NUMBER(4)"
+                },
+                "formOfAddressCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The double form of address of the two-person master record (FormOfAddress2.isDoubleFormOfAddress=1); if null, the single form of address is taken over from the individual master records.\n\nMax digits: 4\nRelated lookup-view: FormOfAddress2\n\nsource: P_AnredeCd NUMBER(4)"
+                },
+                "isMarriageAndConnection": {
+                    "type": "boolean",
+                    "description": "Is it an AND connection?\n\nsource: P_EheUndVerb NUMBER(1)"
+                },
+                "isNewNamingLaw": {
+                    "$ref": "#/definitions/multiple_natural_personsNamingLaw1",
+                    "description": "Determines the new naming law or wife's last name/last name before marriage placed in front; if null, information is taken over from the individual master records. Is only taken into account for one married couple; ignored for others.\n\nMax digits: 1\nValues from enum: NamingLaw1\n\nsource: P_Namensrecht NUMBER(1)"
+                },
+                "martimonialPropertyRegimeCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Determines the new matrimonial property regime; if null, is taken over from the main person. Is only taken into account in the case of a married couple or registered partnership; for others, it is ignored.\n\nMax digits: 2\nRelated lookup-view: ClientMatrimonialPropertyRegime1\n\nsource: P_GueterstandCd NUMBER(2)"
+                },
+                "martialStateFromDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Date since which the marital status of the two-person master record has applied. Is only taken into account in the case of a married couple or registered partnership; for others, it is ignored.\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: P_ZivilstandSeit DATE"
+                },
+                "languageCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The client language of the two-person master record; if null, is taken over from the main person.\n\nMax digits: 4\nRelated lookup-view: Language1\n\nsource: P_SpracheCd NUMBER(4)"
+                },
+                "clientAdvisorKey": {
+                    "type": "string",
+                    "description": "The technical client number of the client advisor for the two-person master record. If null, the parameterised default advisor is taken over.\n\nMax length: 22 characters\n\nsource: P_KdLnrBerater NUMBER(22)"
+                },
+                "clientAdvisorRole": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The role of the client advisor for the two-person master record. Null if CreateClientDoubleImport1.clientAdvisorKey is not provided.\n\nMax digits: 4\nRelated lookup-view: ClientAdvisorRole2\n\nsource: P_KdBeraterRolle NUMBER(4)"
+                },
+                "branchNumber": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The head office/branch of the two-person master record; if null, is taken over from the main person.\n\nMax digits: 4\nRelated lookup-view: Branch1\n\nsource: P_SitzNr NUMBER(4)"
+                },
+                "clientSegmentCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The client segment of the two-person master record; if null, is taken over from the main person.\n\nMax digits: 2\nRelated lookup-view: ClientSegment1\n\nsource: P_KdSegmCd NUMBER(2)"
+                },
+                "consultingFirmCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The intermediary of the two-person master record; if null, is taken over from the main person.\n\nMax digits: 4\nRelated lookup-view: ConsultingFirmSec1\n\nsource: P_BeraFirmaNr NUMBER(4)"
+                },
+                "domicileAddress": {
+                    "$ref": "#/definitions/multiple_natural_personsAddress2",
+                    "description": "A domicile address for the two-person master record; if null, the domicile address is taken over of the main person or partner (CreateClientDoubleImport1.isAddressFromPartner).\n\nIgnored Fields:\n * client_key\n * address_type_code\n * communication_group_key\n * valid_from_date\n * language_calculated_code\n * is_correspondence_rule\n * is_invalid\n * resource_version_id\n * is_street_number_before_street_name\n\nsource: P_DomizilAdresse OBJECT_TYPE of KDYI_ADDRESS_2"
+                },
+                "isAddressFromPartner": {
+                    "type": "boolean",
+                    "description": "Take over domicile address of partner or main person (1 = Partner, 0 = Main person). Must be set if domicileAddress is null.\n\nsource: P_AdrVonPartner NUMBER(1)"
+                },
+                "requestId": {
+                    "type": "string"
+                }
+            },
+            "description": "Request message for CreateClientDoubleImport1"
+        },
+        "multiple_natural_personsCreateClientDoubleImport1Response": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPersonIdentification": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonIdentification1",
+                    "description": "The unambiguous identification of the created client.\n\nsource: return OBJECT_TYPE of KDYI_CUSTOMER_IDENT"
+                }
+            },
+            "description": "Response message for CreateClientDoubleImport1\n\nsource: return OBJECT_TYPE of KDYI_CUSTOMER_IDENT"
+        },
+        "multiple_natural_personsCreateMultipleNaturalPerson3Request": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPerson": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPerson2",
+                    "description": "The client to be created\n\nRequired Fields:\n * consulting_firm_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * client_category_code\n * legal_status_code\n * last_name\n * is_qr_bill\n * is_self_employed\n * branch_code\n * language_code\n * marital_status_code\n\nIgnored Fields:\n * closing_date\n * formatted_client_number\n * gender_code\n * gender_partner_code\n * client_designation\n * client_designation_long\n * client_main_type_code\n * supplement_name_company\n * resource_version_id\n * date_of_death\n * date_of_death_partner\n * carreer_prospects\n * personal_prospects\n * is_main_bank_designation\n * legal_category_code\n * client_gui_type_code\n * is_contact_broken_off\n * private_individual_client_key\n * private_individual_partner_client_key\n\nsource: P_Kunde OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2"
+                },
+                "domicileAddress": {
+                    "$ref": "#/definitions/multiple_natural_personsAddress2",
+                    "description": "Contains a record with address data\n\nIgnored Fields:\n * language_calculated_code\n * address_type_code\n * client_key\n * valid_from_date\n * valid_until_date\n\nsource: P_Adresse OBJECT_TYPE of KDYI_ADDRESS_2"
+                },
+                "communicatonData": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/definitions/multiple_natural_personsCommunicationData1"
+                    },
+                    "description": "Contains a collection with telephone and email communication data for the domicile address If the collection is empty, no email/telephone entries are entered.\n\nRequired Fields:\n * communication_type_code\n * number_or_address\n\nIgnored Fields:\n * client_key\n * address_type_code\n * relevant_entry_type_code\n\nsource: P_KommDaten COLLECTION of KDYI_ADRESSEN_KOMM_1"
+                },
+                "advisorKey": {
+                    "type": "string",
+                    "description": "Key of the assigned advisor. If null, the parameterised default advisor is taken over.\n\nMax length: 22 characters\n\nsource: P_BeraterLnr NUMBER(22)"
+                },
+                "advisorRoleCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Role of the allocated advisor if advisorKey is not provided\n\nMax digits: 4\nRelated lookup-view: ClientAdvisorRole2\n\nsource: P_BeraterRolle NUMBER(4)"
+                }
+            },
+            "description": "Request message for CreateMultipleNaturalPerson3"
+        },
+        "multiple_natural_personsCreateMultipleNaturalPerson3Response": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPerson": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonIdentification1",
+                    "description": "The unambiguous identification of the created client\n\nsource: return OBJECT_TYPE of KDYI_CUSTOMER_IDENT"
+                }
+            },
+            "description": "Response message for CreateMultipleNaturalPerson3\n\nsource: return OBJECT_TYPE of KDYI_CUSTOMER_IDENT"
+        },
+        "multiple_natural_personsCreateMultipleNaturalPerson4Request": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPerson": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPerson2",
+                    "description": "Identifies a two-person master record\n\nRequired Fields:\n * consulting_firm_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * client_category_code\n * legal_status_code\n * last_name\n * is_qr_bill\n * is_self_employed\n * branch_code\n * language_code\n * marital_status_code\n\nIgnored Fields:\n * closing_date\n * formatted_client_number\n * gender_code\n * gender_partner_code\n * client_designation\n * client_designation_long\n * client_main_type_code\n * supplement_name_company\n * resource_version_id\n * date_of_death\n * date_of_death_partner\n * carreer_prospects\n * personal_prospects\n * is_main_bank_designation\n * legal_category_code\n * client_gui_type_code\n * is_contact_broken_off\n * private_individual_client_key\n * private_individual_partner_client_key\n\nsource: P_Kunde OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2"
+                },
+                "domicileAddress": {
+                    "$ref": "#/definitions/multiple_natural_personsAddress2",
+                    "description": "A domicile address for the two-person master record.\n\nIgnored Fields:\n * language_calculated_code\n * address_type_code\n * client_key\n * valid_from_date\n * valid_until_date\n\nsource: P_Adresse OBJECT_TYPE of KDYI_ADDRESS_2"
+                },
+                "communicatonData": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/definitions/multiple_natural_personsCommunicationData1"
+                    },
+                    "description": "Contains a collection with telephone and email communication data for the domicile address If the collection is empty, no email/telephone entries are entered.\n\nRequired Fields:\n * communication_type_code\n * number_or_address\n\nIgnored Fields:\n * client_key\n * address_type_code\n * relevant_entry_type_code\n\nsource: P_KommDaten COLLECTION of KDYI_ADRESSEN_KOMM_1"
+                },
+                "advisorKey": {
+                    "type": "string",
+                    "description": "Key of the assigned advisor. If null, the parameterised default advisor is taken over.\n\nMax length: 22 characters\n\nsource: P_BeraterLnr NUMBER(22)"
+                },
+                "advisorRoleCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Role of the allocated advisor if advisorKey is not provided\n\nMax digits: 4\nRelated lookup-view: ClientAdvisorRole2\n\nsource: P_BeraterRolle NUMBER(4)"
+                },
+                "requestId": {
+                    "type": "string"
+                }
+            },
+            "description": "Request message for CreateMultipleNaturalPerson4"
+        },
+        "multiple_natural_personsCreateMultipleNaturalPerson4Response": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPerson": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonIdentification1",
+                    "description": "The unambiguous identification of the created client\n\nsource: return OBJECT_TYPE of KDYI_CUSTOMER_IDENT"
+                }
+            },
+            "description": "Response message for CreateMultipleNaturalPerson4\n\nsource: return OBJECT_TYPE of KDYI_CUSTOMER_IDENT"
+        },
+        "multiple_natural_personsGender1": {
+            "type": "string",
+            "enum": [
+                "GENDER1_NONE",
+                "GENDER1_FEMALE",
+                "GENDER1_MALE",
+                "GENDER1_UNKNOWN"
+            ],
+            "default": "GENDER1_NONE",
+            "description": "Gender specification for natural persons for correct client identification and form of address\n\n@since 1.2020\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_GESCHLECHT_1 NUMBER(1)\n\n - GENDER1_NONE: No gender specification available or not relevant\n\nsource: KEIN\n - GENDER1_FEMALE: Female gender of the person\n\nsource: WEIBLICH\n - GENDER1_MALE: Male gender of the person\n\nsource: MAENNLICH\n - GENDER1_UNKNOWN: Gender of the person is not known or not specified\n\nsource: NICHT_BEKANNT"
+        },
+        "multiple_natural_personsLegalCategoryClient2": {
+            "type": "string",
+            "enum": [
+                "LEGAL_CATEGORY_CLIENT2_UNDEFINED",
+                "LEGAL_CATEGORY_CLIENT2_CENTRAL_GOVERNMENT_OR_BANK",
+                "LEGAL_CATEGORY_CLIENT2_EU_ECB",
+                "LEGAL_CATEGORY_CLIENT2_CANTONS",
+                "LEGAL_CATEGORY_CLIENT2_PSE_WITH_TAX_OR_STATE_GUARANTEED",
+                "LEGAL_CATEGORY_CLIENT2_OTHER_PSE",
+                "LEGAL_CATEGORY_CLIENT2_FINMA_DEVELOPMENT_BANKS_PLUS_BIZ_AND_IWF",
+                "LEGAL_CATEGORY_CLIENT2_OTHER_DEVELOPMENT_BANKS",
+                "LEGAL_CATEGORY_CLIENT2_RECOGNISED_JOINT_INSTITUTIONS_OF_BANKS",
+                "LEGAL_CATEGORY_CLIENT2_NATURAL_PERSONS",
+                "LEGAL_CATEGORY_CLIENT2_DEPOSIT_INSURANCE_HOLDERS",
+                "LEGAL_CATEGORY_CLIENT2_DOMESTIC_MORTGAGE_BOND_INSTITUTIONS",
+                "LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_FULFILMENT_GUARANTEED",
+                "LEGAL_CATEGORY_CLIENT2_COMPANIES",
+                "LEGAL_CATEGORY_CLIENT2_GENERAL_BANKS",
+                "LEGAL_CATEGORY_CLIENT2_OTHER_COUNTERPARTIES",
+                "LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_OTHERS",
+                "LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_SETTLEMENT_GUARANTEED",
+                "LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_INSTITUTIONS",
+                "LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_ENTERPRISES_GOVERNMENT",
+                "LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_CANTONS",
+                "LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_ENTERPRISES_MUNICIPALITIES",
+                "LEGAL_CATEGORY_CLIENT2_PUBLIC_BODIES_GUARANTEED_BY_PUBLIC_COMMUNITY",
+                "LEGAL_CATEGORY_CLIENT2_GENERAL_GOVERNMENT",
+                "LEGAL_CATEGORY_CLIENT2_NON_FINANCIAL_CORPORATIONS",
+                "LEGAL_CATEGORY_CLIENT2_HOUSEHOLDS",
+                "LEGAL_CATEGORY_CLIENT2_REST_OF_WORLD",
+                "LEGAL_CATEGORY_CLIENT2_PRIVATE_NON_PROFIT_ORGANISATIONS",
+                "LEGAL_CATEGORY_CLIENT2_UNDEFINED_SECTOR",
+                "LEGAL_CATEGORY_CLIENT2_COMPANY_OWNED_INVESTORS",
+                "LEGAL_CATEGORY_CLIENT2_FEDERATION_CENTRAL_GOVERNMENTS",
+                "LEGAL_CATEGORY_CLIENT2_EUROPEAN_COMMUNITY",
+                "LEGAL_CATEGORY_CLIENT2_MUNICIPALITIES",
+                "LEGAL_CATEGORY_CLIENT2_SOCIAL_SECURITY",
+                "LEGAL_CATEGORY_CLIENT2_STATE_CHURCH",
+                "LEGAL_CATEGORY_CLIENT2_COLLECTIVE_INVESTMENT_INSTITUTION"
+            ],
+            "default": "LEGAL_CATEGORY_CLIENT2_UNDEFINED",
+            "description": "Counterparty category acc. to the Capital Adequacy Ordinance (ERV/OFR)\n\n@since 10.2025\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_EB_LEGAL_KAT_2 NUMBER(2)\n\n - LEGAL_CATEGORY_CLIENT2_UNDEFINED: Communication category is not defined or unknown\n\nsource: UNDEF\n - LEGAL_CATEGORY_CLIENT2_CENTRAL_GOVERNMENT_OR_BANK: Central government or central bank\n\nsource: ZENTRALREG_BANK\n - LEGAL_CATEGORY_CLIENT2_EU_ECB: European Union (EU), European Central Bank (ECB)\n\nsource: EU_EZB\n - LEGAL_CATEGORY_CLIENT2_CANTONS: State government\n\nsource: KANTONE\n - LEGAL_CATEGORY_CLIENT2_PSE_WITH_TAX_OR_STATE_GUARANTEED: Public sector entities with tax raising powers or state guarantee\n\nsource: OERK_STAATSGAR\n - LEGAL_CATEGORY_CLIENT2_OTHER_PSE: Other public sector entities\n\nsource: ANDERE_OERK\n - LEGAL_CATEGORY_CLIENT2_FINMA_DEVELOPMENT_BANKS_PLUS_BIZ_AND_IWF: Multilateral development banks designated by FINMA and BIZ and IMF\n\nsource: BEZ_ENTW_BANKEN\n - LEGAL_CATEGORY_CLIENT2_OTHER_DEVELOPMENT_BANKS: Multilateral development banks, other\n\nsource: AND_ENTW_BANKEN\n - LEGAL_CATEGORY_CLIENT2_RECOGNISED_JOINT_INSTITUTIONS_OF_BANKS: Recognised joint institutions of the banks\n\nsource: GEM_EINRICHT_BK\n - LEGAL_CATEGORY_CLIENT2_NATURAL_PERSONS: Natural persons\n\nsource: NATURL_PERSON\n - LEGAL_CATEGORY_CLIENT2_DEPOSIT_INSURANCE_HOLDERS: Deposit guarantee holder\n\nsource: EINLAGENVERSICH\n - LEGAL_CATEGORY_CLIENT2_DOMESTIC_MORTGAGE_BOND_INSTITUTIONS: Domestic mortgage bond institutions (e.g. KB central mortgage bond institution, ESG)\n\nsource: INL_PF_INSTITUT\n - LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_FULFILMENT_GUARANTEED: Stock exchanges and clearing houses, according to Appendix 2, Pos.cl. 6.2 (fulfilment guaranteed)\n\nsource: BORSEN_ANH_2\n - LEGAL_CATEGORY_CLIENT2_COMPANIES: Companies and small companies acc. to art.49, para. 2,3\n\nsource: UNTERNEHMEN\n - LEGAL_CATEGORY_CLIENT2_GENERAL_BANKS: Banks in general\n\nsource: BANK_ALLGEMEIN\n - LEGAL_CATEGORY_CLIENT2_OTHER_COUNTERPARTIES: Other counterparties\n\nsource: AND_GEGENPARTEI\n - LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_OTHERS: Stock exchanges and clearing houses, according to Appendix 2, Pos. cat. 6.1 (other)\n\nsource: BORSEN_ANDERE\n - LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_SETTLEMENT_GUARANTEED: Stock exchanges and clearing houses, according to Appendix 2, Pos.cl. 6.3 (settlement guaranteed)\n\nsource: BORSEN_ABW_GAR\n - LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_INSTITUTIONS: Public non-financial undertakings (S13)\n\nsource: OEFF_NICHTFIN_UNT\n - LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_ENTERPRISES_GOVERNMENT: Public non-financial corproations Confederation/Central government (S1311)\n\nsource: OEFF_NICHTFIN_UNT_BUND\n - LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_CANTONS: Public non-financial undertakings State government (S1312)\n\nsource: OEFF_NICHTFIN_UNT_KANTONE\n - LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_ENTERPRISES_MUNICIPALITIES: Public non-financial undertakings Local government (S1313)\n\nsource: OEFF_NICHTFIN_UNT_GEMEINDEN\n - LEGAL_CATEGORY_CLIENT2_PUBLIC_BODIES_GUARANTEED_BY_PUBLIC_COMMUNITY: Public bodies guaranteed by a public community (S1313x)\n\nsource: OEK_GARANTIERT_DURCH_GEMEINW\n - LEGAL_CATEGORY_CLIENT2_GENERAL_GOVERNMENT: General government (sub-sector not identified) (S13U)\n\nsource: STAAT_UNBEST_TEILSEKTOR\n - LEGAL_CATEGORY_CLIENT2_NON_FINANCIAL_CORPORATIONS: Non-financial corporations (S11)\n\nsource: NICHTFIN_KAPITALGES\n - LEGAL_CATEGORY_CLIENT2_HOUSEHOLDS: Private households (S14)\n\nsource: PRIVATE_HAUSHALTE\n - LEGAL_CATEGORY_CLIENT2_REST_OF_WORLD: Rest of the world (S2)\n\nsource: UEBRIGE_WELT\n - LEGAL_CATEGORY_CLIENT2_PRIVATE_NON_PROFIT_ORGANISATIONS: Non-profit institutions serving households (S15)\n\nsource: PRIV_ORG_OHNE_ERWERBSZWECK\n - LEGAL_CATEGORY_CLIENT2_UNDEFINED_SECTOR: Unspecified sector (S9)\n\nsource: UNBESTIMMTER_SEKTOR\n - LEGAL_CATEGORY_CLIENT2_COMPANY_OWNED_INVESTORS: Captive financial institutions and money lenders (S127)\n\nsource: FIRMENEIGENE_FINANZ_EINR\n - LEGAL_CATEGORY_CLIENT2_FEDERATION_CENTRAL_GOVERNMENTS: Designates federal and central governments\n\nsource: BUND_ZENTRALREGIERUNGEN\n - LEGAL_CATEGORY_CLIENT2_EUROPEAN_COMMUNITY: Designates the European Community\n\nsource: EUROP_GEMEINSCHAFT\n - LEGAL_CATEGORY_CLIENT2_MUNICIPALITIES: Designates municipalities\n\nsource: GEMEINDEN\n - LEGAL_CATEGORY_CLIENT2_SOCIAL_SECURITY: Designates social security funds\n\nsource: SOZIALVERSICHERUNGEN\n - LEGAL_CATEGORY_CLIENT2_STATE_CHURCH: Designates state churches\n\nsource: STAATSKIRCHEN\n - LEGAL_CATEGORY_CLIENT2_COLLECTIVE_INVESTMENT_INSTITUTION: Denotes institutions for collective investment schemes\n\nsource: KOLLEKTIVANLAGEINSTITUTION"
+        },
+        "multiple_natural_personsMaritalStatus1": {
+            "type": "string",
+            "enum": [
+                "MARITAL_STATUS1_NONE",
+                "MARITAL_STATUS1_SINGLE",
+                "MARITAL_STATUS1_MARRIED",
+                "MARITAL_STATUS1_DIVORCED",
+                "MARITAL_STATUS1_WIDOWED",
+                "MARITAL_STATUS1_LEGALLY_SEPARATED",
+                "MARITAL_STATUS1_MARRIED_COMMUNITY_OF_PROPERTY",
+                "MARITAL_STATUS1_NOT_KNOWN",
+                "MARITAL_STATUS1_REGIST_PARTNERSHIP",
+                "MARITAL_STATUS1_DISSOLV_REGIST_PARTNERSHIP"
+            ],
+            "default": "MARITAL_STATUS1_NONE",
+            "description": "Marital status of natural persons for the legal classification of the family status\n\n@since 8.2019\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_ZIVILSTAND_1 NUMBER(2)\n\n - MARITAL_STATUS1_NONE: No marital status specified or not relevant\n\nsource: KEIN\n - MARITAL_STATUS1_SINGLE: Single and unmarried\n\nsource: LEDIG\n - MARITAL_STATUS1_MARRIED: Married with legal marriage\n\nsource: VERHEIRATET\n - MARITAL_STATUS1_DIVORCED: Divorced after final divorce\n\nsource: GESCHIEDEN\n - MARITAL_STATUS1_WIDOWED: Widowed after death of spouse\n\nsource: VERWITWET\n - MARITAL_STATUS1_LEGALLY_SEPARATED: Legally separated without implemented divorce\n\nsource: GERICHTLICH_GETRENNT\n - MARITAL_STATUS1_MARRIED_COMMUNITY_OF_PROPERTY: Married with community of property\n\nsource: VERHEIRATET_GUETERGEMEINSCHAFT\n - MARITAL_STATUS1_NOT_KNOWN: Marital status is not known or not specified\n\nsource: NICHT_BEKANNT\n - MARITAL_STATUS1_REGIST_PARTNERSHIP: Registered partnership\n\nsource: EINGETR_PARTNERSCHAFT\n - MARITAL_STATUS1_DISSOLV_REGIST_PARTNERSHIP: Dissolved registered partnership\n\nsource: AUFGEHOB_EINGETR_PARTNERSCHAFT"
+        },
+        "multiple_natural_personsMatrimonialPropertyRegime1": {
+            "type": "string",
+            "enum": [
+                "MATRIMONIAL_PROPERTY_REGIME1_NONE",
+                "MATRIMONIAL_PROPERTY_REGIME1_COMMUNITY_OF_ACQUISITIONS",
+                "MATRIMONIAL_PROPERTY_REGIME1_COMMUNITY_OF_PROPERTY",
+                "MATRIMONIAL_PROPERTY_REGIME1_SEPERATION_OF_PROPERTY",
+                "MATRIMONIAL_PROPERTY_REGIME1_UNION_OF_PROPERTY",
+                "MATRIMONIAL_PROPERTY_REGIME1_UNKNOWN"
+            ],
+            "default": "MATRIMONIAL_PROPERTY_REGIME1_NONE",
+            "description": "Matrimonial property regime of spouses for the legal regulation of the financial circumstances in the marriage\n\n@since 8.2019\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_GUETERSTAND_1 NUMBER(1)\n\n - MATRIMONIAL_PROPERTY_REGIME1_NONE: No matrimonial property regime defined or not applicable\n\nsource: KEIN\n - MATRIMONIAL_PROPERTY_REGIME1_COMMUNITY_OF_ACQUISITIONS: Joint ownership of acquired property as legal matrimonial property regime\n\nsource: ERRUNGENSCHAFTSBETEILIGUNG\n - MATRIMONIAL_PROPERTY_REGIME1_COMMUNITY_OF_PROPERTY: Community of property with joint assets\n\nsource: GUETERGEMEINSCHAFT\n - MATRIMONIAL_PROPERTY_REGIME1_SEPERATION_OF_PROPERTY: Separation of property with separated assets of spouses\n\nsource: GUETERTRENNUNG\n - MATRIMONIAL_PROPERTY_REGIME1_UNION_OF_PROPERTY: Union of property regime as a special form of association of assets\n\nsource: GUETERVERBINDUNG\n - MATRIMONIAL_PROPERTY_REGIME1_UNKNOWN: Matrimonial property regime is unknown or not specified\n\nsource: UNBEKANNT"
+        },
+        "multiple_natural_personsMifid1": {
+            "type": "string",
+            "enum": [
+                "MIFID1_UNSPECIFIED",
+                "MIFID1_PRIVATE_CLIENT",
+                "MIFID1_PROFESSIONAL_CLIENT",
+                "MIFID1_COUNTERPARTY"
+            ],
+            "default": "MIFID1_UNSPECIFIED",
+            "description": "MiFID client classification for the classification of clients according to EU Markets in Financial Instruments Directive\n\n@since 8.2019\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_MIFID_1 NUMBER(1)\n\n - MIFID1_UNSPECIFIED: Unspecified\n - MIFID1_PRIVATE_CLIENT: Private client with increased investor protection\n\nsource: PRIVATKUNDE\n - MIFID1_PROFESSIONAL_CLIENT: Professional client with reduced investor protection\n\nsource: PROFESSIONELLER_KUNDE\n - MIFID1_COUNTERPARTY: Counterparty within the meaning of the MiFID directive\n\nsource: GEGENPARTEI"
+        },
+        "multiple_natural_personsMultipleNaturalPerson2": {
+            "type": "object",
+            "properties": {
+                "ahvNumber": {
+                    "type": "string",
+                    "description": "AHV/AVS number (social insurance)\n\nMax length: 20 characters\nCID\n\nsource: AHV_NR VARCHAR2(20)"
+                },
+                "formOfAddressCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Form of address type\n\nMax digits: 4\nRelated lookup-view: FormOfAddress2\n\nsource: ANREDE_TYP NUMBER(4)"
+                },
+                "formOfAddressPartnerCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Partner's form of address type\n\nMax digits: 4\nRelated lookup-view: FormOfAddress2\n\nsource: ANREDE_TYP_P NUMBER(4)"
+                },
+                "residencePermitCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Type of residence permit\n\nMax digits: 2\nRelated lookup-view: ResidencePermit2\n\nsource: AUFENT_BEWI_CD NUMBER(2)"
+                },
+                "residencePermitPartnerCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Partner's residence permit category\n\nMax digits: 2\nRelated lookup-view: ResidencePermit2\n\nsource: AUFENT_BEWI_CD_PTN NUMBER(2)"
+                },
+                "residencePermitDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Residence permit date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFENT_BEWI_DAT DATE"
+                },
+                "residencePermitPartnerDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Partner's residence permit date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFENT_BEW_DAT_PTN DATE"
+                },
+                "closingDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Inactivation date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFHEB_DAT DATE"
+                },
+                "internalAnnotation": {
+                    "type": "string",
+                    "description": "Comment for internal bank use\n\nMax length: 2000 characters\nCID\n\nsource: BEM_INT VARCHAR2(2000)"
+                },
+                "consultingFirmCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Consulting firm\n\nMax digits: 4\nRelated lookup-view: ConsultingFirmSec1\n\nsource: BERFIRMA_NR NUMBER(4)"
+                },
+                "professionCode": {
+                    "type": "string",
+                    "description": "Code of the professional designation\n\nMax length: 10 characters\nRelated lookup-view: Profession1\n\nsource: BERUF_CD VARCHAR2(10)"
+                },
+                "salutation": {
+                    "type": "string",
+                    "description": "Salutation\n\nMax length: 500 characters\nCID\n\nsource: BRIEFANR VARCHAR2(500)"
+                },
+                "isOccupationalPension": {
+                    "type": "boolean",
+                    "description": "The client is covered by a BVG/LPP pension plan; if 'null', it is unknown\n\nsource: BVG_CD NUMBER(1)"
+                },
+                "formattedClientNumber": {
+                    "type": "string",
+                    "description": "External representation of the client number\n\nMax length: 20 characters\nCID\n\nsource: EDIT_KD_NR VARCHAR2(20)"
+                },
+                "openingDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Date of opening of the client\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: EROEFF_DAT DATE"
+                },
+                "isFinancialIntermediary": {
+                    "type": "boolean",
+                    "description": "Is the client a financial intermediary?\n\nsource: FIN_VOLLM_CD NUMBER(1)"
+                },
+                "dateOfBirth": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Date of birth\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: GEBURT_DAT DATE"
+                },
+                "dateOfBirthPartner": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Partner's date of birth\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: GEBURT_DAT_P DATE"
+                },
+                "placeOfBirth": {
+                    "type": "string",
+                    "description": "Place of birth, free text\n\nMax length: 35 characters\nCID\n\nsource: GEBURT_ORT VARCHAR2(35)"
+                },
+                "placeOfBirthPartner": {
+                    "type": "string",
+                    "description": "Partner's place of birth, free text\n\nMax length: 35 characters\nCID\n\nsource: GEBURT_ORT_P VARCHAR2(35)"
+                },
+                "genderCode": {
+                    "$ref": "#/definitions/multiple_natural_personsGender1",
+                    "description": "Gender\n\nMax digits: 1\nValues from enum: Gender1\n\nsource: GESCHLECHT_CD NUMBER(1)"
+                },
+                "genderPartnerCode": {
+                    "$ref": "#/definitions/multiple_natural_personsGender1",
+                    "description": "Partner's gender\n\nMax digits: 1\nValues from enum: Gender1\n\nsource: GESCHLECHT_CD_P NUMBER(1)"
+                },
+                "matrimonialPropertyRegimeCode": {
+                    "$ref": "#/definitions/multiple_natural_personsMatrimonialPropertyRegime1",
+                    "description": "Matrimonial property regime\n\nMax digits: 1\nValues from enum: MatrimonialPropertyRegime1\n\nsource: GUETSTAND_CD NUMBER(1)"
+                },
+                "matrimonialPropertyRegimePartnerCode": {
+                    "$ref": "#/definitions/multiple_natural_personsMatrimonialPropertyRegime1",
+                    "description": "Partner's matrimonial property regime\n\nMax digits: 1\nValues from enum: MatrimonialPropertyRegime1\n\nsource: GUETSTAND_CD_P NUMBER(1)"
+                },
+                "clientCategoryCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Client category\n\nMax digits: 2\nRelated lookup-view: ClientCategory2\n\nsource: KDKAT_CD NUMBER(2)"
+                },
+                "clientDesignation": {
+                    "type": "string",
+                    "description": "Designation of the client\n\nMax length: 35 characters\nCID\n\nsource: KD_BEZ VARCHAR2(35)"
+                },
+                "clientDesignationLong": {
+                    "type": "string",
+                    "description": "Long designation of the client (is prepared in the client language)\n\nMax length: 120 characters\nCID\n\nsource: KD_BEZ_LANG VARCHAR2(120)"
+                },
+                "assetPotentialCode": {
+                    "type": "string",
+                    "description": "Development potential of the asset status\n\nMax length: 2 characters\nRelated lookup-view: AssetPotential1\n\nsource: KD_ENTWPOT_CD VARCHAR2(2)"
+                },
+                "clientGroupTypeCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Client group type\n\nMax digits: 3\nRelated lookup-view: ClientGroupType1\n\nsource: KD_GRP_ART_CD NUMBER(3)"
+                },
+                "clientMainTypeCode": {
+                    "$ref": "#/definitions/multiple_natural_personsClientMainType1",
+                    "description": "Main client type\n\nMax digits: 1\nValues from enum: ClientMainType1\n\nsource: KD_HTYP_CD NUMBER(1)"
+                },
+                "isInternationalVisibility": {
+                    "type": "boolean",
+                    "description": "May client identifications be displayed abroad?\n\nsource: KD_ID_AUSL_CD NUMBER(1)"
+                },
+                "clientContactFrequencyCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Frequency of client contact\n\nMax digits: 2\nRelated lookup-view: ClientContactFrequency1\n\nsource: KD_KONT_HAUEFI_CD NUMBER(2)"
+                },
+                "clientKey": {
+                    "type": "string",
+                    "description": "Technical client key\n\nMax length: 22 characters\n\nsource: KD_LNR NUMBER(22)"
+                },
+                "isBulkMailing": {
+                    "type": "boolean",
+                    "description": "Is the client to be included in bulk mailing?\n\nsource: KD_MASS_MAIL_CD NUMBER(1)"
+                },
+                "isAndConnection": {
+                    "type": "boolean",
+                    "description": "Married couple with 'AND' connection\n\nsource: KD_MENGE_CD NUMBER(1)"
+                },
+                "mifidCode": {
+                    "$ref": "#/definitions/multiple_natural_personsMifid1",
+                    "description": "MiFID code (Markets in Financial Instruments Directive)\n\nMax digits: 1\nValues from enum: Mifid1\n\nsource: KD_MIFID_CD NUMBER(1)"
+                },
+                "clientNumber": {
+                    "type": "string",
+                    "description": "Client number\n\nMax length: 12 characters\nCID\n\nsource: KD_NR VARCHAR2(12)"
+                },
+                "legalStatusCharacteristicCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Characteristic of the legal status\n\nMax digits: 4\nRelated lookup-view: LegalStatusCharacteristic1\n\nsource: KD_RSTAT_AUSP_CD NUMBER(4)"
+                },
+                "legalStatusCharacteristic2Code": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Legal status characteristic II\n\nMax digits: 4\nRelated lookup-view: LegalStatusCharacteristic1\n\nsource: KD_RSTAT_AUSP_CD_2 NUMBER(4)"
+                },
+                "legalStatusCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Legal status\n\nMax digits: 4\nRelated lookup-view: LegalStatus2\n\nsource: KD_RSTAT_CD NUMBER(4)"
+                },
+                "clientSegmentCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Client segment\n\nMax digits: 2\nRelated lookup-view: ClientSegment1\n\nsource: KD_SEGM_CD NUMBER(2)"
+                },
+                "clientStatusCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Client status\n\nMax digits: 4\nRelated lookup-view: ClientStatus1\n\nsource: KD_STAT_CD NUMBER(4)"
+                },
+                "purposeBusRelationshipComment": {
+                    "type": "string",
+                    "description": "Comment regarding type and purpose of business relationship\n\nMax length: 4000 characters\nCID\n\nsource: KD_VERB_ZWECK_BEM VARCHAR2(4000)"
+                },
+                "purposeBusRelationshipCode": {
+                    "type": "string",
+                    "description": "Type and purpose of business relationship\n\nMax length: 4 characters\nRelated lookup-view: ClientPurposeBusRelationship1\n\nsource: KD_VERB_ZWECK_CD VARCHAR2(4)"
+                },
+                "isVip": {
+                    "type": "boolean",
+                    "description": "Is the client master a VIP? (Can only be activated with CRM and MY_CLIENTS)\n\nsource: KD_VIP_CD NUMBER(1)"
+                },
+                "riskClassCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Risk class\n\nMax digits: 3\nRelated lookup-view: ClientRiskClassification2\n\nsource: KD_VW_CD NUMBER(3)"
+                },
+                "zekId": {
+                    "type": "string",
+                    "description": "ZEK (Central Office for Credit Information) Client ID\n\nMax length: 12 characters\nCID\n\nsource: KD_ZEK_ID VARCHAR2(12)"
+                },
+                "countryOfBirthCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Country of place of birth\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_GEBURT NUMBER(4)"
+                },
+                "countryOfBirthPartnerCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Partner's country of place of birth\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_GEBURT_P NUMBER(4)"
+                },
+                "nationalityCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Nationality\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT NUMBER(4)"
+                },
+                "nationality2Code": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Nationality in the case of dual nationals\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT_2 NUMBER(4)"
+                },
+                "nationalityPartnerCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Partner's nationality\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT_P NUMBER(4)"
+                },
+                "nationality2PartnerCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Nationality of partner in the case of dual nationals\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT_P_2 NUMBER(4)"
+                },
+                "isNewNamingLaw": {
+                    "type": "boolean",
+                    "description": "Determines the new naming law or wife's last name/last name before marriage placed in front; if null, information is taken over from the individual master records. Is only taken into account for one married couple; ignored for others.\n\nsource: NAMENSRECHT_NEU NUMBER(1)"
+                },
+                "lastName": {
+                    "type": "string",
+                    "description": "Last name\n\nMax length: 35 characters\nCID\n\nsource: NAME_1 VARCHAR2(35)"
+                },
+                "officialLastName": {
+                    "type": "string",
+                    "description": "Official last name\n\nMax length: 80 characters\nCID\n\nsource: NAME_1_L VARCHAR2(80)"
+                },
+                "lastNamePartner": {
+                    "type": "string",
+                    "description": "Partner's last name\n\nMax length: 35 characters\nCID\n\nsource: NAME_1_P VARCHAR2(35)"
+                },
+                "officialLastNamePartner": {
+                    "type": "string",
+                    "description": "Partner's official last name\n\nMax length: 80 characters\nCID\n\nsource: NAME_1_P_L VARCHAR2(80)"
+                },
+                "lastNameBeforeMarriage": {
+                    "type": "string",
+                    "description": "Last name before marriage\n\nMax length: 35 characters\nCID\n\nsource: NAME_HEIRAT VARCHAR2(35)"
+                },
+                "officialLastNameBeforeMarriage": {
+                    "type": "string",
+                    "description": "Official last name before marriage\n\nMax length: 80 characters\nCID\n\nsource: NAME_HEIRAT_L VARCHAR2(80)"
+                },
+                "lastNameBeforeMarriagePartner": {
+                    "type": "string",
+                    "description": "Partner's last name before marriage\n\nMax length: 35 characters\nCID\n\nsource: NAME_HEIRAT_P VARCHAR2(35)"
+                },
+                "officialLastNameBeforeMarriagePartner": {
+                    "type": "string",
+                    "description": "Partner's official last name before marriage\n\nMax length: 80 characters\nCID\n\nsource: NAME_HEIRAT_P_L VARCHAR2(80)"
+                },
+                "isLastNameWifePrefixed": {
+                    "type": "boolean",
+                    "description": "The last name before marriage is placed in front (only relevant in the case of married women/without new naming law)\n\nsource: NAME_VORANG_FRAU NUMBER(1)"
+                },
+                "isLastNameHusbandPrefixed": {
+                    "type": "boolean",
+                    "description": "Is the last name of the husband placed in front?\n\nsource: NAME_VORANG_MANN NUMBER(1)"
+                },
+                "supplementNameCompany": {
+                    "type": "string",
+                    "description": "Name supplement\n\nMax length: 35 characters\nCID\n\nsource: NAME_ZUS VARCHAR2(35)"
+                },
+                "placeOfBirthCode": {
+                    "type": "string",
+                    "description": "Place of birth\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_GEBURT NUMBER(22)"
+                },
+                "placeOfBirthPartnerCode": {
+                    "type": "string",
+                    "description": "Partner's place of birth\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_GEBURT_P NUMBER(22)"
+                },
+                "placeOfOriginCode": {
+                    "type": "string",
+                    "description": "Place of origin of client\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT NUMBER(22)"
+                },
+                "placeOfOrigin2Code": {
+                    "type": "string",
+                    "description": "Second place of origin\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT_2 NUMBER(22)"
+                },
+                "placeOfOriginPartnerCode": {
+                    "type": "string",
+                    "description": "Partner's place of origin\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT_P NUMBER(22)"
+                },
+                "placeOfOrigin2PartnerCode": {
+                    "type": "string",
+                    "description": "Second place of origin of partner\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT_2_P NUMBER(22)"
+                },
+                "isQrBill": {
+                    "type": "boolean",
+                    "description": "Does the client want QR-bills instead of ISR/IS?\n\nsource: QR_RECHNUNG NUMBER(1)"
+                },
+                "isSelfEmployed": {
+                    "type": "boolean",
+                    "description": "Is the client self-employed?\n\nsource: SELBSTAENDIG NUMBER(1)"
+                },
+                "branchCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Number of the location/branch (within the bank)\n\nMax digits: 4\nRelated lookup-view: Branch1\n\nsource: SITZ_NR NUMBER(4)"
+                },
+                "languageCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Client language\n\nMax digits: 4\nRelated lookup-view: Language1\n\nsource: SPRACHE_CD NUMBER(4)"
+                },
+                "titleCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Title\n\nMax digits: 4\nRelated lookup-view: ClientTitel1\n\nsource: TITEL_CD NUMBER(4)"
+                },
+                "titlePartnerCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Partner's title\n\nMax digits: 4\nRelated lookup-view: ClientTitel1\n\nsource: TITEL_CD_P NUMBER(4)"
+                },
+                "dateOfDeath": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Date of death\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: TOD_DAT DATE"
+                },
+                "dateOfDeathPartner": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Date of death of partner\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: TOD_DAT_P DATE"
+                },
+                "firstName": {
+                    "type": "string",
+                    "description": "First name\n\nMax length: 15 characters\nCID\n\nsource: VORNAME VARCHAR2(15)"
+                },
+                "officialFirstName": {
+                    "type": "string",
+                    "description": "Official first name\n\nMax length: 80 characters\nCID\n\nsource: VORNAME_L VARCHAR2(80)"
+                },
+                "firstNamePartner": {
+                    "type": "string",
+                    "description": "First name of the partner\n\nMax length: 15 characters\nCID\n\nsource: VORNAME_P VARCHAR2(15)"
+                },
+                "officialFirstNamePartner": {
+                    "type": "string",
+                    "description": "Partner's official first name\n\nMax length: 80 characters\nCID\n\nsource: VORNAME_P_L VARCHAR2(80)"
+                },
+                "maritalStatusCode": {
+                    "$ref": "#/definitions/multiple_natural_personsMaritalStatus1",
+                    "description": "Marital status\n\nMax digits: 2\nValues from enum: MaritalStatus1\n\nsource: ZIVILSTAND_CD NUMBER(2)"
+                },
+                "maritalStatusPartnerCode": {
+                    "$ref": "#/definitions/multiple_natural_personsMaritalStatus1",
+                    "description": "Partner's marital status\n\nMax digits: 2\nValues from enum: MaritalStatus1\n\nsource: ZIVILSTAND_CD_P NUMBER(2)"
+                },
+                "maritalStatusDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Marital status since\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: ZIVILSTAND_SEIT DATE"
+                },
+                "maritalStatusPartnerDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Partner's marital status since\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: ZIVILSTAND_SEIT_P DATE"
+                },
+                "resourceVersionId": {
+                    "type": "string",
+                    "description": "Data record version\n\nMax length: 4000 characters\n\nsource: ROW_INFO VARCHAR2(4000)"
+                },
+                "isMainBankDesignation": {
+                    "type": "boolean",
+                    "description": "Main bank relationship\n\nsource: KD_HAUPT_BK_CD NUMBER(1)"
+                },
+                "carreerProspects": {
+                    "type": "string",
+                    "description": "Career prospects, further training\n\nMax length: 500 characters\nCID\n\nsource: TEXT_BERUF VARCHAR2(500)"
+                },
+                "personalProspects": {
+                    "type": "string",
+                    "description": "Personal wishes, likes and dislikes\n\nMax length: 500 characters\nCID\n\nsource: TEXT_WUNSCH VARCHAR2(500)"
+                },
+                "legalCategoryCode": {
+                    "$ref": "#/definitions/multiple_natural_personsLegalCategoryClient2",
+                    "description": "Counterparty category according to CAO\n\nMax digits: 2\nValues from enum: LegalCategoryClient2\n\nsource: EB_LEGAL_KAT_CD NUMBER(2)"
+                },
+                "isDormant": {
+                    "type": "boolean",
+                    "description": "Is the client a dormant client?\n\nsource: KD_MSG_NO_CD NUMBER(1)"
+                },
+                "dormantSinceDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Check date for isDormant\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: KD_MSG_NO_CTL_DAT DATE"
+                },
+                "clientGuiTypeCode": {
+                    "$ref": "#/definitions/multiple_natural_personsClientGuiType1",
+                    "description": "Client type on GUI\n\nMax digits: 4\nValues from enum: ClientGuiType1\n\nsource: KD_TYP_CD NUMBER(4)"
+                },
+                "isContactBrokenOff": {
+                    "type": "boolean",
+                    "description": "Code as to whether personal contact with the client has ceased\n\nsource: KD_KONT_END_CD NUMBER(1)"
+                },
+                "privateIndividualClientKey": {
+                    "type": "string",
+                    "description": "Client key for linked individual master record of the main person\n\nMax length: 22 characters\n\nsource: KD_LNR_PTN1 NUMBER(22)"
+                },
+                "privateIndividualPartnerClientKey": {
+                    "type": "string",
+                    "description": "Client key for the partner's linked individual master record\n\nMax length: 22 characters\n\nsource: KD_LNR_PTN2 NUMBER(22)"
+                },
+                "isDesiredClient": {
+                    "type": "boolean",
+                    "description": "Indicates whether a client the bank wishes to acquire is considered a desired client\n\nsource: KD_WUNSCH_BK_CD NUMBER(1)"
+                },
+                "noga25Code": {
+                    "type": "string",
+                    "description": "Sector/NOGA code (economic sector) acc. to 2025 version\n\nMax length: 6 characters\nRelated lookup-view: Noga25Code1\n\nsource: NOGA_CD_25 VARCHAR2(6)"
+                },
+                "sectorCode": {
+                    "type": "string",
+                    "description": "Sector code\n\nMax length: 5 characters\nRelated lookup-view: Sektorcode1\n\nsource: KD_SEKT_CD VARCHAR2(5)"
+                },
+                "nogaCode": {
+                    "type": "string",
+                    "description": "NOGA code (economic sector) acc. to 2008 version\n\nMax length: 6 characters\nRelated lookup-view: Noga08Code1\n\nsource: NOGA_CD VARCHAR2(6)"
+                }
+            },
+            "description": "This type contains attributes for a two-person master record.\n\nsource: KDYI_MEHRERE_PERSONEN_2 MultipleNaturalPerson2"
+        },
+        "multiple_natural_personsMultipleNaturalPersonAddressIdentification2": {
+            "type": "object",
+            "properties": {
+                "clientKey": {
+                    "type": "string",
+                    "description": "Client key\n\nMax length: 22 characters\n\nsource: KD_LNR NUMBER(22)"
+                },
+                "addressTypeCode": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "Address type\n\nMax digits: 2\nRelated lookup-view: AddressType1\n\nsource: ADR_TYP_CD NUMBER(2)"
+                },
+                "validFromDate": {
+                    "$ref": "#/definitions/typeDateWrapper",
+                    "description": "Earliest date of posting\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: VON_DAT DATE"
+                }
+            },
+            "description": "Address identification\n\nsource: KDYI_ADDRESS_IDENTIFICATION_2 MultipleNaturalPersonAddressIdentification2"
+        },
+        "multiple_natural_personsMultipleNaturalPersonAddressIdentification2List": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonAddressIdentification2"
+                    },
+                    "description": "Address identification"
+                }
+            },
+            "description": "Address relationships to the communication address"
+        },
+        "multiple_natural_personsMultipleNaturalPersonIdentification1": {
+            "type": "object",
+            "properties": {
+                "clientKey": {
+                    "type": "string",
+                    "description": "Client key\n\nMax length: 22 characters\n\nsource: KD_LNR NUMBER(22)"
+                },
+                "formattedClientNumber": {
+                    "type": "string",
+                    "description": "External representation of the client number\n\nMax length: 20 characters\nCID\n\nsource: EDIT_KD_NR VARCHAR2(20)"
+                },
+                "messages": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonMessage1List",
+                    "description": "Additional message structure that may contain records with notes/warnings depending on the context. Possible messages/warnings are included in the function descriptions. The constructor of the type that returns an instance of the type.\n\nsource: MESSAGES COLLECTION of ALYI_MESSAGE_1"
+                }
+            },
+            "description": "This type contains attributes to be able to unambiguously identify a client.\nThis type has both the technical key and the external representation of the client number for this purpose.\nThe additional message field makes it possible to communicate a note depending on the context.\n\nsource: KDYI_CUSTOMER_IDENT MultipleNaturalPersonIdentification1"
+        },
+        "multiple_natural_personsMultipleNaturalPersonMessage1": {
+            "type": "object",
+            "properties": {
+                "messageType": {
+                    "$ref": "#/definitions/multiple_natural_personsNotificationType1",
+                    "description": "Message type. Specifies the type of message concerned.\nThis should make it easier for the API consumer to decide how to proceed with the message.\n\nMax length: 20 characters\nValues from enum: NotificationType1\n\nsource: MESSAGE_TYPE VARCHAR2(20)"
+                },
+                "messageGroup": {
+                    "type": "string",
+                    "description": "Group or area of message.\nEnables groups of messages to be defined so that message IDs only need to be unique within this group.\nThis can but does not have to be a message element from the Finnova Message Administration. In principle, it is primarily the API consumer's responsibility to define and prepare the message appropriately for themselves.\n\nMax length: 100 characters\n\nsource: MESSAGE_GROUP VARCHAR2(100)"
+                },
+                "messageId": {
+                    "type": "string",
+                    "description": "Within the messageGroup, this key is used for unique message identification. This may be a message ID from the Finnova Message Administration, but need not necessarily be one. In principle, it is the responsibility of the API consumer to define and prepare the message appropriately \u2013 in particular to determine the message text itself.\n\nMax length: 100 characters\n\nsource: MESSAGE_ID VARCHAR2(100)"
+                },
+                "messageVariable": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonMessageVariable1List",
+                    "description": "Variable components of the message, with the identification of the component and its content in each case.\n\nsource: MESSAGE_VARIABLE COLLECTION of ALYI_MESSAGE_VARIABLE_1"
+                },
+                "correspondingField": {
+                    "type": "string",
+                    "description": "Name of the API field to which the message refers, provided that the message relates to a specific field. Can therefore be blank for general messages.\n\nMax length: 100 characters\n\nsource: CORRESPONDING_FIELD VARCHAR2(100)"
+                },
+                "correctedValue": {
+                    "type": "string",
+                    "description": "Correction value for the field designated in correspondingField.\nOffers the possibility of returning a correction value or suggested correction for a field returned in correspondingField. Therefore, only makes sense in connection with a field name filled in correspondingField.\nThe following standard formats must be complied with for content outside of varchar2:\nPayments:\n- no leading zeros (except between 0.99999 and -0.99999)\n- no grouping separator\n- '.' as decimal separator\n- '.45' and '-.45' not permitted\n- '78.' not permitted\n- leading '+' not permitted Date/Time:\n- YYYY-MM-DD\n- YYYY-MM-DD HH24:MI:SS (e.g. 2018-11-15 13:43:15) Date objects are thus delivered for the consumer as converted to varchar2 with the above templates. The API function documents whether date or date-time is delivered.\n\nMax length: 100 characters\n\nsource: CORRECTED_VALUE VARCHAR2(100)"
+                },
+                "correspondingKey": {
+                    "type": "string",
+                    "description": "Element number or key for the data record/object of a collection element\n\nMax length: 100 characters\n\nsource: CORRESPONDING_KEY VARCHAR2(100)"
+                }
+            },
+            "description": "Message that can be returned to an API consumer.\nIntended in particular for validation APIs. Should be used to deliver non-technical messages, that therefore do not occur in connection with an exception.\nThe possible messages of an API as well as their technical meaning and the possible variable components in them are conclusively documented in the respective API. In principle, it is primarily the API consumer's responsibility to define and prepare the message appropriately, i.e. in particular to define the message text itself.\n\nsource: ALYI_MESSAGE_1 MultipleNaturalPersonMessage1"
+        },
+        "multiple_natural_personsMultipleNaturalPersonMessage1List": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonMessage1"
+                    },
+                    "description": "Message that can be returned to an API consumer.\nIntended in particular for validation APIs. Should be used to deliver non-technical messages, that therefore do not occur in connection with an exception.\nThe possible messages of an API as well as their technical meaning and the possible variable components in them are conclusively documented in the respective API. In principle, it is primarily the API consumer's responsibility to define and prepare the message appropriately, i.e. in particular to define the message text itself."
+                }
+            },
+            "description": "Additional message structure that may contain records with notes/warnings depending on the context. Possible messages/warnings are included in the function descriptions. The constructor of the type that returns an instance of the type."
+        },
+        "multiple_natural_personsMultipleNaturalPersonMessageVariable1": {
+            "type": "object",
+            "properties": {
+                "variableName": {
+                    "type": "string",
+                    "description": "Identification of the variable message part\n\nMax length: 50 characters\n\nsource: VARIABLE_NAME VARCHAR2(50)"
+                },
+                "variableContent": {
+                    "type": "string",
+                    "description": "Content of the variable message part\n\nMax length: 1000 characters\nCID\n\nsource: VARIABLE_CONTENT VARCHAR2(1000)"
+                }
+            },
+            "description": "Contains a variable component of a message.\nIntended for the variable components of messages that are returned to an API consumer.\n\nsource: ALYI_MESSAGE_VARIABLE_1 MultipleNaturalPersonMessageVariable1"
+        },
+        "multiple_natural_personsMultipleNaturalPersonMessageVariable1List": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPersonMessageVariable1"
+                    },
+                    "description": "Contains a variable component of a message.\nIntended for the variable components of messages that are returned to an API consumer."
+                }
+            },
+            "description": "Variable components of the message, with the identification of the component and its content in each case."
+        },
+        "multiple_natural_personsNamingLaw1": {
+            "type": "string",
+            "enum": [
+                "NAMING_LAW1_UNSPECIFIED",
+                "NAMING_LAW1_OLD_NAMIMG_LAW",
+                "NAMING_LAW1_NEW_NAMING_LAW",
+                "NAMING_LAW1_SPOUSE_PLACED_IN_FRONT",
+                "NAMING_LAW1_NAME_BEFORE_MARRIAGE"
+            ],
+            "default": "NAMING_LAW1_UNSPECIFIED",
+            "description": "Enum for the naming law label\n\n@since 3.2023\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_NAMENSRECHT_1 NUMBER(1)\n\n - NAMING_LAW1_UNSPECIFIED: Unspecified\n - NAMING_LAW1_OLD_NAMIMG_LAW: Old naming law according to previous statutory provision\n\nsource: ALTES_NAMENSRECHT\n - NAMING_LAW1_NEW_NAMING_LAW: New naming law according to current statutory provisions\n\nsource: NEUES_NAMENSRECHT\n - NAMING_LAW1_SPOUSE_PLACED_IN_FRONT: Naming rules with spouse's last name placed in front\n\nsource: EHEPARTNER_VORANGESTELLT\n - NAMING_LAW1_NAME_BEFORE_MARRIAGE: Name using last name before marriage\n\nsource: NAME_VOR_HEIRAT"
+        },
+        "multiple_natural_personsNotificationType1": {
+            "type": "object",
+            "properties": {
+                "enumValue": {
+                    "$ref": "#/definitions/NotificationType1EnumValues"
+                },
+                "rawValue": {
+                    "type": "string"
+                }
+            },
+            "description": "Enum wrapper for NotificationType1\nThis enum categorises the different types of messages that can be generated within the system. It is used for the classification of messages in order to simplify the decision for the API consumer as to how to proceed with the respective message. This enum is used in numerous business objects, including addresses, payments, natural persons, organisations and relationships.\n\n@since 5.2021"
+        },
+        "multiple_natural_personsReadMultipleNaturalPerson2Request": {
+            "type": "object",
+            "properties": {
+                "clientKeys": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    },
+                    "description": "Collection from client's technical numbers\n\nMax length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1"
+                },
+                "readFromFcs": {
+                    "type": "boolean",
+                    "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source."
+                }
+            },
+            "description": "Request message for ReadMultipleNaturalPerson2"
+        },
+        "multiple_natural_personsReadMultipleNaturalPerson2Response": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPersons": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPerson2"
+                    },
+                    "description": "Collection from client data regarding a two-person master record\n\nsource: return COLLECTION of KDYI_MEHRERE_PERSONEN_2"
+                }
+            },
+            "description": "Response message for ReadMultipleNaturalPerson2\n\nsource: return COLLECTION of KDYI_MEHRERE_PERSONEN_2"
+        },
+        "multiple_natural_personsUpdateMultipleNaturalPerson4Request": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPerson": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPerson2",
+                    "description": "Identifies a two-person master record\n\nRequired Fields:\n * client_key\n * consulting_firm_code\n * branch_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * last_name\n * language_code\n * is_desired_client\n * is_qr_bill\n * is_self_employed\n * resource_version_id\n\nIgnored Fields:\n * opening_date\n * closing_date\n * client_number\n * formatted_client_number\n * client_designation\n * client_designation_long\n * gender_code\n * gender_partner_code\n * client_category_code\n * legal_status_code\n * client_group_type_code\n * client_main_type_code\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * date_of_death\n * date_of_death_partner\n * client_gui_type_code\n * is_contact_broken_off\n * private_individual_client_key\n * private_individual_partner_client_key\n * sector_code\n * noga_code\n\nsource: P_MehrerePersonen OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2"
+                }
+            },
+            "description": "Request message for UpdateMultipleNaturalPerson4"
+        },
+        "multiple_natural_personsUpdateMultipleNaturalPerson4Response": {
+            "type": "object",
+            "properties": {
+                "clientKey": {
+                    "type": "string",
+                    "description": "Client key\n\nMax length: 22 characters\n\nsource: return NUMBER(22)"
+                }
+            },
+            "description": "Response message for UpdateMultipleNaturalPerson4\n\nsource: return NUMBER(22)"
+        },
+        "multiple_natural_personsUpdateMultipleNaturalPerson5Request": {
+            "type": "object",
+            "properties": {
+                "multipleNaturalPerson": {
+                    "$ref": "#/definitions/multiple_natural_personsMultipleNaturalPerson2",
+                    "description": "The client to be created\n\nRequired Fields:\n * client_key\n * consulting_firm_code\n * branch_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * last_name\n * language_code\n * is_desired_client\n * is_qr_bill\n * is_self_employed\n * resource_version_id\n\nIgnored Fields:\n * opening_date\n * closing_date\n * client_number\n * formatted_client_number\n * client_designation\n * client_designation_long\n * gender_code\n * gender_partner_code\n * client_category_code\n * legal_status_code\n * client_group_type_code\n * client_main_type_code\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * date_of_death\n * date_of_death_partner\n * client_gui_type_code\n * is_contact_broken_off\n * private_individual_client_key\n * private_individual_partner_client_key\n\nsource: P_MehrerePersonen OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2"
+                },
+                "requestId": {
+                    "type": "string"
+                }
+            },
+            "description": "Request message for UpdateMultipleNaturalPerson5"
+        },
+        "multiple_natural_personsUpdateMultipleNaturalPerson5Response": {
+            "type": "object",
+            "properties": {
+                "clientKey": {
+                    "type": "string",
+                    "description": "Client key\n\nMax length: 22 characters\n\nsource: return NUMBER(22)"
+                }
+            },
+            "description": "Response message for UpdateMultipleNaturalPerson5\n\nsource: return NUMBER(22)"
+        },
+        "protobufAny": {
+            "type": "object",
+            "properties": {
+                "@type": {
+                    "type": "string",
+                    "description": "A URL/resource name that uniquely identifies the type of the serialized\nprotocol buffer message. This string must contain at least\none \"/\" character. The last segment of the URL's path must represent\nthe fully qualified name of the type (as in\n`path/google.protobuf.Duration`). The name should be in a canonical form\n(e.g., leading \".\" is not accepted).\n\nIn practice, teams usually precompile into the binary all types that they\nexpect it to use in the context of Any. However, for URLs which use the\nscheme `http`, `https`, or no scheme, one can optionally set up a type\nserver that maps type URLs to message definitions as follows:\n\n* If no scheme is provided, `https` is assumed.\n* An HTTP GET on the URL must yield a [google.protobuf.Type][]\n  value in binary format, or produce an error.\n* Applications are allowed to cache lookup results based on the\n  URL, or have them precompiled into a binary to avoid any\n  lookup. Therefore, binary compatibility needs to be preserved\n  on changes to types. (Use versioned type names to manage\n  breaking changes.)\n\nNote: this functionality is not currently available in the official\nprotobuf release, and it is not used for type URLs beginning with\ntype.googleapis.com. As of May 2023, there are no widely used type server\nimplementations and no plans to implement one.\n\nSchemes other than `http`, `https` (or the empty scheme) might be\nused with implementation specific semantics."
+                }
+            },
+            "additionalProperties": {
+                
+            },
+            "description": "`Any` contains an arbitrary serialized protocol buffer message along with a\nURL that describes the type of the serialized message.\n\nProtobuf library provides support to pack/unpack Any values in the form\nof utility functions or additional generated methods of the Any type.\n\nExample 1: Pack and unpack a message in C++.\n\n    Foo foo = ...;\n    Any any;\n    any.PackFrom(foo);\n    ...\n    if (any.UnpackTo(&foo)) {\n      ...\n    }\n\nExample 2: Pack and unpack a message in Java.\n\n    Foo foo = ...;\n    Any any = Any.pack(foo);\n    ...\n    if (any.is(Foo.class)) {\n      foo = any.unpack(Foo.class);\n    }\n    // or ...\n    if (any.isSameTypeAs(Foo.getDefaultInstance())) {\n      foo = any.unpack(Foo.getDefaultInstance());\n    }\n\n Example 3: Pack and unpack a message in Python.\n\n    foo = Foo(...)\n    any = Any()\n    any.Pack(foo)\n    ...\n    if any.Is(Foo.DESCRIPTOR):\n      any.Unpack(foo)\n      ...\n\n Example 4: Pack and unpack a message in Go\n\n     foo := &pb.Foo{...}\n     any, err := anypb.New(foo)\n     if err != nil {\n       ...\n     }\n     ...\n     foo := &pb.Foo{}\n     if err := any.UnmarshalTo(foo); err != nil {\n       ...\n     }\n\nThe pack methods provided by protobuf library will by default use\n'type.googleapis.com/full.type.name' as the type URL and the unpack\nmethods only use the fully qualified type name after the last '/'\nin the type URL, for example \"foo.bar.com/x/y.z\" will yield type\nname \"y.z\".\n\nJSON\n====\nThe JSON representation of an `Any` value uses the regular\nrepresentation of the deserialized, embedded message, with an\nadditional field `@type` which contains the type URL. Example:\n\n    package google.profile;\n    message Person {\n      string first_name = 1;\n      string last_name = 2;\n    }\n\n    {\n      \"@type\": \"type.googleapis.com/google.profile.Person\",\n      \"firstName\": <string>,\n      \"lastName\": <string>\n    }\n\nIf the embedded message type is well-known and has a custom JSON\nrepresentation, that representation will be embedded adding a field\n`value` which holds the custom JSON in addition to the `@type`\nfield. Example (for message [google.protobuf.Duration][]):\n\n    {\n      \"@type\": \"type.googleapis.com/google.protobuf.Duration\",\n      \"value\": \"1.212s\"\n    }"
+        },
+        "rpcStatus": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32",
+                    "description": "The status code, which should be an enum value of\n[google.rpc.Code][google.rpc.Code]."
+                },
+                "message": {
+                    "type": "string",
+                    "description": "A developer-facing error message, which should be in English. Any\nuser-facing error message should be localized and sent in the\n[google.rpc.Status.details][google.rpc.Status.details] field, or localized\nby the client."
+                },
+                "details": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "$ref": "#/definitions/protobufAny"
+                    },
+                    "description": "A list of messages that carry the error details.  There is a common set of\nmessage types for APIs to use."
+                }
+            },
+            "description": "The `Status` type defines a logical error model that is suitable for\ndifferent programming environments, including REST APIs and RPC APIs. It is\nused by [gRPC](https://github.com/grpc). Each `Status` message contains\nthree pieces of data: error code, error message, and error details.\n\nYou can find out more about this error model and how to work with it in the\n[API Design Guide](https://cloud.google.com/apis/design/errors)."
+        },
+        "typeDateWrapper": {
+            "type": "object",
+            "properties": {
+                "value": {
+                    "type": "string",
+                    "description": "Represent a ISO8601 date format, e.g 2024-11-13 (LocalDate)"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "Bearer": {
+            "type": "apiKey",
+            "description": "Authentication token, prefixed by Bearer: Bearer {token}",
+            "name": "Authorization",
+            "in": "header"
+        }
+    },
+    "security": [
+        {
+            "Bearer": [
+                
+            ]
+        }
+    ]
+}

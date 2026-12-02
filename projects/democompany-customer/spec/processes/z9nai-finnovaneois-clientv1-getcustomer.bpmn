@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:zeebe="http://camunda.org/schema/zeebe/1.0" id="Definitions_z9nai-finnovaNeoIs-clientV1-GetCustomer" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="z9nai-finnovaNeoIs-clientV1-GetCustomer" name="Get Customer" isExecutable="false">
+    <bpmn:startEvent id="StartEvent" name="Start">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent" targetRef="KundenHaupttypErmittelnTask" />
+    <bpmn:serviceTask id="KundenHaupttypErmittelnTask" name="Kunden haupttyp ermitteln">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="z9nai-finnovaNeoIs-partnerV1.GetPartnerGetClientMainTypeByClient1" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_KundenhaupttypErmittelnTask_CallService</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_KundenhaupttypErmittelnTask_CallService" sourceRef="KundenHaupttypErmittelnTask" targetRef="KundenhaupttypGateway" />
+    <bpmn:exclusiveGateway id="KundenhaupttypGateway" name="Kundenhaupttyp?" default="Flow_KundenhaupttypGateway_FirmaUbrigeEndEvent">
+      <bpmn:incoming>Flow_KundenhaupttypErmittelnTask_CallService</bpmn:incoming>
+      <bpmn:outgoing>Flow_KundenhaupttypGateway_EndEvent</bpmn:outgoing>
+      <bpmn:outgoing>Flow_KundenhaupttypGateway_ZweierstammEndEvent</bpmn:outgoing>
+      <bpmn:outgoing>Flow_KundenhaupttypGateway_FirmaUbrigeEndEvent</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_KundenhaupttypGateway_EndEvent" name="Einzelperson" sourceRef="KundenhaupttypGateway" targetRef="EinzelpersonLesenTask">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=clientMainType = "NATURAL_PERSON"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:endEvent id="EndeEndEvent" name="ende">
+      <bpmn:incoming>Flow_0tdicth</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_KundenhaupttypGateway_ZweierstammEndEvent" name="Zweierstamm" sourceRef="KundenhaupttypGateway" targetRef="ZweierstammLesenTask">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=clientMainType = "MULTIPLE_NATURAL_PERSON"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_KundenhaupttypGateway_FirmaUbrigeEndEvent" name="Firma/Übrige" sourceRef="KundenhaupttypGateway" targetRef="OrganisationLesenTask" />
+    <bpmn:serviceTask id="EinzelpersonLesenTask" name="Einzelperson lesen">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="z9nai-finnovaNeoIs-constructNaturalPerson2V1.PostReadNaturalPerson2" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_KundenhaupttypGateway_EndEvent</bpmn:incoming>
+      <bpmn:outgoing>Flow_EinzelpersonLesenTask_EndEvent</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_EinzelpersonLesenTask_EndEvent" sourceRef="EinzelpersonLesenTask" targetRef="Gateway_1jmeo61" />
+    <bpmn:serviceTask id="ZweierstammLesenTask" name="Zweierstamm lesen">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PostReadMultipleNaturalPerson2" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_KundenhaupttypGateway_ZweierstammEndEvent</bpmn:incoming>
+      <bpmn:outgoing>Flow_ZweierstammLesenTask_ZweierstammEndEvent</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_ZweierstammLesenTask_ZweierstammEndEvent" sourceRef="ZweierstammLesenTask" targetRef="Gateway_1jmeo61" />
+    <bpmn:serviceTask id="OrganisationLesenTask" name="Organisation lesen">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="z9nai-finnovaNeoIs-organisationV1.PostReadOrganisation2" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_KundenhaupttypGateway_FirmaUbrigeEndEvent</bpmn:incoming>
+      <bpmn:outgoing>Flow_OrganisationLesenTask_FirmaUbrigeEndEvent</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_OrganisationLesenTask_FirmaUbrigeEndEvent" sourceRef="OrganisationLesenTask" targetRef="Gateway_1jmeo61" />
+    <bpmn:exclusiveGateway id="Gateway_1jmeo61">
+      <bpmn:incoming>Flow_ZweierstammLesenTask_ZweierstammEndEvent</bpmn:incoming>
+      <bpmn:incoming>Flow_EinzelpersonLesenTask_EndEvent</bpmn:incoming>
+      <bpmn:incoming>Flow_OrganisationLesenTask_FirmaUbrigeEndEvent</bpmn:incoming>
+      <bpmn:outgoing>Flow_0nw2lr6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0nw2lr6" sourceRef="Gateway_1jmeo61" targetRef="Activity_0z1wcpy" />
+    <bpmn:sequenceFlow id="Flow_0tdicth" sourceRef="Activity_0z1wcpy" targetRef="EndeEndEvent" />
+    <bpmn:scriptTask id="Activity_0z1wcpy">
+      <bpmn:incoming>Flow_0nw2lr6</bpmn:incoming>
+      <bpmn:outgoing>Flow_0tdicth</bpmn:outgoing>
+    </bpmn:scriptTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="z9nai-finnovaNeoIs-clientV1-GetCustomer">
+      <bpmndi:BPMNShape id="ZweierstammEndEvent_di" bpmnElement="EndeEndEvent">
+        <dc:Bounds x="1172" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1178" y="248" width="25" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ZweierstammLesenTask_di" bpmnElement="ZweierstammLesenTask">
+        <dc:Bounds x="700" y="190" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1jmeo61_di" bpmnElement="Gateway_1jmeo61" isMarkerVisible="true">
+        <dc:Bounds x="925" y="205" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KundenhaupttypErmittelnTask_di" bpmnElement="KundenHaupttypErmittelnTask">
+        <dc:Bounds x="300" y="190" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="KundenhaupttypGateway_di" bpmnElement="KundenhaupttypGateway" isMarkerVisible="true">
+        <dc:Bounds x="542" y="205" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="465.5" y="248" width="87" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_di" bpmnElement="StartEvent">
+        <dc:Bounds x="162" y="212" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="168" y="248" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EinzelpersonLesenTask_di" bpmnElement="EinzelpersonLesenTask">
+        <dc:Bounds x="700" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="OrganisationLesenTask_di" bpmnElement="OrganisationLesenTask">
+        <dc:Bounds x="700" y="300" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0u0uw7k_di" bpmnElement="Activity_0z1wcpy">
+        <dc:Bounds x="1020" y="190" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="198" y="230" />
+        <di:waypoint x="300" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_KundenhaupttypErmittelnTask_CallService_di" bpmnElement="Flow_KundenhaupttypErmittelnTask_CallService">
+        <di:waypoint x="400" y="230" />
+        <di:waypoint x="542" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_KundenhaupttypGateway_EndEvent_di" bpmnElement="Flow_KundenhaupttypGateway_EndEvent">
+        <di:waypoint x="567" y="205" />
+        <di:waypoint x="567" y="120" />
+        <di:waypoint x="700" y="120" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="488" y="156" width="64" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_KundenhaupttypGateway_ZweierstammEndEvent_di" bpmnElement="Flow_KundenhaupttypGateway_ZweierstammEndEvent">
+        <di:waypoint x="592" y="230" />
+        <di:waypoint x="700" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="596" y="193" width="67" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_KundenhaupttypGateway_FirmaUbrigeEndEvent_di" bpmnElement="Flow_KundenhaupttypGateway_FirmaUbrigeEndEvent">
+        <di:waypoint x="567" y="255" />
+        <di:waypoint x="567" y="340" />
+        <di:waypoint x="700" y="340" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="550" y="289" width="64" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_EinzelpersonLesenTask_EndEvent_di" bpmnElement="Flow_EinzelpersonLesenTask_EndEvent">
+        <di:waypoint x="800" y="120" />
+        <di:waypoint x="950" y="120" />
+        <di:waypoint x="950" y="205" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_ZweierstammLesenTask_ZweierstammEndEvent_di" bpmnElement="Flow_ZweierstammLesenTask_ZweierstammEndEvent">
+        <di:waypoint x="800" y="230" />
+        <di:waypoint x="925" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_OrganisationLesenTask_FirmaUbrigeEndEvent_di" bpmnElement="Flow_OrganisationLesenTask_FirmaUbrigeEndEvent">
+        <di:waypoint x="800" y="340" />
+        <di:waypoint x="950" y="340" />
+        <di:waypoint x="950" y="255" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0nw2lr6_di" bpmnElement="Flow_0nw2lr6">
+        <di:waypoint x="975" y="230" />
+        <di:waypoint x="1020" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0tdicth_di" bpmnElement="Flow_0tdicth">
+        <di:waypoint x="1120" y="230" />
+        <di:waypoint x="1172" y="230" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
