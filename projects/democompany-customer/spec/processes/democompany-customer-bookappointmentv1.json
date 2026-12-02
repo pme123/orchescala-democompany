@@ -9,7 +9,7 @@
   "status": "draft",
   "description": "",
   "createdAt": "2026-10-06",
-  "updatedAt": "2026-11-11T14:47:56+01:00",
+  "updatedAt": "2026-11-03T09:38:25+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
@@ -68,7 +68,7 @@
       "id": "SendVerificationEmailTask",
       "kind": "service",
       "name": "E-Mail-Bestätigung senden",
-      "status": "changed",
+      "status": "implemented",
       "topic": "democompany-services-smtpV1-SendMail",
       "inputs": [
         {
