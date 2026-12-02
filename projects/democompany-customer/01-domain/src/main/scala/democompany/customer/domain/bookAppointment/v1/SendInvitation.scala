@@ -2,7 +2,6 @@ package democompany.customer.domain.bookAppointment.v1
 
 import democompany.customer.domain.bookAppointment.v1.schema.*
 
-/** Schickt die Einladung (.ics) an Kunde und Berater - so steht der Termin in Outlook. */
 object SendInvitation extends CompanyBpmnCustomTaskDsl:
 
   val topicName = "democompany-customer-bookAppointmentV1-SendInvitation"
@@ -24,7 +23,10 @@ object SendInvitation extends CompanyBpmnCustomTaskDsl:
       appointment = Appointment.example,
       contact = Contact.example
     )
-    lazy val exampleMinimal = example
+    lazy val exampleMinimal = example.copy(
+      appointment = Appointment.exampleMinimal,
+      contact = Contact.exampleMinimal
+    )
   end In
 
   /** Schickt die Einladung (.ics) an Kunde und Berater - so steht der Termin in Outlook. */

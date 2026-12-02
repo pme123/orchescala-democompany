@@ -2,7 +2,6 @@ package democompany.customer.domain.updateAvailability.v1
 
 import democompany.customer.domain.updateAvailability.v1.schema.*
 
-/** Liest die belegten Zeiten eines Beraters (Kalender-Mock, später Outlook über Graph). */
 object ReadCalendar extends CompanyBpmnCustomTaskDsl:
 
   val topicName = "democompany-customer-updateAvailabilityV1-ReadCalendar"
@@ -24,7 +23,9 @@ object ReadCalendar extends CompanyBpmnCustomTaskDsl:
       advisor = Advisor.example,
       daysAhead = 21
     )
-    lazy val exampleMinimal = example
+    lazy val exampleMinimal = example.copy(
+      advisor = Advisor.exampleMinimal
+    )
   end In
 
   /** Liest die belegten Zeiten eines Beraters (Kalender-Mock, später Outlook über Graph). */

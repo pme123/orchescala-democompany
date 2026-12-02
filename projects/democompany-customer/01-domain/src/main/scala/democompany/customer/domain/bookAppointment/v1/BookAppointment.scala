@@ -36,6 +36,8 @@ object BookAppointment extends CompanyBpmnProcessDsl:
       remark = Some("Bitte mit Parkplatz")
     )
     lazy val exampleMinimal = example.copy(
+      appointment = Appointment.exampleMinimal,
+      contact = Contact.exampleMinimal,
       remark = None
     )
   end In

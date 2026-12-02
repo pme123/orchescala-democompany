@@ -2,7 +2,6 @@ package democompany.customer.domain.updateAvailability.v1
 
 import democompany.customer.domain.updateAvailability.v1.schema.*
 
-/** Lädt die Berater mit der Rolle kundenberater. */
 object LoadAdvisors extends CompanyBpmnCustomTaskDsl:
 
   val topicName = "democompany-customer-updateAvailabilityV1-LoadAdvisors"
