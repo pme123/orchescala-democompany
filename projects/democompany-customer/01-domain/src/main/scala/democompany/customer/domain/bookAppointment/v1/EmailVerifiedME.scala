@@ -2,7 +2,6 @@ package democompany.customer.domain.bookAppointment.v1
 
 import democompany.customer.domain.bookAppointment.v1.schema.*
 
-/** Der Kunde hat den Link in der Opt-in-Mail angeklickt. */
 object EmailVerifiedME extends CompanyBpmnMessageEventDsl:
 
   val messageName = "democompany-customer-bookAppointmentV1-emailVerified"

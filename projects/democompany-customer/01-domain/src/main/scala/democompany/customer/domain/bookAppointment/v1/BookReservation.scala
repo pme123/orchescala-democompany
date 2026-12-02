@@ -2,7 +2,6 @@ package democompany.customer.domain.bookAppointment.v1
 
 import democompany.customer.domain.bookAppointment.v1.schema.*
 
-/** Setzt die Reservierung auf gebucht. */
 object BookReservation extends CompanyBpmnCustomTaskDsl:
 
   val topicName = "democompany-customer-bookAppointmentV1-BookReservation"

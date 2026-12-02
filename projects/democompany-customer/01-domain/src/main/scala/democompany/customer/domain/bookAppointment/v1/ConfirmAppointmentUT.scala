@@ -2,7 +2,6 @@ package democompany.customer.domain.bookAppointment.v1
 
 import democompany.customer.domain.bookAppointment.v1.schema.*
 
-/** Der Berater nimmt den Termin an oder lehnt ihn mit Begründung ab. */
 object ConfirmAppointmentUT extends CompanyBpmnUserTaskDsl:
 
   val name = "ConfirmAppointmentTask"
@@ -31,6 +30,8 @@ object ConfirmAppointmentUT extends CompanyBpmnUserTaskDsl:
       remark = Some("Beispiel")
     )
     lazy val exampleMinimal = example.copy(
+      appointment = Appointment.exampleMinimal,
+      contact = Contact.exampleMinimal,
       remark = None
     )
   end In

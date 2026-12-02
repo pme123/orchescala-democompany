@@ -2,7 +2,6 @@ package democompany.customer.domain.bookAppointment.v1
 
 import democompany.customer.domain.bookAppointment.v1.schema.*
 
-/** Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest: nach dem Opt-in läuft sie nicht mehr ab, bis der Berater entschieden hat. */
 object AssignCustomer extends CompanyBpmnCustomTaskDsl:
 
   val topicName = "democompany-customer-bookAppointmentV1-AssignCustomer"
@@ -27,7 +26,9 @@ object AssignCustomer extends CompanyBpmnCustomTaskDsl:
       reservationId = "anna.berater-2026-10-20T09:00",
       token = "0b1c9a4e-7a43-4f0e-9d39-3a3f6c2d8e11"
     )
-    lazy val exampleMinimal = example
+    lazy val exampleMinimal = example.copy(
+      contact = Contact.exampleMinimal
+    )
   end In
 
   /** Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest: nach dem Opt-in läuft sie nicht mehr ab, bis der Berater entschieden hat. */

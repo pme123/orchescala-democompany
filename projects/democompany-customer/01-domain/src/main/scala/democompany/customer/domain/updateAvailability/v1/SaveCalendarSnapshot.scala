@@ -2,7 +2,6 @@ package democompany.customer.domain.updateAvailability.v1
 
 import democompany.customer.domain.updateAvailability.v1.schema.*
 
-/** Speichert die belegten Zeiten des Beraters (ersetzt den letzten Stand). */
 object SaveCalendarSnapshot extends CompanyBpmnCustomTaskDsl:
 
   val topicName = "democompany-customer-updateAvailabilityV1-SaveCalendarSnapshot"
@@ -25,6 +24,7 @@ object SaveCalendarSnapshot extends CompanyBpmnCustomTaskDsl:
       busy = Seq(BusyPeriod.example)
     )
     lazy val exampleMinimal = example.copy(
+      advisor = Advisor.exampleMinimal,
       busy = Seq.empty
     )
   end In

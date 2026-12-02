@@ -2,7 +2,6 @@ package democompany.customer.domain.bookAppointment.v1
 
 import democompany.customer.domain.bookAppointment.v1.schema.*
 
-/** Terminregeln: Dauer, Vorlaufzeit, Zeitfenster, Puffer, Berater-Pool und ob der Berater bestätigt. */
 object AppointmentRulesDmn extends CompanyBpmnDecisionDsl:
 
   val decisionId = "democompany-customer-bookAppointmentV1-AppointmentRules"
