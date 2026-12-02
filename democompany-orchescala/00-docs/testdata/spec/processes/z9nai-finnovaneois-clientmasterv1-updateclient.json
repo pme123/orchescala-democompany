@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "slug": "z9nai-finnovaneois-clientmasterv1-updateclient",
+  "name": "Update Client",
+  "title": "Update Client",
+  "processId": "z9nai-finnovaNeoIs-clientMasterV1-UpdateClient",
+  "project": "z9nai-finnovaNeoIs",
+  "engine": "c7",
+  "status": "draft",
+  "description": "",
+  "createdAt": "2026-11-11T06:43:08+01:00",
+  "updatedAt": "2026-11-17T16:10:14+01:00",
+  "variables": [],
+  "steps": [
+    {
+      "id": "StartEvent",
+      "kind": "start",
+      "name": "Start",
+      "status": "draft"
+    },
+    {
+      "id": "GetClientClientKeyTask",
+      "kind": "service",
+      "name": "Get Client Client Key",
+      "status": "changed",
+      "manualOutMapping": false,
+      "serviceId": "z9nai-finnovaNeoIs-clientMasterV1.GetClientClientKey",
+      "topic": "z9nai-finnovaNeoIs-clientMasterV1.GetClientClientKey",
+      "inputs": [
+        {
+          "name": "clientKey",
+          "expression": ""
+        },
+        {
+          "name": "readFromFcs",
+          "expression": "",
+          "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source. Default is _false_."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "existingClient",
+          "expression": "= client"
+        },
+        {
+          "name": "composedClient",
+          "expression": "= composedClient",
+          "description": "Der gelesene Kunde strukturiert (gleiche Felder wie _client_): Person, mehrere Personen oder Firma",
+          "disabled": true,
+          "fromService": true
+        }
+      ]
+    },
+    {
+      "id": "AddResourceVersionIdTask",
+      "kind": "manual",
+      "name": "Add resource Version Id",
+      "status": "draft",
+      "inputs": [
+        {
+          "name": "resourceVersionId",
+          "expression": "= existingClient.resourceVersionId"
+        },
+        {
+          "name": "client",
+          "expression": "= client"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "newClient",
+          "expression": "= newClient"
+        }
+      ]
+    },
+    {
+      "id": "PutClientTask",
+      "kind": "service",
+      "name": "Put Client",
+      "status": "changed",
+      "manualOutMapping": false,
+      "serviceId": "z9nai-finnovaNeoIs-clientMasterV1.PutClient",
+      "topic": "z9nai-finnovaNeoIs-clientMasterV1.PutClient",
+      "inputs": [
+        {
+          "name": "client",
+          "expression": "= client",
+          "description": "Der gelesene Kunde: Person, mehrere Personen oder Firma"
+        }
+      ],
+      "outputs": []
+    },
+    {
+      "id": "EndEvent",
+      "kind": "end",
+      "name": "Ende",
+      "status": "draft"
+    }
+  ],
+  "types": [
+    {
+      "id": "t-63d4c20563",
+      "name": "In",
+      "kind": "case",
+      "status": "draft",
+      "root": true,
+      "fields": [
+        {
+          "id": "f-ca6bbe2aff",
+          "name": "client",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client"
+        }
+      ]
+    },
+    {
+      "id": "t-107e96ea6b",
+      "name": "Out",
+      "kind": "case",
+      "status": "draft",
+      "processOut": true,
+      "fields": []
+    }
+  ],
+  "service": {
+    "api": "clientMaster",
+    "apiVersion": 1,
+    "name": "UpdateClient"
+  },
+  "interactions": []
+}

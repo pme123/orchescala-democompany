@@ -9,14 +9,9 @@
   "status": "draft",
   "description": "Beispiel für das Pattern «Einmalige Ausführung».\nDer Prozess startet über eine Nachricht (Name = Prozess-ID) mit einem `businessKey`. Solange er\nläuft, fängt ein nicht unterbrechender Ereignis-Subprozess dieselbe Nachricht - ein zweiter Start\nmit demselben `businessKey` landet in der laufenden Instanz (`alreadyRunning = true`) statt eine\nzweite zu starten.",
   "createdAt": "2026-11-02",
-  "updatedAt": "2026-11-03T08:49:44+01:00",
+  "updatedAt": "2026-11-06T16:00:39+01:00",
   "variables": [],
   "timeToLive": "5",
-  "patterns": [
-    {
-      "id": "unique-execution"
-    }
-  ],
   "steps": [
     {
       "id": "StartEvent",
@@ -111,7 +106,8 @@
           "name": "Start-Nachricht nochmals",
           "status": "implemented",
           "eventKind": "message",
-          "messageName": "democompany-patterns-uniqueExecutionV1"
+          "messageName": "democompany-patterns-uniqueExecutionV1",
+          "pattern": "unique-execution"
         },
         {
           "id": "AlreadyRunningEndEvent",
@@ -123,7 +119,8 @@
               "name": "alreadyRunning",
               "expression": "= true"
             }
-          ]
+          ],
+          "pattern": "unique-execution"
         }
       ],
       "orphan": true,
@@ -241,5 +238,10 @@
   ],
   "epics": [
     "pattern"
+  ],
+  "patterns": [
+    {
+      "id": "unique-execution"
+    }
   ]
 }

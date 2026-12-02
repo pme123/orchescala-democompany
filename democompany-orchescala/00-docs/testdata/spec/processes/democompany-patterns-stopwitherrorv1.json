@@ -9,7 +9,7 @@
   "status": "changed",
   "description": "Beispiel für das Pattern «Prozess mit Fehler stoppen»: ist der Kunde gesperrt (`blocked`), bleibt\nder Prozess mit einem Incident stehen - Meldung «Kunde <Name> ist gesperrt.». Sonst endet er mit\n`succeeded`.",
   "createdAt": "2026-11-02",
-  "updatedAt": "2026-11-02T16:49:36+01:00",
+  "updatedAt": "2026-11-06T15:47:02+01:00",
   "variables": [],
   "steps": [
     {
@@ -259,5 +259,8 @@
       ]
     }
   ],
-  "interactions": []
+  "interactions": [],
+  "epics": [
+    "pattern"
+  ]
 }

@@ -10,10 +10,10 @@ File- and Line count for **InitWorkerDsl** files:
 
  - democompany-cards: 19 of 1 Files
  - democompany-customer: 88 of 2 Files
- - democompany-patterns: 164 of 8 Files
+ - democompany-patterns: 185 of 9 Files
  - democompany-services: 0 of 0 Files
 
-**Total** scala: **271** of **11** Files
+**Total** scala: **292** of **12** Files
 
 ********************
 
@@ -33,9 +33,9 @@ File- and Line count for **ServiceWorkerDsl** files:
  - democompany-cards: 0 of 0 Files
  - democompany-customer: 0 of 0 Files
  - democompany-patterns: 0 of 0 Files
- - democompany-services: 45 of 2 Files
+ - democompany-services: 61 of 3 Files
 
-**Total** scala: **45** of **2** Files
+**Total** scala: **61** of **3** Files
 
 
 ********************
@@ -44,10 +44,10 @@ File- and Line count for **bpmn** files:
 
  - democompany-cards: 1385 of 3 Files
  - democompany-customer: 1327 of 4 Files
- - democompany-patterns: 2493 of 18 Files
+ - democompany-patterns: 2836 of 20 Files
  - democompany-services: 0 of 0 Files
 
-**Total** bpmn: **5205** of **25** Files
+**Total** bpmn: **5548** of **27** Files
 
 ********************
 
@@ -66,10 +66,10 @@ File- and Line count for **scala** files:
 
  - democompany-cards: 1101 of 30 Files
  - democompany-customer: 2612 of 58 Files
- - democompany-patterns: 1681 of 52 Files
- - democompany-services: 814 of 26 Files
+ - democompany-patterns: 1907 of 59 Files
+ - democompany-services: 943 of 31 Files
 
-**Total** scala: **6208** of **166** Files
+**Total** scala: **6563** of **178** Files
 
 
         

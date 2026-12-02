@@ -1,0 +1,2516 @@
+{
+  "kind": "serviceCollection",
+  "version": 1,
+  "slug": "z9nai-finnovaneois-client-master",
+  "title": "Client Master",
+  "project": "z9nai-finnovaNeoIs",
+  "api": "clientMaster",
+  "apiVersion": 1,
+  "status": "draft",
+  "createdAt": "2026-11-11T08:06:26+01:00",
+  "updatedAt": "2026-11-12T18:50:35+01:00",
+  "types": [
+    {
+      "id": "t-33de6829e8",
+      "name": "Client",
+      "kind": "enum",
+      "status": "implemented",
+      "description": "Der gelesene Kunde – je nach Kundenhaupttyp eine Person, mehrere Personen oder eine Firma. Die gemeinsamen Felder von NaturalPerson3, MultipleNaturalPerson2 und Organisation3 stehen auf der Auswahl, die eigenen Felder im jeweiligen Fall.",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client",
+      "fields": [
+        {
+          "id": "f-bd0d7125b2",
+          "name": "clientKey",
+          "type": "String",
+          "optional": true,
+          "example": "defaultClientKey.toString"
+        },
+        {
+          "id": "f-dd29fbf4c6",
+          "name": "clientNumber",
+          "type": "String",
+          "optional": true,
+          "example": "defaultClientNumber.toString"
+        },
+        {
+          "id": "f-f501f8f524",
+          "name": "formattedClientNumber",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-8bf005d0c3",
+          "name": "clientMainTypeCode",
+          "type": "t-fdac5c0ece",
+          "optional": true,
+          "example": "ClientMainType1.CLIENT_MAIN_TYPE1_UNSPECIFIED"
+        },
+        {
+          "id": "f-3875b1efef",
+          "name": "clientDesignation",
+          "type": "String",
+          "optional": true,
+          "example": "defaultClientDesignation"
+        },
+        {
+          "id": "f-e9042b5d56",
+          "name": "clientDesignationLong",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-452faf69d4",
+          "name": "salutation",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-6e21fcb62c",
+          "name": "supplementNameCompany",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-36e67a4bfb",
+          "name": "openingDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-cc002e2b41",
+          "name": "closingDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-5f0084a4d6",
+          "name": "internalAnnotation",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-665dfe1bc6",
+          "name": "consultingFirmCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-a7271510e4",
+          "name": "isOccupationalPension",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-083f3ed4f9",
+          "name": "isFinancialIntermediary",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-1b950bf85e",
+          "name": "clientCategoryCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-7638729bf9",
+          "name": "assetPotentialCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-175ba68cc3",
+          "name": "clientGroupTypeCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-67c359e3a7",
+          "name": "isInternationalVisibility",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-3946e763d2",
+          "name": "clientContactFrequencyCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-8c1a12ba90",
+          "name": "isBulkMailing",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-546c143172",
+          "name": "mifidCode",
+          "type": "t-b167d18048",
+          "optional": true,
+          "example": "Mifid1.MIFID1_UNSPECIFIED"
+        },
+        {
+          "id": "f-944e702d6c",
+          "name": "legalStatusCharacteristicCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-ddc55e4d44",
+          "name": "legalStatusCharacteristic2Code",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-25a1b6422b",
+          "name": "legalStatusCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-8fcde8d0dd",
+          "name": "clientSegmentCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-71d5bc6b7b",
+          "name": "clientStatusCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-ba5620f93f",
+          "name": "purposeBusRelationshipComment",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-aa6e8b5951",
+          "name": "purposeBusRelationshipCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-d4e4a23bde",
+          "name": "isVip",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-464ed1794e",
+          "name": "riskClassCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-15f5b9ca29",
+          "name": "isQrBill",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-fa66786bff",
+          "name": "branchCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-d343ff92de",
+          "name": "languageCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-f6a3728eae",
+          "name": "resourceVersionId",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-b7beb43d61",
+          "name": "isMainBankDesignation",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-bf6355db5e",
+          "name": "carreerProspects",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-1d5690ac33",
+          "name": "personalProspects",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-00c055edab",
+          "name": "legalCategoryCode",
+          "type": "t-1315c7e473",
+          "optional": true,
+          "example": "LegalCategoryClient2.LEGAL_CATEGORY_CLIENT2_UNDEFINED"
+        },
+        {
+          "id": "f-eccd590c36",
+          "name": "isDormant",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-5a17955040",
+          "name": "dormantSinceDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-d5c0618cd6",
+          "name": "clientGuiTypeCode",
+          "type": "t-d9263990c5",
+          "optional": true,
+          "example": "ClientGuiType1.CLIENT_GUI_TYPE1_PRIVATE_INDIVIDUAL"
+        },
+        {
+          "id": "f-85311e4dce",
+          "name": "isContactBrokenOff",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-b2266ca283",
+          "name": "isDesiredClient",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-cd0d56d340",
+          "name": "noga25Code",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-19c399a178",
+          "name": "sectorCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-e48cd327a1",
+          "name": "nogaCode",
+          "type": "String",
+          "optional": true,
+          "example": "defaultNogaCode"
+        }
+      ],
+      "values": [
+        {
+          "name": "Person",
+          "fields": [
+            {
+              "id": "f-a2a8ec8b9f",
+              "name": "ahvNumber",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-5a865fe2d3",
+              "name": "formOfAddressCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-7570382fd7",
+              "name": "titleCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-718e948bb6",
+              "name": "firstName",
+              "type": "String",
+              "optional": true,
+              "example": "defaultFirstName",
+              "exampleImports": []
+            },
+            {
+              "id": "f-364d62eec2",
+              "name": "officialFirstName",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-6362771bd9",
+              "name": "lastName",
+              "type": "String",
+              "optional": true,
+              "example": "defaultLastName",
+              "exampleImports": []
+            },
+            {
+              "id": "f-39df815650",
+              "name": "officialLastName",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-66ea6e325b",
+              "name": "lastNameBeforeMarriage",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-0233cf5720",
+              "name": "officialLastNameBeforeMarriage",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-6dd16aaf69",
+              "name": "isLastNameWifePrefixed",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-0b9dda9fca",
+              "name": "isLastNameHusbandPrefixed",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-cd89e64a4d",
+              "name": "isNewNamingLaw",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-1c5cc1dbd5",
+              "name": "dateOfBirth",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-fc7d368f37",
+              "name": "placeOfBirth",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-279b94e00d",
+              "name": "placeOfBirthCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-83dc51705e",
+              "name": "countryOfBirthCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-2c39fb92d8",
+              "name": "placeOfOriginCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-f899d396a2",
+              "name": "placeOfOrigin2Code",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-9c90bcf4e7",
+              "name": "nationalityCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-982d0f8503",
+              "name": "nationality2Code",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-720068a658",
+              "name": "genderCode",
+              "type": "t-3137bf503d",
+              "optional": true,
+              "example": "Gender1.GENDER1_NONE"
+            },
+            {
+              "id": "f-1234dd4c07",
+              "name": "maritalStatusCode",
+              "type": "t-7034cc3f96",
+              "optional": true,
+              "example": "MaritalStatus1.MARITAL_STATUS1_NONE"
+            },
+            {
+              "id": "f-fd5e4ee34d",
+              "name": "maritalStatusDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-14454e780a",
+              "name": "matrimonialPropertyRegimeCode",
+              "type": "t-3a1c3daa5e",
+              "optional": true,
+              "example": "MatrimonialPropertyRegime1.MATRIMONIAL_PROPERTY_REGIME1_NONE"
+            },
+            {
+              "id": "f-4018e2054e",
+              "name": "residencePermitCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-a72de77bfd",
+              "name": "residencePermitDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-af9dbc151f",
+              "name": "professionCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-251ffe9fc7",
+              "name": "isSelfEmployed",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-d60a856c47",
+              "name": "zekId",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-24c5c531c4",
+              "name": "dateOfDeath",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            }
+          ],
+          "order": [
+            "clientKey",
+            "clientNumber",
+            "formattedClientNumber",
+            "clientMainTypeCode",
+            "clientDesignation",
+            "clientDesignationLong",
+            "salutation",
+            "supplementNameCompany",
+            "openingDate",
+            "closingDate",
+            "internalAnnotation",
+            "consultingFirmCode",
+            "isOccupationalPension",
+            "isFinancialIntermediary",
+            "clientCategoryCode",
+            "assetPotentialCode",
+            "clientGroupTypeCode",
+            "isInternationalVisibility",
+            "clientContactFrequencyCode",
+            "isBulkMailing",
+            "mifidCode",
+            "legalStatusCharacteristicCode",
+            "legalStatusCharacteristic2Code",
+            "legalStatusCode",
+            "clientSegmentCode",
+            "clientStatusCode",
+            "purposeBusRelationshipComment",
+            "purposeBusRelationshipCode",
+            "isVip",
+            "riskClassCode",
+            "isQrBill",
+            "branchCode",
+            "languageCode",
+            "resourceVersionId",
+            "isMainBankDesignation",
+            "carreerProspects",
+            "personalProspects",
+            "legalCategoryCode",
+            "isDormant",
+            "dormantSinceDate",
+            "clientGuiTypeCode",
+            "isContactBrokenOff",
+            "isDesiredClient",
+            "noga25Code",
+            "sectorCode",
+            "nogaCode",
+            "ahvNumber",
+            "formOfAddressCode",
+            "titleCode",
+            "firstName",
+            "officialFirstName",
+            "lastName",
+            "officialLastName",
+            "lastNameBeforeMarriage",
+            "officialLastNameBeforeMarriage",
+            "isLastNameWifePrefixed",
+            "isLastNameHusbandPrefixed",
+            "isNewNamingLaw",
+            "dateOfBirth",
+            "placeOfBirth",
+            "placeOfBirthCode",
+            "countryOfBirthCode",
+            "placeOfOriginCode",
+            "placeOfOrigin2Code",
+            "nationalityCode",
+            "nationality2Code",
+            "genderCode",
+            "maritalStatusCode",
+            "maritalStatusDate",
+            "matrimonialPropertyRegimeCode",
+            "residencePermitCode",
+            "residencePermitDate",
+            "professionCode",
+            "isSelfEmployed",
+            "zekId",
+            "dateOfDeath"
+          ]
+        },
+        {
+          "name": "MultiplePersons",
+          "fields": [
+            {
+              "id": "f-3908fdbf2f",
+              "name": "ahvNumber",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-aae12d5d2d",
+              "name": "isAndConnection",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-7f9f613e4b",
+              "name": "privateIndividualClientKey",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-468d5d5214",
+              "name": "privateIndividualPartnerClientKey",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-12fca19ff2",
+              "name": "formOfAddressCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-f1135507b8",
+              "name": "formOfAddressPartnerCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-7e4ed88cf9",
+              "name": "titleCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-5cd15a90bd",
+              "name": "titlePartnerCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-ea273d7b49",
+              "name": "firstName",
+              "type": "String",
+              "optional": true,
+              "example": "defaultFirstName",
+              "exampleImports": []
+            },
+            {
+              "id": "f-a6d90ab4c1",
+              "name": "officialFirstName",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-eb419a2b99",
+              "name": "firstNamePartner",
+              "type": "String",
+              "optional": true,
+              "example": "defaultFirstNamePartner",
+              "exampleImports": []
+            },
+            {
+              "id": "f-74b59f3430",
+              "name": "officialFirstNamePartner",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-6500af7279",
+              "name": "lastName",
+              "type": "String",
+              "optional": true,
+              "example": "defaultLastName",
+              "exampleImports": []
+            },
+            {
+              "id": "f-b81e0f25d6",
+              "name": "officialLastName",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-67f83d4cce",
+              "name": "lastNamePartner",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-e7b2c0d2ed",
+              "name": "officialLastNamePartner",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-8599b0a5e2",
+              "name": "lastNameBeforeMarriage",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-f23d5cc23f",
+              "name": "officialLastNameBeforeMarriage",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-52c458221f",
+              "name": "lastNameBeforeMarriagePartner",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-1611e521af",
+              "name": "officialLastNameBeforeMarriagePartner",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-e015caf07f",
+              "name": "isLastNameWifePrefixed",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-cf8eaaf732",
+              "name": "isLastNameHusbandPrefixed",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-35b71855a6",
+              "name": "isNewNamingLaw",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-4743ca530d",
+              "name": "dateOfBirth",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-bec6159c40",
+              "name": "dateOfBirthPartner",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-7e6277438b",
+              "name": "placeOfBirth",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-8fbb59151a",
+              "name": "placeOfBirthPartner",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-889e0c5216",
+              "name": "placeOfBirthCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-3163e27b4f",
+              "name": "placeOfBirthPartnerCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-b819893f16",
+              "name": "countryOfBirthCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-71d62c88fa",
+              "name": "countryOfBirthPartnerCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-59d9294287",
+              "name": "placeOfOriginCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-25f49bae88",
+              "name": "placeOfOrigin2Code",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-2c7b110df0",
+              "name": "placeOfOriginPartnerCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-d3ad1cbe94",
+              "name": "placeOfOrigin2PartnerCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-d46767e7d0",
+              "name": "nationalityCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-198ce1ef97",
+              "name": "nationality2Code",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-d2cc8cf69b",
+              "name": "nationalityPartnerCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-572ec287db",
+              "name": "nationality2PartnerCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-55a9ff0757",
+              "name": "genderCode",
+              "type": "t-3137bf503d",
+              "optional": true,
+              "example": "Gender1.GENDER1_NONE"
+            },
+            {
+              "id": "f-74caa56b80",
+              "name": "genderPartnerCode",
+              "type": "t-3137bf503d",
+              "optional": true,
+              "example": "Gender1.GENDER1_NONE"
+            },
+            {
+              "id": "f-fdf5a0dfe6",
+              "name": "maritalStatusCode",
+              "type": "t-7034cc3f96",
+              "optional": true,
+              "example": "MaritalStatus1.MARITAL_STATUS1_NONE"
+            },
+            {
+              "id": "f-4b7fdbde54",
+              "name": "maritalStatusPartnerCode",
+              "type": "t-7034cc3f96",
+              "optional": true,
+              "example": "MaritalStatus1.MARITAL_STATUS1_NONE"
+            },
+            {
+              "id": "f-9b1c1e0c9e",
+              "name": "maritalStatusDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-3161bf8a90",
+              "name": "maritalStatusPartnerDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-5710390e9c",
+              "name": "matrimonialPropertyRegimeCode",
+              "type": "t-3a1c3daa5e",
+              "optional": true,
+              "example": "MatrimonialPropertyRegime1.MATRIMONIAL_PROPERTY_REGIME1_NONE"
+            },
+            {
+              "id": "f-43178ac379",
+              "name": "matrimonialPropertyRegimePartnerCode",
+              "type": "t-3a1c3daa5e",
+              "optional": true,
+              "example": "MatrimonialPropertyRegime1.MATRIMONIAL_PROPERTY_REGIME1_NONE"
+            },
+            {
+              "id": "f-20cbcca9f5",
+              "name": "residencePermitCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-70a18eb390",
+              "name": "residencePermitPartnerCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-3ce71a3d5a",
+              "name": "residencePermitDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-ec0f42b8a4",
+              "name": "residencePermitPartnerDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-a9af06416e",
+              "name": "professionCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-eeaff56ea2",
+              "name": "isSelfEmployed",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-2213be07c7",
+              "name": "zekId",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-e96b2aa45a",
+              "name": "dateOfDeath",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-e82fd9f995",
+              "name": "dateOfDeathPartner",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            }
+          ],
+          "order": [
+            "clientKey",
+            "clientNumber",
+            "formattedClientNumber",
+            "clientMainTypeCode",
+            "clientDesignation",
+            "clientDesignationLong",
+            "salutation",
+            "supplementNameCompany",
+            "openingDate",
+            "closingDate",
+            "internalAnnotation",
+            "consultingFirmCode",
+            "isOccupationalPension",
+            "isFinancialIntermediary",
+            "clientCategoryCode",
+            "assetPotentialCode",
+            "clientGroupTypeCode",
+            "isInternationalVisibility",
+            "clientContactFrequencyCode",
+            "isBulkMailing",
+            "mifidCode",
+            "legalStatusCharacteristicCode",
+            "legalStatusCharacteristic2Code",
+            "legalStatusCode",
+            "clientSegmentCode",
+            "clientStatusCode",
+            "purposeBusRelationshipComment",
+            "purposeBusRelationshipCode",
+            "isVip",
+            "riskClassCode",
+            "isQrBill",
+            "branchCode",
+            "languageCode",
+            "resourceVersionId",
+            "isMainBankDesignation",
+            "carreerProspects",
+            "personalProspects",
+            "legalCategoryCode",
+            "isDormant",
+            "dormantSinceDate",
+            "clientGuiTypeCode",
+            "isContactBrokenOff",
+            "isDesiredClient",
+            "noga25Code",
+            "sectorCode",
+            "nogaCode",
+            "ahvNumber",
+            "isAndConnection",
+            "privateIndividualClientKey",
+            "privateIndividualPartnerClientKey",
+            "formOfAddressCode",
+            "formOfAddressPartnerCode",
+            "titleCode",
+            "titlePartnerCode",
+            "firstName",
+            "officialFirstName",
+            "firstNamePartner",
+            "officialFirstNamePartner",
+            "lastName",
+            "officialLastName",
+            "lastNamePartner",
+            "officialLastNamePartner",
+            "lastNameBeforeMarriage",
+            "officialLastNameBeforeMarriage",
+            "lastNameBeforeMarriagePartner",
+            "officialLastNameBeforeMarriagePartner",
+            "isLastNameWifePrefixed",
+            "isLastNameHusbandPrefixed",
+            "isNewNamingLaw",
+            "dateOfBirth",
+            "dateOfBirthPartner",
+            "placeOfBirth",
+            "placeOfBirthPartner",
+            "placeOfBirthCode",
+            "placeOfBirthPartnerCode",
+            "countryOfBirthCode",
+            "countryOfBirthPartnerCode",
+            "placeOfOriginCode",
+            "placeOfOrigin2Code",
+            "placeOfOriginPartnerCode",
+            "placeOfOrigin2PartnerCode",
+            "nationalityCode",
+            "nationality2Code",
+            "nationalityPartnerCode",
+            "nationality2PartnerCode",
+            "genderCode",
+            "genderPartnerCode",
+            "maritalStatusCode",
+            "maritalStatusPartnerCode",
+            "maritalStatusDate",
+            "maritalStatusPartnerDate",
+            "matrimonialPropertyRegimeCode",
+            "matrimonialPropertyRegimePartnerCode",
+            "residencePermitCode",
+            "residencePermitPartnerCode",
+            "residencePermitDate",
+            "residencePermitPartnerDate",
+            "professionCode",
+            "isSelfEmployed",
+            "zekId",
+            "dateOfDeath",
+            "dateOfDeathPartner"
+          ]
+        },
+        {
+          "name": "Company",
+          "fields": [
+            {
+              "id": "f-cfaec159e9",
+              "name": "name",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-0aba8483ee",
+              "name": "officialName",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-3fc328d145",
+              "name": "uidNumber",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-845d4fb058",
+              "name": "legalEntityId",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-9e1ef46734",
+              "name": "vatNumber",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-fe88c8f3b2",
+              "name": "teledataId",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-100c741129",
+              "name": "contactPerson",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-1217f6f8f8",
+              "name": "numberOfEmployees",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-7daeaea934",
+              "name": "numberOfEmployeesAsAtDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-a86605e98d",
+              "name": "yearOfFoundation",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-06b480b249",
+              "name": "dissolutionDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-05393ce88f",
+              "name": "commercialRegisterEntryCode",
+              "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.organisation.v1.schema.CommercialRegisterEntry1",
+              "optional": true,
+              "example": "CommercialRegisterEntry1.COMMERCIAL_REGISTER_ENTRY1_NO"
+            },
+            {
+              "id": "f-8c1cc6d9ca",
+              "name": "commercialRegisterEntry1stDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-f27f50ea45",
+              "name": "commercialRegisterEntryLastDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-a23c86f1f7",
+              "name": "commercialRegisterEntryDeletionDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-c1b7fd7216",
+              "name": "capitalStock",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeBigDecimalWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-9e1b531fcf",
+              "name": "capitalStockCurrencyCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-c7c2123731",
+              "name": "capitalStockLastChangeDate",
+              "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+              "optional": true
+            },
+            {
+              "id": "f-1dfc7ee42b",
+              "name": "isListedOnStockExchange",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-77fc50e0f9",
+              "name": "tradingCompanyCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-fc053d162f",
+              "name": "isDomiciliaryCompany",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-e3fcdaf2b1",
+              "name": "domiciliaryCompanyComment",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-ec5104ef0b",
+              "name": "isComplexStructure",
+              "type": "Boolean",
+              "optional": true,
+              "example": "true"
+            },
+            {
+              "id": "f-e4558d3cde",
+              "name": "riskStateCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-d016f60f44",
+              "name": "stateOfDomicileCode",
+              "type": "Int",
+              "optional": true,
+              "example": "1"
+            },
+            {
+              "id": "f-5a32a95b6c",
+              "name": "companyDomicileCode",
+              "type": "String",
+              "optional": true,
+              "example": "\"Beispiel\""
+            }
+          ],
+          "order": [
+            "clientKey",
+            "clientNumber",
+            "formattedClientNumber",
+            "clientMainTypeCode",
+            "clientDesignation",
+            "clientDesignationLong",
+            "salutation",
+            "supplementNameCompany",
+            "openingDate",
+            "closingDate",
+            "internalAnnotation",
+            "consultingFirmCode",
+            "isOccupationalPension",
+            "isFinancialIntermediary",
+            "clientCategoryCode",
+            "assetPotentialCode",
+            "clientGroupTypeCode",
+            "isInternationalVisibility",
+            "clientContactFrequencyCode",
+            "isBulkMailing",
+            "mifidCode",
+            "legalStatusCharacteristicCode",
+            "legalStatusCharacteristic2Code",
+            "legalStatusCode",
+            "clientSegmentCode",
+            "clientStatusCode",
+            "purposeBusRelationshipComment",
+            "purposeBusRelationshipCode",
+            "isVip",
+            "riskClassCode",
+            "isQrBill",
+            "branchCode",
+            "languageCode",
+            "resourceVersionId",
+            "isMainBankDesignation",
+            "carreerProspects",
+            "personalProspects",
+            "legalCategoryCode",
+            "isDormant",
+            "dormantSinceDate",
+            "clientGuiTypeCode",
+            "isContactBrokenOff",
+            "isDesiredClient",
+            "noga25Code",
+            "sectorCode",
+            "nogaCode",
+            "name",
+            "officialName",
+            "uidNumber",
+            "legalEntityId",
+            "vatNumber",
+            "teledataId",
+            "contactPerson",
+            "numberOfEmployees",
+            "numberOfEmployeesAsAtDate",
+            "yearOfFoundation",
+            "dissolutionDate",
+            "commercialRegisterEntryCode",
+            "commercialRegisterEntry1stDate",
+            "commercialRegisterEntryLastDate",
+            "commercialRegisterEntryDeletionDate",
+            "capitalStock",
+            "capitalStockCurrencyCode",
+            "capitalStockLastChangeDate",
+            "isListedOnStockExchange",
+            "tradingCompanyCode",
+            "isDomiciliaryCompany",
+            "domiciliaryCompanyComment",
+            "isComplexStructure",
+            "riskStateCode",
+            "stateOfDomicileCode",
+            "companyDomicileCode"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t-fdac5c0ece",
+      "name": "ClientMainType1",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientMainType1",
+      "values": [
+        {
+          "name": "CLIENT_MAIN_TYPE1_UNSPECIFIED"
+        },
+        {
+          "name": "CLIENT_MAIN_TYPE1_NATURAL_PERSON"
+        },
+        {
+          "name": "CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS"
+        },
+        {
+          "name": "CLIENT_MAIN_TYPE1_ORGANISATION"
+        }
+      ]
+    },
+    {
+      "id": "t-b167d18048",
+      "name": "Mifid1",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Mifid1",
+      "values": [
+        {
+          "name": "MIFID1_UNSPECIFIED"
+        },
+        {
+          "name": "MIFID1_PRIVATE_CLIENT"
+        },
+        {
+          "name": "MIFID1_PROFESSIONAL_CLIENT"
+        },
+        {
+          "name": "MIFID1_COUNTERPARTY"
+        }
+      ]
+    },
+    {
+      "id": "t-1315c7e473",
+      "name": "LegalCategoryClient2",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.LegalCategoryClient2",
+      "values": [
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_UNDEFINED"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_CENTRAL_GOVERNMENT_OR_BANK"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_EU_ECB"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_CANTONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_PSE_WITH_TAX_OR_STATE_GUARANTEED"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_OTHER_PSE"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_FINMA_DEVELOPMENT_BANKS_PLUS_BIZ_AND_IWF"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_OTHER_DEVELOPMENT_BANKS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_RECOGNISED_JOINT_INSTITUTIONS_OF_BANKS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_NATURAL_PERSONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_DEPOSIT_INSURANCE_HOLDERS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_DOMESTIC_MORTGAGE_BOND_INSTITUTIONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_FULFILMENT_GUARANTEED"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_COMPANIES"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_GENERAL_BANKS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_OTHER_COUNTERPARTIES"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_OTHERS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_STOCK_EXCHANGES_AND_CLEARING_HOUSES_SETTLEMENT_GUARANTEED"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_INSTITUTIONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_ENTERPRISES_GOVERNMENT"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_CANTONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_PUBLIC_NON_FINANCIAL_ENTERPRISES_MUNICIPALITIES"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_PUBLIC_BODIES_GUARANTEED_BY_PUBLIC_COMMUNITY"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_GENERAL_GOVERNMENT"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_NON_FINANCIAL_CORPORATIONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_HOUSEHOLDS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_REST_OF_WORLD"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_PRIVATE_NON_PROFIT_ORGANISATIONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_UNDEFINED_SECTOR"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_COMPANY_OWNED_INVESTORS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_FEDERATION_CENTRAL_GOVERNMENTS"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_EUROPEAN_COMMUNITY"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_MUNICIPALITIES"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_SOCIAL_SECURITY"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_STATE_CHURCH"
+        },
+        {
+          "name": "LEGAL_CATEGORY_CLIENT2_COLLECTIVE_INVESTMENT_INSTITUTION"
+        }
+      ]
+    },
+    {
+      "id": "t-d9263990c5",
+      "name": "ClientGuiType1",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientGuiType1",
+      "values": [
+        {
+          "name": "CLIENT_GUI_TYPE1_PRIVATE_INDIVIDUAL"
+        },
+        {
+          "name": "CLIENT_GUI_TYPE1_MARITAL_UNION"
+        },
+        {
+          "name": "CLIENT_GUI_TYPE1_TWO_PERSON_HOUSEHOLD"
+        },
+        {
+          "name": "CLIENT_GUI_TYPE1_NUMBERED_ACCOUNT_HOLDER"
+        },
+        {
+          "name": "CLIENT_GUI_TYPE1_COMPANIES_AND_OTHER"
+        },
+        {
+          "name": "CLIENT_GUI_TYPE1_NUMBERED_ACCOUNT_HOLDER_COMPANY"
+        },
+        {
+          "name": "CLIENT_GUI_TYPE1_OTHER_PRIVATE_COMMUNITY"
+        }
+      ]
+    },
+    {
+      "id": "t-3137bf503d",
+      "name": "Gender1",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Gender1",
+      "values": [
+        {
+          "name": "GENDER1_NONE"
+        },
+        {
+          "name": "GENDER1_FEMALE"
+        },
+        {
+          "name": "GENDER1_MALE"
+        },
+        {
+          "name": "GENDER1_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "t-7034cc3f96",
+      "name": "MaritalStatus1",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MaritalStatus1",
+      "values": [
+        {
+          "name": "MARITAL_STATUS1_NONE"
+        },
+        {
+          "name": "MARITAL_STATUS1_SINGLE"
+        },
+        {
+          "name": "MARITAL_STATUS1_MARRIED"
+        },
+        {
+          "name": "MARITAL_STATUS1_DIVORCED"
+        },
+        {
+          "name": "MARITAL_STATUS1_WIDOWED"
+        },
+        {
+          "name": "MARITAL_STATUS1_LEGALLY_SEPARATED"
+        },
+        {
+          "name": "MARITAL_STATUS1_MARRIED_COMMUNITY_OF_PROPERTY"
+        },
+        {
+          "name": "MARITAL_STATUS1_NOT_KNOWN"
+        },
+        {
+          "name": "MARITAL_STATUS1_REGIST_PARTNERSHIP"
+        },
+        {
+          "name": "MARITAL_STATUS1_DISSOLV_REGIST_PARTNERSHIP"
+        }
+      ]
+    },
+    {
+      "id": "t-3a1c3daa5e",
+      "name": "MatrimonialPropertyRegime1",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MatrimonialPropertyRegime1",
+      "values": [
+        {
+          "name": "MATRIMONIAL_PROPERTY_REGIME1_NONE"
+        },
+        {
+          "name": "MATRIMONIAL_PROPERTY_REGIME1_COMMUNITY_OF_ACQUISITIONS"
+        },
+        {
+          "name": "MATRIMONIAL_PROPERTY_REGIME1_COMMUNITY_OF_PROPERTY"
+        },
+        {
+          "name": "MATRIMONIAL_PROPERTY_REGIME1_SEPERATION_OF_PROPERTY"
+        },
+        {
+          "name": "MATRIMONIAL_PROPERTY_REGIME1_UNION_OF_PROPERTY"
+        },
+        {
+          "name": "MATRIMONIAL_PROPERTY_REGIME1_UNKNOWN"
+        }
+      ]
+    },
+    {
+      "id": "t-90f35eabf8",
+      "name": "ClientCompany",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientCompany",
+      "fields": [
+        {
+          "id": "f-e55e7accc1",
+          "name": "name",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-43e4bb63a4",
+          "name": "officialName",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-e2fd3674c5",
+          "name": "uidNumber",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-9f86c05d50",
+          "name": "legalEntityId",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-e648a5cd2b",
+          "name": "vatNumber",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-9638853607",
+          "name": "teledataId",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-37477497cf",
+          "name": "contactPerson",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-cf3f29b48d",
+          "name": "numberOfEmployees",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-425541d5ca",
+          "name": "numberOfEmployeesAsAtDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-8d5c6b1de5",
+          "name": "yearOfFoundation",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-8e240ca89e",
+          "name": "dissolutionDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-7ff4032238",
+          "name": "commercialRegisterEntryCode",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.organisation.v1.schema.CommercialRegisterEntry1",
+          "optional": true,
+          "example": "CommercialRegisterEntry1.COMMERCIAL_REGISTER_ENTRY1_NO"
+        },
+        {
+          "id": "f-5aa0d87bad",
+          "name": "commercialRegisterEntry1stDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-f910b695b1",
+          "name": "commercialRegisterEntryLastDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-f453038b9c",
+          "name": "commercialRegisterEntryDeletionDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-1173e6c1f8",
+          "name": "capitalStock",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeBigDecimalWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-0bf737b9da",
+          "name": "capitalStockCurrencyCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-95e8fbe0fd",
+          "name": "capitalStockLastChangeDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-45fb691a48",
+          "name": "isListedOnStockExchange",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-b6c7c83b65",
+          "name": "tradingCompanyCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-daeb34c5c1",
+          "name": "isDomiciliaryCompany",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-e2b9291ff2",
+          "name": "domiciliaryCompanyComment",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-c45be0527b",
+          "name": "isComplexStructure",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-bb0d43a58d",
+          "name": "riskStateCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-136f1aabbf",
+          "name": "stateOfDomicileCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-6f024d382f",
+          "name": "companyDomicileCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        }
+      ]
+    },
+    {
+      "id": "t-e830fe18ba",
+      "name": "ClientMaster",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientMaster",
+      "fields": [
+        {
+          "id": "f-391c98462e",
+          "name": "clientKey",
+          "type": "String",
+          "optional": true,
+          "example": "defaultClientKey.toString",
+          "exampleImports": []
+        },
+        {
+          "id": "f-f58eccb28a",
+          "name": "clientNumber",
+          "type": "String",
+          "optional": true,
+          "example": "defaultClientNumber.toString",
+          "exampleImports": []
+        },
+        {
+          "id": "f-1a000bc40e",
+          "name": "formattedClientNumber",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-9fbdadb2d2",
+          "name": "clientMainTypeCode",
+          "type": "t-fdac5c0ece",
+          "optional": true,
+          "example": "ClientMainType1.CLIENT_MAIN_TYPE1_NATURAL_PERSON"
+        },
+        {
+          "id": "f-d896dc3f51",
+          "name": "clientDesignation",
+          "type": "String",
+          "optional": true,
+          "example": "defaultClientDesignation",
+          "exampleImports": []
+        },
+        {
+          "id": "f-ad8217119f",
+          "name": "clientDesignationLong",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-fc0abd8acd",
+          "name": "salutation",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-3d1b3b8759",
+          "name": "supplementNameCompany",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-02a54398cc",
+          "name": "openingDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-e6ed46b1b9",
+          "name": "closingDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-da85862172",
+          "name": "internalAnnotation",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-3f1aeb9c4c",
+          "name": "consultingFirmCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-cd34a9c0dd",
+          "name": "isOccupationalPension",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-a6e4c0d9d7",
+          "name": "isFinancialIntermediary",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-6f0d8c8da4",
+          "name": "clientCategoryCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-9376a94750",
+          "name": "assetPotentialCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-698267af9a",
+          "name": "clientGroupTypeCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-f0a72af62d",
+          "name": "isInternationalVisibility",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-abe619f124",
+          "name": "clientContactFrequencyCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-46249cbd93",
+          "name": "isBulkMailing",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-c2529f50f4",
+          "name": "mifidCode",
+          "type": "t-b167d18048",
+          "optional": true,
+          "example": "Mifid1.MIFID1_UNSPECIFIED"
+        },
+        {
+          "id": "f-d1f40f5e2d",
+          "name": "legalStatusCharacteristicCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-a3a1ef04bd",
+          "name": "legalStatusCharacteristic2Code",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-51db3fb1c6",
+          "name": "legalStatusCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-67b77619ca",
+          "name": "clientSegmentCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-7d7010c722",
+          "name": "clientStatusCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-0d7690fc9c",
+          "name": "purposeBusRelationshipComment",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-cbefedf59d",
+          "name": "purposeBusRelationshipCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-c0fb12b631",
+          "name": "isVip",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-6f693cf99f",
+          "name": "riskClassCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-8710751b0b",
+          "name": "isQrBill",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-74077e636d",
+          "name": "branchCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-63ff08bc3c",
+          "name": "languageCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-d7230b5d0d",
+          "name": "resourceVersionId",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-1180ede128",
+          "name": "isMainBankDesignation",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-ec0fba4c7c",
+          "name": "carreerProspects",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-262a3eca9a",
+          "name": "personalProspects",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-657709984c",
+          "name": "legalCategoryCode",
+          "type": "t-1315c7e473",
+          "optional": true,
+          "example": "LegalCategoryClient2.LEGAL_CATEGORY_CLIENT2_UNDEFINED"
+        },
+        {
+          "id": "f-78652b7c2c",
+          "name": "isDormant",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-ebb1476fe0",
+          "name": "dormantSinceDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-bfe00d8861",
+          "name": "clientGuiTypeCode",
+          "type": "t-d9263990c5",
+          "optional": true,
+          "example": "ClientGuiType1.CLIENT_GUI_TYPE1_PRIVATE_INDIVIDUAL"
+        },
+        {
+          "id": "f-2f8faa10ae",
+          "name": "isContactBrokenOff",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-d49a4bbbc4",
+          "name": "isDesiredClient",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-e88ca1e0d3",
+          "name": "noga25Code",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-a04e16bb96",
+          "name": "sectorCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-89891a79f6",
+          "name": "nogaCode",
+          "type": "String",
+          "optional": true,
+          "example": "defaultNogaCode",
+          "exampleImports": []
+        }
+      ]
+    },
+    {
+      "id": "t-d64824b8d6",
+      "name": "ClientPerson",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientPerson",
+      "fields": [
+        {
+          "id": "f-dc41def476",
+          "name": "ahvNumber",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-25b3e64af6",
+          "name": "formOfAddressCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-5c72699efa",
+          "name": "titleCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-d72d28c15a",
+          "name": "firstName",
+          "type": "String",
+          "optional": true,
+          "example": "defaultFirstName",
+          "exampleImports": []
+        },
+        {
+          "id": "f-b7a6ef4c6b",
+          "name": "officialFirstName",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-5e03878945",
+          "name": "lastName",
+          "type": "String",
+          "optional": true,
+          "example": "defaultLastName",
+          "exampleImports": []
+        },
+        {
+          "id": "f-904e8513a3",
+          "name": "officialLastName",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-d07583bdf6",
+          "name": "lastNameBeforeMarriage",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-4349875326",
+          "name": "officialLastNameBeforeMarriage",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-2ec0397391",
+          "name": "isLastNameWifePrefixed",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-d9f895d883",
+          "name": "isLastNameHusbandPrefixed",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-f7514dba8f",
+          "name": "isNewNamingLaw",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-c0cdf83dd1",
+          "name": "dateOfBirth",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-9d1a50ecba",
+          "name": "placeOfBirth",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-9552cbd736",
+          "name": "placeOfBirthCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-a932f65740",
+          "name": "countryOfBirthCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-91e6e54948",
+          "name": "placeOfOriginCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-223eb6a448",
+          "name": "placeOfOrigin2Code",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-f85337c865",
+          "name": "nationalityCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-ec57feddc8",
+          "name": "nationality2Code",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-ab6da64531",
+          "name": "genderCode",
+          "type": "t-3137bf503d",
+          "optional": true,
+          "example": "Gender1.GENDER1_NONE"
+        },
+        {
+          "id": "f-eee6241fff",
+          "name": "maritalStatusCode",
+          "type": "t-7034cc3f96",
+          "optional": true,
+          "example": "MaritalStatus1.MARITAL_STATUS1_NONE"
+        },
+        {
+          "id": "f-27f55fcc7c",
+          "name": "maritalStatusDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-4347e5a0fd",
+          "name": "matrimonialPropertyRegimeCode",
+          "type": "t-3a1c3daa5e",
+          "optional": true,
+          "example": "MatrimonialPropertyRegime1.MATRIMONIAL_PROPERTY_REGIME1_NONE"
+        },
+        {
+          "id": "f-50bfdebbc4",
+          "name": "residencePermitCode",
+          "type": "Int",
+          "optional": true,
+          "example": "1"
+        },
+        {
+          "id": "f-faa34d66f5",
+          "name": "residencePermitDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        },
+        {
+          "id": "f-491072c1fe",
+          "name": "professionCode",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-e29f07d1b8",
+          "name": "isSelfEmployed",
+          "type": "Boolean",
+          "optional": true,
+          "example": "true"
+        },
+        {
+          "id": "f-432caecfb3",
+          "name": "zekId",
+          "type": "String",
+          "optional": true,
+          "example": "\"Beispiel\""
+        },
+        {
+          "id": "f-9f669a08b1",
+          "name": "dateOfDeath",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "t-2e7443290d",
+      "name": "ClientType",
+      "kind": "enum",
+      "status": "implemented",
+      "description": "Diskriminator von _ComposedClient_ – die Werte müssen den Fällen von _ComposedClient_ entsprechen (deshalb klein geschrieben).",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientType",
+      "values": [
+        {
+          "name": "privateIndividual"
+        },
+        {
+          "name": "severalPrivateIndividuals"
+        },
+        {
+          "name": "companiesAndOther"
+        }
+      ]
+    },
+    {
+      "id": "t-f7d1e044d9",
+      "name": "ComposedClient",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ComposedClient",
+      "fields": [
+        {
+          "id": "f-2879639ede",
+          "name": "clientType",
+          "type": "t-2e7443290d",
+          "example": "ClientType.privateIndividual"
+        },
+        {
+          "id": "f-c25433b7de",
+          "name": "master",
+          "type": "t-e830fe18ba"
+        }
+      ],
+      "values": [
+        {
+          "name": "privateIndividual",
+          "fields": [
+            {
+              "id": "f-5666914df2",
+              "name": "person",
+              "type": "t-d64824b8d6"
+            }
+          ],
+          "order": [
+            "clientType",
+            "master",
+            "person"
+          ]
+        },
+        {
+          "name": "severalPrivateIndividuals",
+          "fields": [
+            {
+              "id": "f-05a1b02158",
+              "name": "person",
+              "type": "t-d64824b8d6"
+            },
+            {
+              "id": "f-18341d5537",
+              "name": "personPartner",
+              "type": "t-d64824b8d6",
+              "example": "ClientPerson.examplePartner"
+            },
+            {
+              "id": "f-23188c1663",
+              "name": "isAndConnection",
+              "type": "Boolean",
+              "optional": true,
+              "description": "Und-Verbindung (beide Personen gemeinsam zeichnungsberechtigt)",
+              "example": "true"
+            },
+            {
+              "id": "f-f04fcd53ea",
+              "name": "privateIndividualClientKey",
+              "type": "String",
+              "optional": true,
+              "description": "Kundenschlüssel des verknüpften Einzelstamms der Hauptperson",
+              "example": "\"Beispiel\""
+            },
+            {
+              "id": "f-66cc104399",
+              "name": "privateIndividualPartnerClientKey",
+              "type": "String",
+              "optional": true,
+              "description": "Kundenschlüssel des verknüpften Einzelstamms des Partners",
+              "example": "\"Beispiel\""
+            }
+          ],
+          "order": [
+            "clientType",
+            "master",
+            "person",
+            "personPartner",
+            "isAndConnection",
+            "privateIndividualClientKey",
+            "privateIndividualPartnerClientKey"
+          ]
+        },
+        {
+          "name": "companiesAndOther",
+          "fields": [
+            {
+              "id": "f-907fc2c893",
+              "name": "company",
+              "type": "t-90f35eabf8"
+            }
+          ],
+          "order": [
+            "clientType",
+            "master",
+            "company"
+          ]
+        }
+      ]
+    }
+  ],
+  "services": []
+}

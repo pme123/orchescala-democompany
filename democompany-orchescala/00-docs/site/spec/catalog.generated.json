@@ -3386,6 +3386,26 @@
       ]
     },
     {
+      "id" : "democompany.patterns.domain.cancelBySignal.v1.CancelBySignal.In",
+      "name" : "CancelBySignal.In",
+      "pkg" : "democompany.patterns.domain.cancelBySignal.v1",
+      "kind" : "member",
+      "owner" : "CancelBySignal",
+      "importPath" : "democompany.patterns.domain.cancelBySignal.v1.CancelBySignal",
+      "descr" : "Prozess «cancelBySignalV1» aus democompany-patterns",
+      "source" : "/Users/pme/dev/Github/pme123/orchescala-democompany/democompany-orchescala/00-docs/src/docs/catalog.md"
+    },
+    {
+      "id" : "democompany.patterns.domain.cancelBySignal.v1.CancelBySignal.Out",
+      "name" : "CancelBySignal.Out",
+      "pkg" : "democompany.patterns.domain.cancelBySignal.v1",
+      "kind" : "member",
+      "owner" : "CancelBySignal",
+      "importPath" : "democompany.patterns.domain.cancelBySignal.v1.CancelBySignal",
+      "descr" : "Prozess «cancelBySignalV1» aus democompany-patterns",
+      "source" : "/Users/pme/dev/Github/pme123/orchescala-democompany/democompany-orchescala/00-docs/src/docs/catalog.md"
+    },
+    {
       "id" : "democompany.patterns.domain.identity.v1.ApproveRequestUT.In",
       "name" : "ApproveRequestUT.In",
       "pkg" : "democompany.patterns.domain.identity.v1",
@@ -4537,7 +4557,7 @@
       "name" : "democompany-orchescala",
       "path" : "/Users/pme/dev/Github/pme123/orchescala-democompany/democompany-orchescala",
       "types" : 3,
-      "scannedAt" : "2026-11-05T15:23:28.954Z"
+      "scannedAt" : "2026-11-09T14:42:44.291Z"
     },
     {
       "id" : "p-democompany-cards",
@@ -4547,7 +4567,7 @@
       "dependencies" : [
         "democompany-services"
       ],
-      "scannedAt" : "2026-11-05T15:23:28.959Z"
+      "scannedAt" : "2026-11-09T14:42:44.296Z"
     },
     {
       "id" : "p-democompany-customer",
@@ -4557,7 +4577,7 @@
       "dependencies" : [
         "democompany-services"
       ],
-      "scannedAt" : "2026-11-05T15:23:28.963Z"
+      "scannedAt" : "2026-11-09T14:42:44.301Z"
     },
     {
       "id" : "p-democompany-patterns",
@@ -4567,7 +4587,7 @@
       "dependencies" : [
         "democompany-services"
       ],
-      "scannedAt" : "2026-11-05T15:23:28.966Z"
+      "scannedAt" : "2026-11-09T14:42:44.305Z"
     },
     {
       "id" : "p-democompany-services",
@@ -4576,7 +4596,7 @@
       "types" : 11,
       "dependencies" : [
       ],
-      "scannedAt" : "2026-11-05T15:23:28.968Z"
+      "scannedAt" : "2026-11-09T14:42:44.307Z"
     }
   ],
   "projectColors" : {

@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "slug": "democompany-patterns-processeventv1",
+  "name": "processEventV1",
+  "title": "democompany-patterns-processEventV1",
+  "processId": "democompany-patterns-processEventV1",
+  "project": "democompany-patterns",
+  "engine": "c8",
+  "status": "changed",
+  "description": "Dummy-Event-Prozess für das Pattern «Prozess-Event senden»: nimmt das Event entgegen und endet mit\n`succeeded`. Ein echter Event-Prozess würde es z. B. einem Fremdsystem melden. Die Eingaben sind\ndie, die das Pattern mitgibt; zurück gibt er nichts.",
+  "createdAt": "2026-11-06",
+  "updatedAt": "2026-11-06T15:47:29+01:00",
+  "variables": [],
+  "steps": [
+    {
+      "id": "StartEvent",
+      "kind": "start",
+      "name": "Event",
+      "status": "implemented"
+    },
+    {
+      "id": "SucceededEndEvent",
+      "kind": "end",
+      "name": "entgegengenommen",
+      "status": "changed",
+      "outputs": [
+        {
+          "name": "processStatus",
+          "expression": "= \"succeeded\""
+        }
+      ],
+      "patterns": [
+        {
+          "id": "process-status",
+          "params": {
+            "processStatus": "succeeded"
+          }
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "t-b4a52b7fb8",
+      "name": "In",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.patterns.domain.processEvent.v1.ProcessEvent.In",
+      "root": true,
+      "fields": [
+        {
+          "id": "f-7c7d17de80",
+          "name": "eventKey",
+          "type": "String",
+          "description": "Was passiert ist, z. B. `started`, `finished`.",
+          "example": "\"started\""
+        },
+        {
+          "id": "f-0077f7058a",
+          "name": "processDefinitionKey",
+          "type": "String",
+          "description": "Die ID des Prozesses, der das Event meldet.",
+          "example": "\"democompany-patterns-sendProcessEventV1\""
+        },
+        {
+          "id": "f-2d15f73fb6",
+          "name": "processInstanceId",
+          "type": "String",
+          "description": "Die Instanz des Prozesses, der das Event meldet.",
+          "example": "\"4711\""
+        }
+      ]
+    },
+    {
+      "id": "t-7f0ca0e501",
+      "name": "Out",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.patterns.domain.processEvent.v1.ProcessEvent.Out",
+      "processOut": true,
+      "fields": [
+        {
+          "id": "f-a4d10365fd",
+          "name": "processStatus",
+          "type": "dom:orchescala.domain.ProcessStatus",
+          "example": "ProcessStatus.succeeded"
+        }
+      ]
+    }
+  ],
+  "interactions": [],
+  "timeToLive": "60",
+  "epics": [
+    "pattern"
+  ]
+}
