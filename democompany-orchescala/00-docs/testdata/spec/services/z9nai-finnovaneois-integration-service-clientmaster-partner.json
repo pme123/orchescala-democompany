@@ -4,49 +4,43 @@
   "slug": "z9nai-finnovaneois-integration-service-clientmaster-partner",
   "title": "Integration Service ClientMaster Partner",
   "project": "z9nai-finnovaNeoIs",
-  "api": "clientMasterPartner",
+  "api": "clientMaster.partner",
   "apiVersion": 1,
   "status": "draft",
-  "createdAt": "2026-11-04T07:49:11+01:00",
-  "updatedAt": "2026-11-05T12:20:36+01:00",
+  "createdAt": "2026-11-10T06:54:35+01:00",
+  "updatedAt": "2026-11-11T07:00:26+01:00",
   "types": [
     {
-      "id": "e-d99a04acd9",
-      "name": "PartnerClientMainType1",
-      "kind": "enum",
+      "id": "t-861d9929a7",
+      "name": "PartnerGetClientMainTypeByClient1Response",
+      "kind": "case",
       "status": "draft",
-      "description": "Main type of the client for basic categorisation of various client types\n\n@since 10.2019\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_HTYP_1 NUMBER(1)\n\n - CLIENT_MAIN_TYPE1_UNSPECIFIED: Unspecified\n - CLIENT_MAIN_TYPE1_NATURAL_PERSON: Private individual as natural person\n\nsource: PRIVATE_EINZELPERSON\n - CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS: Multiple private individuals in a joint client relationship\n\nsource: MEHRERE_PRIVATPERSONEN\n - CLIENT_MAIN_TYPE1_ORGANISATION: Companies and other organisational entities\n\nsource: FIRMEN_UND_SONSTIGE",
-      "values": [
+      "description": "Response message for GetClientMainTypeByClient1\n\nsource: return NUMBER(1)",
+      "fields": [
         {
-          "name": "CLIENT_MAIN_TYPE1_UNSPECIFIED"
-        },
-        {
-          "name": "CLIENT_MAIN_TYPE1_NATURAL_PERSON"
-        },
-        {
-          "name": "CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS"
-        },
-        {
-          "name": "CLIENT_MAIN_TYPE1_ORGANISATION"
+          "id": "f-7dbc777ecc",
+          "name": "clientMainTypeCode",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.ClientMainType1",
+          "optional": true,
+          "description": "Main client type\n\nMax digits: 1\nValues from enum: ClientMainType1\n\nsource: return NUMBER(1)"
         }
       ]
     },
     {
-      "id": "t-70c8441a8f",
+      "id": "t-8061017b8e",
       "name": "In",
       "kind": "case",
       "status": "draft",
-      "interactionId": "svc-a86ea23b75",
+      "interactionId": "svc-62117dba28",
       "fields": [
         {
-          "id": "f-15612a7645",
+          "id": "f-6102e395f9",
           "name": "clientKey",
           "type": "String",
-          "optional": true,
           "description": "Client key\n\nMax length: 22 characters\n\nsource: P_KdLnr NUMBER(22)"
         },
         {
-          "id": "f-31d94f3f7f",
+          "id": "f-0cd0b02d5f",
           "name": "readFromFcs",
           "type": "Boolean",
           "optional": true,
@@ -55,26 +49,647 @@
       ]
     },
     {
-      "id": "t-c57f87f328",
+      "id": "t-234d491442",
       "name": "Out",
       "kind": "case",
       "status": "draft",
-      "interactionId": "svc-a86ea23b75",
+      "interactionId": "svc-62117dba28",
       "fields": [
         {
-          "id": "f-92b73ae0bd",
+          "id": "f-58c3d180c9",
           "name": "clientMainType",
-          "type": "e-d99a04acd9"
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.ClientMainType1"
         }
-      ],
-      "description": ""
+      ]
+    },
+    {
+      "id": "e-cfd485bd8f",
+      "name": "NaturalPersonLegalCategory1",
+      "kind": "enum",
+      "status": "draft",
+      "description": "@since 1.2022\nbuf:lint:ignore ENUM_ZERO_VALUE_SUFFIX\n\nsource: KDQE_EB_LEGAL_KAT_1 NUMBER(2)\n\n - LEGAL_CATEGORY1_UNDEFINED: source: UNDEF\n - LEGAL_CATEGORY1_CENTRAL_GOVERNMENT_OR_BANK: source: ZENTRALREG_BANK\n - LEGAL_CATEGORY1_EU_ECB: source: EU_EZB\n - LEGAL_CATEGORY1_CANTONS: source: KANTONE\n - LEGAL_CATEGORY1_PSE_WITH_TAX_OR_STATE_GUARANTEED: source: OERK_STAATSGAR\n - LEGAL_CATEGORY1_OTHER_PSE: source: ANDERE_OERK\n - LEGAL_CATEGORY1_FINMA_DEVELOPMENT_BANKS_PLUS_BIZ_AND_IWF: source: BEZ_ENTW_BANKEN\n - LEGAL_CATEGORY1_OTHER_DEVELOPMENT_BANKS: source: AND_ENTW_BANKEN\n - LEGAL_CATEGORY1_RECOGNISED_JOINT_INSTITUTIONS_OF_BANKS: source: GEM_EINRICHT_BK\n - LEGAL_CATEGORY1_NATURAL_PERSONS: source: NATURL_PERSON\n - LEGAL_CATEGORY1_DEPOSIT_INSURANCE_HOLDERS: source: EINLAGENVERSICH\n - LEGAL_CATEGORY1_DOMESTIC_MORTGAGE_BOND_INSTITUTIONS: source: INL_PF_INSTITUT\n - LEGAL_CATEGORY1_STOCK_EXCHANGES_AND_CLEARING_HOUSES_FULFILMENT_GUARANTEED: source: BORSEN_ANH_2\n - LEGAL_CATEGORY1_COMPANIES: source: UNTERNEHMEN\n - LEGAL_CATEGORY1_GENERAL_BANKS: source: BANK_ALLGEMEIN\n - LEGAL_CATEGORY1_OTHER_COUNTERPARTIES: source: AND_GEGENPARTEI\n - LEGAL_CATEGORY1_STOCK_EXCHANGES_AND_CLEARING_HOUSES_OTHERS: source: BORSEN_ANDERE\n - LEGAL_CATEGORY1_STOCK_EXCHANGES_AND_CLEARING_HOUSES_SETTLEMENT_GUARANTEED: source: BORSEN_ABW_GAR",
+      "values": [
+        {
+          "name": "LEGAL_CATEGORY1_UNDEFINED"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_CENTRAL_GOVERNMENT_OR_BANK"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_EU_ECB"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_CANTONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_PSE_WITH_TAX_OR_STATE_GUARANTEED"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_OTHER_PSE"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_FINMA_DEVELOPMENT_BANKS_PLUS_BIZ_AND_IWF"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_OTHER_DEVELOPMENT_BANKS"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_RECOGNISED_JOINT_INSTITUTIONS_OF_BANKS"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_NATURAL_PERSONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_DEPOSIT_INSURANCE_HOLDERS"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_DOMESTIC_MORTGAGE_BOND_INSTITUTIONS"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_STOCK_EXCHANGES_AND_CLEARING_HOUSES_FULFILMENT_GUARANTEED"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_COMPANIES"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_GENERAL_BANKS"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_OTHER_COUNTERPARTIES"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_STOCK_EXCHANGES_AND_CLEARING_HOUSES_OTHERS"
+        },
+        {
+          "name": "LEGAL_CATEGORY1_STOCK_EXCHANGES_AND_CLEARING_HOUSES_SETTLEMENT_GUARANTEED"
+        }
+      ]
+    },
+    {
+      "id": "t-40981f852d",
+      "name": "NaturalPerson3",
+      "kind": "case",
+      "status": "draft",
+      "description": "source: KDYI_EINZELPERSON_3 NaturalPerson3",
+      "fields": [
+        {
+          "id": "f-669ae06a74",
+          "name": "ahvNumber",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 20 characters\n\nsource: AHV_NR VARCHAR2(20)"
+        },
+        {
+          "id": "f-e4b782af68",
+          "name": "formOfAddressCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: FormOfAddress2\n\nsource: ANREDE_TYP NUMBER(4)"
+        },
+        {
+          "id": "f-172750c52d",
+          "name": "residencePermitCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 2\nRelated lookup-view: ResidencePermit1\n\nsource: AUFENT_BEWI_CD NUMBER(2)"
+        },
+        {
+          "id": "f-e6c03c3969",
+          "name": "residencePermitDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true,
+          "description": "Not time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFENT_BEWI_DAT DATE"
+        },
+        {
+          "id": "f-edcbe14b55",
+          "name": "closingDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true,
+          "description": "Not time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFHEB_DAT DATE"
+        },
+        {
+          "id": "f-ae6ef459cc",
+          "name": "internalAnnotation",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 2000 characters\n\nsource: BEM_INT VARCHAR2(2000)"
+        },
+        {
+          "id": "f-ffcb4a1242",
+          "name": "consultingFirmCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: ConsultingFirmSec1\n\nsource: BERFIRMA_NR NUMBER(4)"
+        },
+        {
+          "id": "f-c13f222046",
+          "name": "professionCode",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 10 characters\nRelated lookup-view: Profession1\n\nsource: BERUF_CD VARCHAR2(10)"
+        },
+        {
+          "id": "f-20d39ed826",
+          "name": "salutation",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 500 characters\n\nsource: BRIEFANR VARCHAR2(500)"
+        },
+        {
+          "id": "f-c783561511",
+          "name": "isOccupationalPension",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: BVG_CD NUMBER(1)"
+        },
+        {
+          "id": "f-8637512ff7",
+          "name": "openingDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true,
+          "description": "Not time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: EROEFF_DAT DATE"
+        },
+        {
+          "id": "f-da3b6128fb",
+          "name": "formattedClientNumber",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 20 characters\n\nsource: EDIT_KD_NR VARCHAR2(20)"
+        },
+        {
+          "id": "f-61502b6684",
+          "name": "isFinancialIntermediary",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: FIN_VOLLM_CD NUMBER(1)"
+        },
+        {
+          "id": "f-b21eac7e2b",
+          "name": "dateOfBirth",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true,
+          "description": "Not time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: GEBURT_DAT DATE"
+        },
+        {
+          "id": "f-d6465168e5",
+          "name": "placeOfBirth",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 35 characters\n\nsource: GEBURT_ORT VARCHAR2(35)"
+        },
+        {
+          "id": "f-fc502de6dd",
+          "name": "genderCode",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.Gender1",
+          "optional": true,
+          "description": "Max digits: 1\nValues from enum: Gender1\n\nsource: GESCHLECHT_CD NUMBER(1)"
+        },
+        {
+          "id": "f-003211a421",
+          "name": "matrimonialPropertyRegimeCode",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.MatrimonialPropertyRegime1",
+          "optional": true,
+          "description": "Max digits: 1\nValues from enum: MatrimonialPropertyRegime1\n\nsource: GUETSTAND_CD NUMBER(1)"
+        },
+        {
+          "id": "f-b27a3bb16c",
+          "name": "clientCategoryCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 2\nRelated lookup-view: ClientCategory2\n\nsource: KDKAT_CD NUMBER(2)"
+        },
+        {
+          "id": "f-0adc194321",
+          "name": "clientDesignation",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 35 characters\n\nsource: KD_BEZ VARCHAR2(35)"
+        },
+        {
+          "id": "f-716042a539",
+          "name": "clientDesignationLong",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 120 characters\n\nsource: KD_BEZ_LANG VARCHAR2(120)"
+        },
+        {
+          "id": "f-89c759829d",
+          "name": "assetPotentialCode",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 2 characters\nRelated lookup-view: AssetPotential1\n\nsource: KD_ENTWPOT_CD VARCHAR2(2)"
+        },
+        {
+          "id": "f-63ad26b061",
+          "name": "clientGroupTypeCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 3\nRelated lookup-view: ClientGroupType1\n\nsource: KD_GRP_ART_CD NUMBER(3)"
+        },
+        {
+          "id": "f-75b618e09a",
+          "name": "clientMainTypeCode",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.ClientMainType1",
+          "optional": true,
+          "description": "Max digits: 1\nValues from enum: ClientMainType1\n\nsource: KD_HTYP_CD NUMBER(1)"
+        },
+        {
+          "id": "f-47fb8fadf9",
+          "name": "isInternationalVisibility",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: KD_ID_AUSL_CD NUMBER(1)"
+        },
+        {
+          "id": "f-b1dd7ac418",
+          "name": "clientContactFrequencyCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 2\nRelated lookup-view: ClientContactFrequency1\n\nsource: KD_KONT_HAUEFI_CD NUMBER(2)"
+        },
+        {
+          "id": "f-9c12c6a39e",
+          "name": "clientKey",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 22 characters\n\nsource: KD_LNR NUMBER(22)"
+        },
+        {
+          "id": "f-87b58c0e68",
+          "name": "isBulkMailing",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: KD_MASS_MAIL_CD NUMBER(1)"
+        },
+        {
+          "id": "f-55c770a9af",
+          "name": "mifidCode",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.Mifid1",
+          "optional": true,
+          "description": "Max digits: 1\nValues from enum: Mifid1\n\nsource: KD_MIFID_CD NUMBER(1)"
+        },
+        {
+          "id": "f-7a7ab10a41",
+          "name": "clientNumber",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 12 characters\n\nsource: KD_NR VARCHAR2(12)"
+        },
+        {
+          "id": "f-2440524550",
+          "name": "legalStatusCharacteristicCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: LegalStatusCharacteristic1\n\nsource: KD_RSTAT_AUSP_CD NUMBER(4)"
+        },
+        {
+          "id": "f-8baa4ec84b",
+          "name": "legalStatusCharacteristic2Code",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: LegalStatusCharacteristic1\n\nsource: KD_RSTAT_AUSP_CD_2 NUMBER(4)"
+        },
+        {
+          "id": "f-ac8f5514de",
+          "name": "legalStatusCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: LegalStatus2\n\nsource: KD_RSTAT_CD NUMBER(4)"
+        },
+        {
+          "id": "f-4d6d667990",
+          "name": "clientSegmentCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 2\nRelated lookup-view: ClientSegment1\n\nsource: KD_SEGM_CD NUMBER(2)"
+        },
+        {
+          "id": "f-6434355f59",
+          "name": "clientStatusCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: ClientStatus1\n\nsource: KD_STAT_CD NUMBER(4)"
+        },
+        {
+          "id": "f-8930577e22",
+          "name": "purposeBusRelationshipComment",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 4000 characters\n\nsource: KD_VERB_ZWECK_BEM VARCHAR2(4000)"
+        },
+        {
+          "id": "f-6fec19df8e",
+          "name": "purposeBusRelationshipCode",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 4 characters\nRelated lookup-view: ClientPurposeBusRelationship1\n\nsource: KD_VERB_ZWECK_CD VARCHAR2(4)"
+        },
+        {
+          "id": "f-a631b63c1b",
+          "name": "isVip",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: KD_VIP_CD NUMBER(1)"
+        },
+        {
+          "id": "f-dd94cb7f7d",
+          "name": "riskClassCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 3\nRelated lookup-view: ClientRiskClassification1\n\nsource: KD_VW_CD NUMBER(3)"
+        },
+        {
+          "id": "f-081c767d97",
+          "name": "zekId",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 12 characters\n\nsource: KD_ZEK_ID VARCHAR2(12)"
+        },
+        {
+          "id": "f-662e998b5c",
+          "name": "countryOfBirthCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_GEBURT NUMBER(4)"
+        },
+        {
+          "id": "f-30573b4c18",
+          "name": "nationalityCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT NUMBER(4)"
+        },
+        {
+          "id": "f-64e3306d4a",
+          "name": "nationality2Code",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT_2 NUMBER(4)"
+        },
+        {
+          "id": "f-b2287919d7",
+          "name": "isNewNamingLaw",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: NAMENSRECHT_NEU NUMBER(1)"
+        },
+        {
+          "id": "f-8f0f32fe60",
+          "name": "lastName",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 35 characters\n\nsource: NAME_1 VARCHAR2(35)"
+        },
+        {
+          "id": "f-3d183a4890",
+          "name": "officialLastName",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 80 characters\n\nsource: NAME_1_L VARCHAR2(80)"
+        },
+        {
+          "id": "f-0fa722698d",
+          "name": "lastNameBeforeMarriage",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 35 characters\n\nsource: NAME_HEIRAT VARCHAR2(35)"
+        },
+        {
+          "id": "f-0c7fb4a0ca",
+          "name": "officialLastNameBeforeMarriage",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 80 characters\n\nsource: NAME_HEIRAT_L VARCHAR2(80)"
+        },
+        {
+          "id": "f-206dcfd6d7",
+          "name": "isLastNameWifePrefixed",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: NAME_VORANG_FRAU NUMBER(1)"
+        },
+        {
+          "id": "f-db15c838d5",
+          "name": "isLastNameHusbandPrefixed",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: NAME_VORANG_MANN NUMBER(1)"
+        },
+        {
+          "id": "f-f20dcecb76",
+          "name": "supplementNameCompany",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 35 characters\n\nsource: NAME_ZUS VARCHAR2(35)"
+        },
+        {
+          "id": "f-c98957e1f3",
+          "name": "placeOfBirthCode",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_GEBURT NUMBER(22)"
+        },
+        {
+          "id": "f-cdcb359ddf",
+          "name": "placeOfOriginCode",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT NUMBER(22)"
+        },
+        {
+          "id": "f-35a8976912",
+          "name": "placeOfOrigin2Code",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT_2 NUMBER(22)"
+        },
+        {
+          "id": "f-392b91203f",
+          "name": "isQrBill",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: QR_RECHNUNG NUMBER(1)"
+        },
+        {
+          "id": "f-573ed38596",
+          "name": "isSelfEmployed",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: SELBSTAENDIG NUMBER(1)"
+        },
+        {
+          "id": "f-9c5f09892c",
+          "name": "branchCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: Branch1\n\nsource: SITZ_NR NUMBER(4)"
+        },
+        {
+          "id": "f-f39c248a92",
+          "name": "languageCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: Language1\n\nsource: SPRACHE_CD NUMBER(4)"
+        },
+        {
+          "id": "f-fec1709cfd",
+          "name": "titleCode",
+          "type": "Int",
+          "optional": true,
+          "description": "Max digits: 4\nRelated lookup-view: ClientTitel1\n\nsource: TITEL_CD NUMBER(4)"
+        },
+        {
+          "id": "f-d03a989f98",
+          "name": "dateOfDeath",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true,
+          "description": "Not time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: TOD_DAT DATE"
+        },
+        {
+          "id": "f-05bbc8a580",
+          "name": "firstName",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 15 characters\n\nsource: VORNAME VARCHAR2(15)"
+        },
+        {
+          "id": "f-6df997ed6a",
+          "name": "officialFirstName",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 80 characters\n\nsource: VORNAME_L VARCHAR2(80)"
+        },
+        {
+          "id": "f-940e8731b5",
+          "name": "maritalStatusCode",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.MaritalStatus1",
+          "optional": true,
+          "description": "Max digits: 2\nValues from enum: MaritalStatus1\n\nsource: ZIVILSTAND_CD NUMBER(2)"
+        },
+        {
+          "id": "f-dd1845f8c9",
+          "name": "maritalStatusDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true,
+          "description": "Not time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: ZIVILSTAND_SEIT DATE"
+        },
+        {
+          "id": "f-fe95fecfe1",
+          "name": "resourceVersionId",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 4000 characters\n\nsource: ROW_INFO VARCHAR2(4000)"
+        },
+        {
+          "id": "f-2d862d8302",
+          "name": "isMainBankDesignation",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: KD_HAUPT_BK_CD NUMBER(1)"
+        },
+        {
+          "id": "f-4e3db8b93b",
+          "name": "carreerProspects",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 500 characters\n\nsource: TEXT_BERUF VARCHAR2(500)"
+        },
+        {
+          "id": "f-46dcdce9f7",
+          "name": "personalProspects",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 500 characters\n\nsource: TEXT_WUNSCH VARCHAR2(500)"
+        },
+        {
+          "id": "f-f5b4de738d",
+          "name": "legalCategoryCode",
+          "type": "e-cfd485bd8f",
+          "optional": true,
+          "description": "Max digits: 2\nValues from enum: LegalCategory1\n\nsource: EB_LEGAL_KAT_CD NUMBER(2)"
+        },
+        {
+          "id": "f-c5ea9d5b07",
+          "name": "isDormant",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: KD_MSG_NO_CD NUMBER(1)"
+        },
+        {
+          "id": "f-c7e10b6a19",
+          "name": "dormantSinceDate",
+          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "optional": true,
+          "description": "Not time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: KD_MSG_NO_CTL_DAT DATE"
+        },
+        {
+          "id": "f-11b0ee007d",
+          "name": "clientGuiTypeCode",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.ClientGuiType1",
+          "optional": true,
+          "description": "Max digits: 4\nValues from enum: ClientGuiType1\n\nsource: KD_TYP_CD NUMBER(4)"
+        },
+        {
+          "id": "f-a3d99592a4",
+          "name": "isContactBrokenOff",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: KD_KONT_END_CD NUMBER(1)"
+        },
+        {
+          "id": "f-022ee766d1",
+          "name": "isDesiredClient",
+          "type": "Boolean",
+          "optional": true,
+          "description": "source: KD_WUNSCH_BK_CD NUMBER(1)"
+        },
+        {
+          "id": "f-ddb2be6520",
+          "name": "noga25Code",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 6 characters\nRelated lookup-view: Noga25Code1\n\nsource: NOGA_CD_25 VARCHAR2(6)"
+        }
+      ]
+    },
+    {
+      "id": "t-e5d41f38a4",
+      "name": "UpdateNaturalPerson4Request",
+      "kind": "case",
+      "status": "draft",
+      "description": "Request message for UpdateNaturalPerson4",
+      "fields": [
+        {
+          "id": "f-962f44d061",
+          "name": "naturalPerson",
+          "type": "t-40981f852d",
+          "optional": true,
+          "description": "Required Fields:\n * client_key\n * consulting_firm_code\n * branch_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * last_name\n * language_code\n * is_desired_client\n * is_qr_bill\n * is_self_employed\n * resource_version_id\n\nIgnored Fields:\n * opening_date\n * closing_date\n * client_number\n * formatted_client_number\n * client_designation\n * client_designation_long\n * gender_code\n * client_category_code\n * legal_status_code\n * client_group_type_code\n * client_main_type_code\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * date_of_death\n * client_gui_type_code\n * is_contact_broken_off\n\nsource: P_Einzelperson OBJECT_TYPE of KDYI_EINZELPERSON_3"
+        }
+      ]
+    },
+    {
+      "id": "t-65498de2ab",
+      "name": "UpdateNaturalPerson4Response",
+      "kind": "case",
+      "status": "draft",
+      "description": "source: return NUMBER(22)",
+      "fields": [
+        {
+          "id": "f-a30c28a017",
+          "name": "clientKey",
+          "type": "String",
+          "optional": true,
+          "description": "Max length: 22 characters\n\nsource: return NUMBER(22)"
+        }
+      ]
     }
   ],
   "services": [
     {
-      "id": "svc-a86ea23b75",
+      "id": "svc-62117dba28",
       "name": "GetPartnerGetClientMainTypeByClient1",
-      "api": "clientMasterPartner",
+      "api": "clientMaster.partner",
       "apiVersion": 1,
       "status": "draft",
       "description": "Determines the main client type (ClientMainType1) of a client so that the correct interface for reading the client data can be called.\nClientMainType1.NATURAL_PERSON -> CreateNaturalPerson ClientMainType1.MULTIPLE_NATURAL_PERSONS -> CreateMultipleNaturalPerson ClientMainType1.ORGANISATION -> CreateOrganisation\n\nError handling:\nThis method may return the following gRPC error codes with additional error details:\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation of the input parameters for determining the main client type has failed. The parameter 'clientKey' is invalid or missing.\n \n@since 5.2025\n\nsource: F_GetKdArtByKunde_1 returns return NUMBER(1)",
@@ -87,7 +702,8 @@
           "in": "query",
           "type": "String",
           "description": "Client key\n\nMax length: 22 characters\n\nsource: P_KdLnr NUMBER(22)",
-          "expression": "= clientKey"
+          "expression": "= clientKey",
+          "required": true
         },
         {
           "name": "readFromFcs",
@@ -98,15 +714,15 @@
         }
       ],
       "serviceOut": {
-        "type": "t-7ad4ba74c9"
+        "type": "t-861d9929a7"
       },
       "responseStatus": 200,
-      "inTypeId": "t-70c8441a8f",
-      "outTypeId": "t-c57f87f328",
+      "inTypeId": "t-8061017b8e",
+      "outTypeId": "t-234d491442",
       "outMappings": [
         {
           "name": "partnerGetClientMainTypeByClient1Response",
-          "expression": "= body.clientMainTypeCode"
+          "expression": "= body"
         },
         {
           "name": "clientMainType",
@@ -116,9 +732,10 @@
     }
   ],
   "source": {
-    "title": "Integration Service ClientMaster - Partner",
-    "version": "261013",
-    "file": "partner.swagger.json"
+    "title": "Integration Service ClientMaster - NaturalPerson",
+    "version": "251209",
+    "file": "partner.swagger.json",
+    "stored": "services/openapi/z9nai-finnovaneois-integration-service-clientmaster-partner.json"
   },
   "serviceLabel": "Integration Service ClientMaster - Partner"
 }

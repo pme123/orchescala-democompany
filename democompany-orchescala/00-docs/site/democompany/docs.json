@@ -4,7 +4,7 @@
   "release" : {
     "tag" : "2026-10",
     "released" : true,
-    "createdDay" : "05.11.2026",
+    "createdDay" : "09.11.2026",
     "jiraUrl" : "https://yourReleasePage/versions/64209",
     "notes" : "- **Kundentermine** (democompany-customer): Termine buchen ohne Login, Bestätigung durch den Berater, Einladung als .ics - auf Operaton, mit Seiten aus orch-spec und dem Gateway als einzigem Einstieg.\n- Orchescala 0.9: Gateway mit öffentlichem Zugang, `CustomError.refused`, der Renderer der Seiten.",
     "olderReleases" : [
@@ -320,6 +320,11 @@
       "entries" : [
         {
           "kind" : "Bpmn",
+          "name" : "cancelBySignalV1",
+          "url" : "/site/democompany/democompany-patterns/OpenApi.html#operation/Bpmn:%20cancelBySignalV1"
+        },
+        {
+          "kind" : "Bpmn",
           "name" : "identityV1",
           "url" : "/site/democompany/democompany-patterns/OpenApi.html#operation/Bpmn:%20identityV1"
         },
@@ -369,6 +374,11 @@
           "url" : "/site/democompany/democompany-patterns/OpenApi.html#operation/Message:%20uniqueExecutionV1"
         },
         {
+          "kind" : "Signal",
+          "name" : "cancel-{processInstanceId}",
+          "url" : "/site/democompany/democompany-patterns/OpenApi.html#operation/Signal:%20cancel-{processInstanceId}"
+        },
+        {
           "kind" : "Worker",
           "name" : "CheckIdentity",
           "url" : "/site/democompany/democompany-patterns/OpenApi.html#operation/Worker:%20CheckIdentity"
@@ -382,6 +392,11 @@
           "kind" : "Worker",
           "name" : "GetClientsClientId",
           "url" : "/site/democompany/democompany-services/OpenApi.html#operation/Worker:%20GetClientsClientId"
+        },
+        {
+          "kind" : "Worker",
+          "name" : "PostEvent",
+          "url" : "/site/democompany/democompany-services/OpenApi.html#operation/Worker:%20PostEvent"
         },
         {
           "kind" : "Worker",
@@ -412,8 +427,8 @@
         },
         {
           "project" : "democompany-patterns",
-          "lines" : 164,
-          "files" : 8
+          "lines" : 185,
+          "files" : 9
         },
         {
           "project" : "democompany-services",
@@ -422,8 +437,8 @@
         }
       ],
       "total" : {
-        "lines" : 271,
-        "files" : 11
+        "lines" : 292,
+        "files" : 12
       }
     },
     {
@@ -475,13 +490,13 @@
         },
         {
           "project" : "democompany-services",
-          "lines" : 45,
-          "files" : 2
+          "lines" : 61,
+          "files" : 3
         }
       ],
       "total" : {
-        "lines" : 45,
-        "files" : 2
+        "lines" : 61,
+        "files" : 3
       }
     },
     {
@@ -499,8 +514,8 @@
         },
         {
           "project" : "democompany-patterns",
-          "lines" : 2493,
-          "files" : 18
+          "lines" : 2836,
+          "files" : 20
         },
         {
           "project" : "democompany-services",
@@ -509,8 +524,8 @@
         }
       ],
       "total" : {
-        "lines" : 5205,
-        "files" : 25
+        "lines" : 5548,
+        "files" : 27
       }
     },
     {
@@ -557,18 +572,18 @@
         },
         {
           "project" : "democompany-patterns",
-          "lines" : 1681,
-          "files" : 52
+          "lines" : 1907,
+          "files" : 59
         },
         {
           "project" : "democompany-services",
-          "lines" : 814,
-          "files" : 26
+          "lines" : 943,
+          "files" : 31
         }
       ],
       "total" : {
-        "lines" : 6208,
-        "files" : 166
+        "lines" : 6563,
+        "files" : 178
       }
     }
   ],

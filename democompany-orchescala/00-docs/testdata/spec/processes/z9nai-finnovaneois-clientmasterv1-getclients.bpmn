@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_z9nai-finnovaNeoIs-clientMasterV1-GetClients" targetNamespace="http://bpmn.io/schema/bpmn">
+  <bpmn:process id="z9nai-finnovaNeoIs-clientMasterV1-GetClients" name="Get Clients" isExecutable="false">
+    <bpmn:startEvent id="StartEvent" name="Start">
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="GetOrganisationsTask" name="Get Organisations">
+      <bpmn:incoming>Flow_07u793a</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent" name="Ende">
+      <bpmn:incoming>Flow_0o60qxd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent" targetRef="Gateway_1xonizc" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="GetOrganisationsTask" targetRef="Gateway_18bae2k" />
+    <bpmn:sequenceFlow id="Flow_07u793a" sourceRef="Gateway_1xonizc" targetRef="GetOrganisationsTask" />
+    <bpmn:parallelGateway id="Gateway_1xonizc">
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_07u793a</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0q24mt9</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1ecowdy</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_0po0adt" sourceRef="Gateway_18bae2k" targetRef="MergeClientsTask" />
+    <bpmn:parallelGateway id="Gateway_18bae2k">
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:incoming>Flow_0w7zg46</bpmn:incoming>
+      <bpmn:incoming>Flow_1pnoh0c</bpmn:incoming>
+      <bpmn:outgoing>Flow_0po0adt</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="Flow_0q24mt9" sourceRef="Gateway_1xonizc" targetRef="GetMultipleNaturalPersonsTask" />
+    <bpmn:sequenceFlow id="Flow_1ecowdy" sourceRef="Gateway_1xonizc" targetRef="PostReadNaturalPersonTask" />
+    <bpmn:sequenceFlow id="Flow_0w7zg46" sourceRef="PostReadNaturalPersonTask" targetRef="Gateway_18bae2k" />
+    <bpmn:serviceTask id="PostReadNaturalPersonTask" name="Post Read Natural Person">
+      <bpmn:incoming>Flow_1ecowdy</bpmn:incoming>
+      <bpmn:outgoing>Flow_0w7zg46</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="GetMultipleNaturalPersonsTask" name="Get Multiple Natural Persons">
+      <bpmn:incoming>Flow_0q24mt9</bpmn:incoming>
+      <bpmn:outgoing>Flow_1pnoh0c</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1pnoh0c" sourceRef="GetMultipleNaturalPersonsTask" targetRef="Gateway_18bae2k" />
+    <bpmn:sequenceFlow id="Flow_0o60qxd" sourceRef="MergeClientsTask" targetRef="EndEvent" />
+    <bpmn:scriptTask id="MergeClientsTask" name="Merge Clients">
+      <bpmn:incoming>Flow_0po0adt</bpmn:incoming>
+      <bpmn:outgoing>Flow_0o60qxd</bpmn:outgoing>
+    </bpmn:scriptTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="Diagram_1">
+    <bpmndi:BPMNPlane id="Plane_1" bpmnElement="z9nai-finnovaNeoIs-clientMasterV1-GetClients">
+      <bpmndi:BPMNShape id="StartEvent_di" bpmnElement="StartEvent">
+        <dc:Bounds x="-138" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="-132" y="138" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="CallService_di" bpmnElement="GetOrganisationsTask">
+        <dc:Bounds x="120" y="230" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_16sy79n_di" bpmnElement="Gateway_1xonizc">
+        <dc:Bounds x="-5" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_10887e0_di" bpmnElement="Gateway_18bae2k">
+        <dc:Bounds x="285" y="95" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0u3k2ah_di" bpmnElement="PostReadNaturalPersonTask">
+        <dc:Bounds x="120" y="-70" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BPMNShape_1kqwsth" bpmnElement="GetMultipleNaturalPersonsTask">
+        <dc:Bounds x="120" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_di" bpmnElement="EndEvent">
+        <dc:Bounds x="612" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="617" y="138" width="26" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1fngl0f_di" bpmnElement="MergeClientsTask">
+        <dc:Bounds x="410" y="80" width="100" height="80" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1">
+        <di:waypoint x="-102" y="120" />
+        <di:waypoint x="-5" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2">
+        <di:waypoint x="220" y="270" />
+        <di:waypoint x="310" y="270" />
+        <di:waypoint x="310" y="145" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07u793a_di" bpmnElement="Flow_07u793a">
+        <di:waypoint x="20" y="145" />
+        <di:waypoint x="20" y="270" />
+        <di:waypoint x="120" y="270" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0po0adt_di" bpmnElement="Flow_0po0adt">
+        <di:waypoint x="335" y="120" />
+        <di:waypoint x="410" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0q24mt9_di" bpmnElement="Flow_0q24mt9">
+        <di:waypoint x="45" y="120" />
+        <di:waypoint x="120" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ecowdy_di" bpmnElement="Flow_1ecowdy">
+        <di:waypoint x="20" y="95" />
+        <di:waypoint x="20" y="-30" />
+        <di:waypoint x="120" y="-30" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0w7zg46_di" bpmnElement="Flow_0w7zg46">
+        <di:waypoint x="220" y="-30" />
+        <di:waypoint x="310" y="-30" />
+        <di:waypoint x="310" y="95" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1pnoh0c_di" bpmnElement="Flow_1pnoh0c">
+        <di:waypoint x="220" y="120" />
+        <di:waypoint x="285" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0o60qxd_di" bpmnElement="Flow_0o60qxd">
+        <di:waypoint x="510" y="120" />
+        <di:waypoint x="612" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

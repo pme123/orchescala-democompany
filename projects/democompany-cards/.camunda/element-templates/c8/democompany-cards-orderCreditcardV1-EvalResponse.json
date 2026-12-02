@@ -1,0 +1,143 @@
+[
+  {
+    "name" : "democompany-cards-orderCreditcardV1-EvalResponse",
+    "id" : "democompany-cards-orderCreditcardV1-EvalResponse",
+    "description" : "Evaluates the different responses if not approved.",
+    "version" : 0,
+    "appliesTo" : [
+      "bpmn:Activity"
+    ],
+    "elementType" : {
+      "value" : "bpmn:ServiceTask"
+    },
+    "properties" : [
+      {
+        "value" : "emailBody",
+        "binding" : {
+          "type" : "zeebe:input",
+          "name" : "emailBody"
+        },
+        "label" : "emailBody",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "approvedOnTelephone",
+        "binding" : {
+          "type" : "zeebe:input",
+          "name" : "approvedOnTelephone"
+        },
+        "label" : "approvedOnTelephone",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "approveOnTelephoneComment",
+        "binding" : {
+          "type" : "zeebe:input",
+          "name" : "approveOnTelephoneComment"
+        },
+        "label" : "approveOnTelephoneComment",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "orderCorrect",
+        "binding" : {
+          "type" : "zeebe:output",
+          "source" : "orderCorrect"
+        },
+        "label" : "orderCorrect",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "democompany-cards-orderCreditcardV1-EvalResponse",
+        "binding" : {
+          "type" : "zeebe:taskDefinition",
+          "property" : "type"
+        },
+        "label" : "",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "0",
+        "binding" : {
+          "type" : "zeebe:taskDefinition",
+          "property" : "retries"
+        },
+        "label" : "",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "true",
+        "binding" : {
+          "type" : "zeebe:input",
+          "name" : "_manualOutMapping"
+        },
+        "label" : "_manualOutMapping",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "[ \"orderCorrect\" ]",
+        "binding" : {
+          "type" : "zeebe:input",
+          "name" : "_outputVariables"
+        },
+        "label" : "_outputVariables",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "_outputMock",
+        "binding" : {
+          "type" : "zeebe:input",
+          "name" : "_outputMock"
+        },
+        "label" : "_outputMock",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "[\"handledError1\", \"handledError2\"]",
+        "binding" : {
+          "type" : "zeebe:input",
+          "name" : "_handledErrors"
+        },
+        "label" : "_handledErrors",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "[\"errorRegex1\", \"errorRegex2\"]",
+        "binding" : {
+          "type" : "zeebe:input",
+          "name" : "_regexHandledErrors"
+        },
+        "label" : "_regexHandledErrors",
+        "description" : "",
+        "type" : "Hidden"
+      },
+      {
+        "value" : "Eval Response",
+        "binding" : {
+          "type" : "property",
+          "name" : "name"
+        },
+        "label" : "",
+        "description" : "",
+        "type" : "Hidden"
+      }
+    ],
+    "$schema" : "https://unpkg.com/@camunda/zeebe-element-templates-json-schema/resources/schema.json",
+    "groups" : [
+    ],
+    "entriesVisible" : true,
+    "engines" : {
+      "camunda" : "^8.6"
+    }
+  }
+]

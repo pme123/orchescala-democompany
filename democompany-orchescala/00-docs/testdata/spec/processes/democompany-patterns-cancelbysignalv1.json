@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "slug": "democompany-patterns-cancelbysignalv1",
+  "name": "cancelBySignalV1",
+  "title": "democompany-patterns-cancelBySignalV1",
+  "processId": "democompany-patterns-cancelBySignalV1",
+  "project": "democompany-patterns",
+  "engine": "c7",
+  "status": "implemented",
+  "description": "Beispiel für das Pattern «Abbruch per Signal»: ein unterbrechender Ereignis-Subprozess wartet auf\ndas Signal `cancel-<Instanz>`. Kommt es, bricht er den Prozess ab - egal, wo er gerade wartet - und\nendet mit `canceled`. Ohne Signal wird «Antrag bearbeiten» erledigt, und der Prozess endet mit\n`succeeded`. Auf C8 braucht das Pattern Camunda 8.10 (`camunda.processInstance.key`).",
+  "createdAt": "2026-11-06",
+  "updatedAt": "2026-11-18T10:30:49+01:00",
+  "variables": [],
+  "patterns": [
+    {
+      "id": "cancel-by-signal",
+      "params": {
+        "signalPrefix": "cancel-"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "StartEvent",
+      "kind": "start",
+      "name": "Start",
+      "status": "implemented"
+    },
+    {
+      "id": "InitProcessTask",
+      "kind": "service",
+      "name": "Init Process",
+      "status": "implemented",
+      "topic": "democompany-patterns-cancelBySignalV1",
+      "manualOutMapping": false,
+      "errors": [
+        {
+          "code": "output-mocked",
+          "declared": true,
+          "interrupting": true,
+          "boundary": true,
+          "pattern": "init-process",
+          "steps": [
+            {
+              "id": "OutputMockedThrow",
+              "kind": "event",
+              "name": "output-mocked",
+              "status": "implemented",
+              "eventKind": "none",
+              "eventDirection": "throw",
+              "pattern": "init-process"
+            },
+            {
+              "id": "OutputmockedEndEvent",
+              "kind": "end",
+              "name": "output-mocked",
+              "status": "implemented",
+              "pattern": "init-process"
+            }
+          ]
+        }
+      ],
+      "patterns": [
+        {
+          "id": "init-process"
+        }
+      ]
+    },
+    {
+      "id": "EditRequestUT",
+      "kind": "user",
+      "name": "Antrag bearbeiten",
+      "status": "implemented"
+    },
+    {
+      "id": "SucceededEndEvent",
+      "kind": "end",
+      "name": "succeeded",
+      "status": "implemented",
+      "patterns": [
+        {
+          "id": "process-status",
+          "params": {
+            "processStatus": "succeeded"
+          }
+        }
+      ]
+    },
+    {
+      "id": "CancelSubProcess",
+      "kind": "subprocess",
+      "name": "Abbruch",
+      "status": "implemented",
+      "eventSubprocess": true,
+      "children": [
+        {
+          "id": "CancelStartEvent",
+          "kind": "start",
+          "name": "Abbruch-Signal",
+          "status": "implemented",
+          "eventKind": "signal",
+          "messageName": "cancel-${execution.processInstanceId}",
+          "pattern": "cancel-by-signal"
+        },
+        {
+          "id": "CanceledEndEvent",
+          "kind": "end",
+          "name": "canceled",
+          "status": "implemented",
+          "pattern": "cancel-by-signal"
+        }
+      ],
+      "orphan": true,
+      "pattern": "cancel-by-signal"
+    }
+  ],
+  "types": [
+    {
+      "id": "t-88347452b0",
+      "name": "In",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.patterns.domain.cancelBySignal.v1.CancelBySignal.In",
+      "root": true,
+      "fields": [
+        {
+          "id": "f-01bea3478f",
+          "name": "customerName",
+          "type": "String",
+          "description": "Name des Kunden - darf nicht leer sein (sonst meldet der InitWorker `validation-failed`).",
+          "example": "\"Peter Muster\""
+        }
+      ]
+    },
+    {
+      "id": "t-65b5583a1a",
+      "name": "InitIn",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.patterns.domain.cancelBySignal.v1.CancelBySignal.InitIn",
+      "initIn": true,
+      "fields": [
+        {
+          "id": "f-f5db3047f9",
+          "name": "waitForSignal",
+          "type": "Boolean",
+          "default": "true",
+          "description": "`true`, sobald der InitWorker durch ist - ab dann wartet der Prozess an «Antrag bearbeiten», und das Abbruch-Signal darf kommen (die Simulation wartet darauf).",
+          "example": "true"
+        }
+      ]
+    },
+    {
+      "id": "t-1478f76de1",
+      "name": "Out",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.patterns.domain.cancelBySignal.v1.CancelBySignal.Out",
+      "processOut": true,
+      "fields": [
+        {
+          "id": "f-5f8e0458fc",
+          "name": "processStatus",
+          "type": "dom:orchescala.domain.ProcessStatus",
+          "description": "Wie der Prozess ausgegangen ist - `canceled`, wenn das Abbruch-Signal kam.",
+          "example": "ProcessStatus.succeeded"
+        },
+        {
+          "id": "f-371503ea1a",
+          "name": "customerName",
+          "type": "String",
+          "example": "In.example.customerName"
+        }
+      ]
+    },
+    {
+      "id": "t-ed53f02f50",
+      "name": "EditRequestUT.In",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.patterns.domain.cancelBySignal.v1.EditRequestUT.In",
+      "interactionId": "ia-0acdffe6f9",
+      "fields": [
+        {
+          "id": "f-906160a342",
+          "name": "customerName",
+          "type": "String",
+          "example": "CancelBySignal.In.example.customerName"
+        }
+      ]
+    },
+    {
+      "id": "t-117223f7c6",
+      "name": "EditRequestUT.Out",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.patterns.domain.cancelBySignal.v1.EditRequestUT.Out",
+      "interactionId": "ia-0acdffe6f9",
+      "fields": [
+        {
+          "id": "f-f65decd1de",
+          "name": "isOk",
+          "type": "Boolean",
+          "example": "true"
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "ia-0acdffe6f9",
+      "stepId": "EditRequestUT",
+      "kind": "userTask",
+      "name": "EditRequestUT",
+      "key": "EditRequestUT",
+      "descr": "Antrag bearbeiten - solange die Aufgabe offen ist, wartet der Prozess; das Abbruch-Signal bricht sie ab.",
+      "status": "implemented",
+      "inTypeId": "t-ed53f02f50",
+      "outTypeId": "t-117223f7c6"
+    },
+    {
+      "id": "ia-a6d3efabc4",
+      "stepId": "CancelStartEvent",
+      "kind": "signal",
+      "name": "CancelSE",
+      "key": "cancel-${SignalEvent.Dynamic_ProcessInstance}",
+      "descr": "Bricht die Instanz ab - der Ereignis-Subprozess «Abbruch» fängt das Signal und beendet den Prozess mit `canceled`.",
+      "status": "implemented"
+    }
+  ],
+  "timeToLive": "60",
+  "epics": [
+    "pattern"
+  ]
+}
