@@ -8,7 +8,7 @@ object ApiProjectCreator extends CompanyApiCreator:
   lazy val projectDescr =
     "Kunden-PoCs der democompany - zuerst die Terminbuchung (appointments)."
 
-  val version = "0.1.0-SNAPSHOT"
+  val version = "0.2.0-SNAPSHOT"
 
   document(
     appointmentsApi,
