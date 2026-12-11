@@ -10,18 +10,27 @@ import orchescala.engine.auth.TokenValidation
   * inside the cluster), else from the issuer. `TOKEN_AUDIENCE`: the token must name one of them
   * (comma separated). Without `TOKEN_ISSUER` only their presence is checked. The gateway also reads
   * the older names `GATEWAY_TOKEN_*`.
+  *
+  * Tokens of several identity providers: `TOKEN_ISSUER` and `TOKEN_JWKS_URL` comma separated, in the
+  * same order (an empty entry in `TOKEN_JWKS_URL`: the keys from that issuer) - a token of any of
+  * them is accepted (e.g. the realm of an API gateway next to the own one).
   */
 object CompanyTokenValidation:
 
   lazy val fromEnv: TokenValidation =
-    env("ISSUER") match
-      case None         => TokenValidation.PresenceOnly
-      case Some(issuer) =>
-        TokenValidation.Jwt(
-          issuer = issuer,
-          jwksUrl = env("JWKS_URL"),
-          audience = env("AUDIENCE").toSeq.flatMap(_.split(",")).map(_.trim).filter(_.nonEmpty)
-        )
+    list("ISSUER") match
+      case Seq()       => TokenValidation.PresenceOnly
+      case Seq(issuer) => jwt(issuer, list("JWKS_URL").headOption)
+      case issuers     =>
+        val jwksUrls = list("JWKS_URL", keepEmpty = true)
+        TokenValidation.AnyOf(issuers.zipWithIndex.map: (issuer, i) =>
+          jwt(issuer, jwksUrls.lift(i).filter(_.nonEmpty)))
+
+  private def jwt(issuer: String, jwksUrl: Option[String]): TokenValidation.Jwt =
+    TokenValidation.Jwt(issuer = issuer, jwksUrl = jwksUrl, audience = list("AUDIENCE"))
+
+  private def list(name: String, keepEmpty: Boolean = false): Seq[String] =
+    env(name).toSeq.flatMap(_.split(",", -1)).map(_.trim).filter(v => keepEmpty || v.nonEmpty)
 
   private def env(name: String): Option[String] =
     sys.env.get(s"TOKEN_$name").orElse(sys.env.get(s"GATEWAY_TOKEN_$name")).filter(_.nonEmpty)
