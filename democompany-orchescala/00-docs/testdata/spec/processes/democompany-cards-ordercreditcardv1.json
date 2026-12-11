@@ -1,0 +1,973 @@
+{
+  "version": 1,
+  "slug": "democompany-cards-ordercreditcardv1",
+  "name": "orderCreditcardV1",
+  "title": "democompany-cards-orderCreditcardV1",
+  "processId": "democompany-cards-orderCreditcardV1",
+  "project": "democompany-cards",
+  "engine": "c7",
+  "status": "changed",
+  "description": "Demo Process to order a credit card.",
+  "createdAt": "2026-12-11",
+  "updatedAt": "2026-12-11T15:51:40+01:00",
+  "variables": [],
+  "timeToLive": "5",
+  "steps": [
+    {
+      "id": "StartProcessStartEvent",
+      "kind": "start",
+      "name": "Start Process",
+      "status": "implemented",
+      "eventKind": "message",
+      "messageName": "democompany-cards-orderCreditcardV1",
+      "asyncAfter": true
+    },
+    {
+      "id": "InitProcessTask",
+      "kind": "service",
+      "name": "Init Process",
+      "status": "implemented",
+      "topic": "democompany-cards-orderCreditcardV1",
+      "inputs": [
+        {
+          "name": "handledErrors",
+          "expression": "output-mocked"
+        }
+      ],
+      "manualOutMapping": false,
+      "errors": [
+        {
+          "code": "output-mocked",
+          "interrupting": true,
+          "boundary": true,
+          "steps": [
+            {
+              "id": "OutputmockedEvent1",
+              "kind": "event",
+              "name": "output-mocked",
+              "status": "implemented",
+              "eventKind": "none",
+              "eventDirection": "throw"
+            },
+            {
+              "id": "OutputmockedEndEvent",
+              "kind": "end",
+              "name": "output-mocked",
+              "status": "implemented",
+              "patterns": [
+                {
+                  "id": "process-status",
+                  "params": {
+                    "processStatus": "output-mocked"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "GetClientTask",
+      "kind": "service",
+      "name": "Get Client",
+      "status": "changed",
+      "serviceId": "z9nai-finnovaNeoIs-clientMasterV1.GetClientClientKey",
+      "topic": "z9nai-finnovaNeoIs-clientMasterV1.GetClientClientKey",
+      "inputs": [
+        {
+          "name": "clientKey",
+          "expression": "= string(clientId)"
+        },
+        {
+          "name": "readFromFcs",
+          "expression": "= readFromFcs",
+          "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source. Default is _false_.",
+          "disabled": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "client",
+          "expression": "= client"
+        }
+      ],
+      "manualOutMapping": false,
+      "errors": [
+        {
+          "code": "error get client",
+          "interrupting": true,
+          "boundary": true,
+          "steps": [
+            {
+              "id": "Event_1sdqy3x",
+              "kind": "end",
+              "name": "failed",
+              "status": "changed",
+              "eventKind": "error",
+              "patterns": [
+                {
+                  "id": "process-status",
+                  "params": {
+                    "processStatus": "failed"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CheckOrderTask",
+      "kind": "user",
+      "name": "Check Order",
+      "status": "implemented",
+      "errors": [
+        {
+          "code": "cancel Process",
+          "interrupting": true,
+          "boundary": true,
+          "eventKind": "signal",
+          "boundaryId": "Event_0l8suhy",
+          "messageName": "democompany-cards-orderCreditcardV1-${execution.processInstanceId}.CancelOrderSignal",
+          "steps": [
+            {
+              "id": "Event_1r3bdyc",
+              "kind": "end",
+              "name": "canceled",
+              "status": "implemented",
+              "patterns": [
+                {
+                  "id": "process-status",
+                  "params": {
+                    "processStatus": "canceled"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ApprovedGateway",
+      "kind": "gateway",
+      "name": "approved?",
+      "status": "implemented",
+      "gatewayType": "exclusive",
+      "branches": [
+        {
+          "id": "YesSequenceFlow",
+          "label": "yes",
+          "condition": "= approved",
+          "steps": [
+            {
+              "id": "Activity_07ktnlp",
+              "kind": "manual",
+              "name": "Order Card",
+              "status": "implemented"
+            },
+            {
+              "id": "SucceededEndEvent",
+              "kind": "end",
+              "name": "succeeded",
+              "status": "implemented",
+              "patterns": [
+                {
+                  "id": "process-status",
+                  "params": {
+                    "processStatus": "succeeded"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "NoSequenceFlow",
+          "label": "no",
+          "condition": "= not(approved)",
+          "steps": [
+            {
+              "id": "HasEmailGateway",
+              "kind": "gateway",
+              "name": "has email?",
+              "status": "implemented",
+              "gatewayType": "exclusive",
+              "branches": [
+                {
+                  "id": "YesSequenceFlow1",
+                  "label": "yes",
+                  "isDefault": true,
+                  "steps": [
+                    {
+                      "id": "SendEmailTask",
+                      "kind": "service",
+                      "name": "Send Email",
+                      "status": "implemented",
+                      "serviceId": "democompany-services-mailsV1-SendEmail",
+                      "topic": "democompany-services-mailsV1-SendEmail",
+                      "inputs": [
+                        {
+                          "name": "subject",
+                          "expression": "Missing Information for ordering creditcard."
+                        },
+                        {
+                          "name": "body",
+                          "expression": "= \"Dear \" + string(client.salutation) + \"\\\\n\\\\nRegards Demo Company\""
+                        },
+                        {
+                          "name": "to",
+                          "expression": "email"
+                        },
+                        {
+                          "name": "cc",
+                          "expression": "customerservice@democompany.ch"
+                        },
+                        {
+                          "name": "bcc",
+                          "expression": "= bcc",
+                          "disabled": true
+                        }
+                      ],
+                      "manualOutMapping": false
+                    },
+                    {
+                      "id": "Gateway_1gtwzio",
+                      "kind": "gateway",
+                      "name": "Verzweigung",
+                      "status": "implemented",
+                      "gatewayType": "eventBased",
+                      "branches": [
+                        {
+                          "id": "Flow_100et5x",
+                          "label": "Pfad 1",
+                          "steps": [
+                            {
+                              "id": "Event_1cvluvz",
+                              "kind": "event",
+                              "name": "Receive Email",
+                              "status": "implemented",
+                              "eventKind": "message",
+                              "eventDirection": "catch",
+                              "messageName": "democompany-cards-orderCreditcardV1.ReceiveEmail"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Flow_0k28ktg",
+                          "label": "Pfad 2",
+                          "steps": [
+                            {
+                              "id": "Event_0yj62b3",
+                              "kind": "event",
+                              "name": "Email not received in 3 days",
+                              "status": "implemented",
+                              "eventKind": "timer",
+                              "eventDirection": "catch",
+                              "timer": {
+                                "kind": "duration",
+                                "expression": "= timerNotReceivedEmail"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "NoSequenceFlow1",
+                  "label": "no",
+                  "condition": "= email = null",
+                  "steps": [
+                    {
+                      "id": "CallClientTask",
+                      "kind": "user",
+                      "name": "Call Client",
+                      "status": "implemented"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "Activity_1pu4c0k",
+              "kind": "service",
+              "name": "Eval Response",
+              "status": "implemented",
+              "topic": "democompany-cards-orderCreditcardV1-EvalResponse",
+              "manualOutMapping": false
+            },
+            {
+              "id": "Gateway_1rlu19i",
+              "kind": "gateway",
+              "name": "Order correct?",
+              "status": "implemented",
+              "gatewayType": "exclusive",
+              "branches": [
+                {
+                  "id": "Flow_1saldup",
+                  "label": "no",
+                  "condition": "= not(orderCorrect)",
+                  "steps": [
+                    {
+                      "id": "NotSuccededEndEvent",
+                      "kind": "end",
+                      "name": "not succeded",
+                      "status": "implemented",
+                      "patterns": [
+                        {
+                          "id": "process-status",
+                          "params": {
+                            "processStatus": "notSucceeded"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Flow_1xw4j92",
+                  "label": "yes",
+                  "condition": "= orderCorrect",
+                  "steps": [
+                    {
+                      "id": "Gateway_0hdcul8__join__0",
+                      "kind": "goto",
+                      "name": "Order Card",
+                      "status": "implemented",
+                      "gotoId": "Activity_07ktnlp"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "t-533cd67384",
+      "name": "In",
+      "kind": "case",
+      "status": "implemented",
+      "classClause": "extends WithConfig[InConfig]",
+      "classBody": "lazy val defaultConfig = InConfig()",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.OrderCreditcard.In",
+      "minimals": {
+        "creditCardAccount": "CardAccount.exampleMinimal",
+        "mainCardHolder": "None"
+      },
+      "minimalKeeps": [
+        "clientId",
+        "inConfig"
+      ],
+      "root": true,
+      "fields": [
+        {
+          "id": "f-1c1095e6d9",
+          "name": "clientId",
+          "type": "Long",
+          "example": "1000"
+        },
+        {
+          "id": "f-3e973e0fe2",
+          "name": "creditCardAccount",
+          "type": "t-53701adca7"
+        },
+        {
+          "id": "f-f8457e79a2",
+          "name": "mainCardHolder",
+          "type": "t-d2b77d1728",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "t-53701adca7",
+      "name": "CardAccount",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.schema.CardAccount",
+      "minimals": {
+        "accountId": "None"
+      },
+      "minimalKeeps": [
+        "clientId"
+      ],
+      "fields": [
+        {
+          "id": "f-28664fbf1f",
+          "name": "clientId",
+          "type": "Long",
+          "example": "defaultClientId",
+          "exampleImports": []
+        },
+        {
+          "id": "f-a1fe5afaba",
+          "name": "accountId",
+          "type": "Long",
+          "optional": true,
+          "example": "defaultAccountId",
+          "exampleImports": []
+        }
+      ]
+    },
+    {
+      "id": "t-d2b77d1728",
+      "name": "CardHolder",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.schema.CardHolder",
+      "minimals": {
+        "clientInformation": "ClientInfo.exampleMinimal",
+        "cards": "refineUnsafe(List(ModuleCard.exampleMinimal))"
+      },
+      "minimalFull": true,
+      "fields": [
+        {
+          "id": "f-d2867cb009",
+          "name": "clientInformation",
+          "type": "t-c934b593d0"
+        },
+        {
+          "id": "f-c4f28e2789",
+          "name": "cards",
+          "type": "t-212fbb5c79",
+          "description": "The list of cards must have at least one _Card_.",
+          "example": "refineUnsafe(List(ModuleCard.example))"
+        }
+      ]
+    },
+    {
+      "id": "t-c934b593d0",
+      "name": "ClientInfo",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.schema.ClientInfo",
+      "minimals": {
+        "residencePermitCode": "None"
+      },
+      "minimalKeeps": [
+        "clientId",
+        "addressType"
+      ],
+      "fields": [
+        {
+          "id": "f-180dc77b56",
+          "name": "clientId",
+          "type": "Long",
+          "example": "defaultClientId",
+          "exampleImports": []
+        },
+        {
+          "id": "f-78c881ee86",
+          "name": "addressType",
+          "type": "t-5bcbaed6f5",
+          "example": "CardHolderType.Domicile"
+        },
+        {
+          "id": "f-7685852301",
+          "name": "residencePermitCode",
+          "type": "Int",
+          "optional": true,
+          "constraint": "any.In[(1, 2, 3, 4, 5, 6, 7, 8)]",
+          "typeAlias": {
+            "name": "ResidencePermitCode",
+            "importPath": "democompany.cards.domain.orderCreditcard.v1.schema.ResidencePermitCode",
+            "of": "Int :| any.In[(1, 2, 3, 4, 5, 6, 7, 8)]"
+          },
+          "example": "2"
+        }
+      ]
+    },
+    {
+      "id": "t-5bcbaed6f5",
+      "name": "CardHolderType",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.schema.CardHolderType",
+      "values": [
+        {
+          "name": "Domicile"
+        },
+        {
+          "name": "Additional"
+        }
+      ]
+    },
+    {
+      "id": "t-212fbb5c79",
+      "name": "ModuleCard",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.schema.ModuleCard",
+      "minimals": {
+        "cardLimit": "None",
+        "cardCurrency": "None"
+      },
+      "minimalKeeps": [
+        "categoryType",
+        "embossedLineOne"
+      ],
+      "fields": [
+        {
+          "id": "f-06cb5eabac",
+          "name": "categoryType",
+          "type": "t-3836bc9c94",
+          "example": "CategoryType.MainCard"
+        },
+        {
+          "id": "f-bd1dab6407",
+          "name": "cardLimit",
+          "type": "Double",
+          "optional": true,
+          "example": "10 * 1000"
+        },
+        {
+          "id": "f-a2a3ee1adb",
+          "name": "cardCurrency",
+          "type": "t-8d611a6fd7",
+          "optional": true,
+          "example": "CardCurrency.CHF"
+        },
+        {
+          "id": "f-f434aa9cd5",
+          "name": "embossedLineOne",
+          "type": "String",
+          "example": "\"PETER PAN\""
+        }
+      ]
+    },
+    {
+      "id": "t-3836bc9c94",
+      "name": "CategoryType",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.schema.CategoryType",
+      "values": [
+        {
+          "name": "MainCard"
+        },
+        {
+          "name": "AdditionalCard"
+        }
+      ]
+    },
+    {
+      "id": "t-8d611a6fd7",
+      "name": "CardCurrency",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.schema.CardCurrency",
+      "values": [
+        {
+          "name": "CHF"
+        },
+        {
+          "name": "EUR"
+        },
+        {
+          "name": "USD"
+        }
+      ]
+    },
+    {
+      "id": "t-f6405f3e81",
+      "name": "InitIn",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.OrderCreditcard.InitIn",
+      "minimals": {
+        "simpleValue": "None"
+      },
+      "minimalKeeps": [
+        "initCreditCardAccount"
+      ],
+      "initIn": true,
+      "fields": [
+        {
+          "id": "f-36976f8029",
+          "name": "initCreditCardAccount",
+          "type": "t-53701adca7",
+          "example": "CardAccount.example.copy(accountId = None)"
+        },
+        {
+          "id": "f-512709bc9b",
+          "name": "simpleValue",
+          "type": "String",
+          "optional": true,
+          "example": "\"PETER PAN\""
+        }
+      ]
+    },
+    {
+      "id": "t-ba3c395c8c",
+      "name": "InConfig",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.OrderCreditcard.InConfig",
+      "inConfig": true,
+      "fields": [
+        {
+          "id": "f-a2a6cae7c3",
+          "name": "timerNotReceivedEmail",
+          "type": "String",
+          "default": "\"P3D\"",
+          "description": "To test cancel from other processes you need to set this flag."
+        },
+        {
+          "id": "f-1a0881feda",
+          "name": "getClientMock",
+          "type": "MockedServiceResponse[Client]",
+          "optional": true,
+          "description": "serviceOrProcessMockDescr(Client.example)",
+          "descriptionExpr": "serviceOrProcessMockDescr(Client.example)",
+          "descriptionImports": [
+            "democompany.services.domain.clients.v1.schema.Client"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t-78f3bcbbdf",
+      "name": "Out",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.OrderCreditcard.Out",
+      "minimals": {
+        "simpleValue": "None",
+        "creditCardAccount": "CardAccount.exampleMinimal"
+      },
+      "minimalKeeps": [
+        "processStatus",
+        "initCreditCardAccount"
+      ],
+      "processOut": true,
+      "fields": [
+        {
+          "id": "f-1c10b31c18",
+          "name": "processStatus",
+          "type": "dom:orchescala.domain.ProcessStatus",
+          "example": "ProcessStatus.succeeded"
+        },
+        {
+          "id": "f-9c2196267e",
+          "name": "creditCardAccount",
+          "type": "t-53701adca7"
+        },
+        {
+          "id": "f-09a348904b",
+          "name": "initCreditCardAccount",
+          "type": "t-53701adca7",
+          "example": "CardAccount.example.copy(accountId = None)"
+        },
+        {
+          "id": "f-656ab5b137",
+          "name": "simpleValue",
+          "type": "String",
+          "optional": true,
+          "example": "\"PETER PAN\""
+        }
+      ]
+    },
+    {
+      "id": "t-3e0d74abcc",
+      "name": "AddressType",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.schema.AddressType",
+      "values": [
+        {
+          "name": "Billing"
+        },
+        {
+          "name": "Shipping"
+        }
+      ]
+    },
+    {
+      "id": "t-7a0d8984c3",
+      "name": "CheckOrderTask.In",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.CheckOrderTask.In",
+      "minimals": {
+        "creditCardAccount": "CardAccount.exampleMinimal",
+        "mainCardHolder": "None"
+      },
+      "minimalKeeps": [
+        "client"
+      ],
+      "interactionId": "ia-59ad1ac773",
+      "fields": [
+        {
+          "id": "f-32c5491712",
+          "name": "client",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client"
+        },
+        {
+          "id": "f-888746e603",
+          "name": "creditCardAccount",
+          "type": "t-53701adca7"
+        },
+        {
+          "id": "f-73d5b1b3cb",
+          "name": "mainCardHolder",
+          "type": "t-d2b77d1728",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "t-178a01d3e2",
+      "name": "CheckOrderTask.Out",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.CheckOrderTask.Out",
+      "minimalKeeps": [
+        "approved",
+        "approveComment"
+      ],
+      "interactionId": "ia-59ad1ac773",
+      "fields": [
+        {
+          "id": "f-88a86b82d4",
+          "name": "approved",
+          "type": "Boolean",
+          "example": "true"
+        },
+        {
+          "id": "f-69d88340c1",
+          "name": "approveComment",
+          "type": "String",
+          "example": "\"Approved with no issues.\""
+        }
+      ]
+    },
+    {
+      "id": "t-9d67aa2b9f",
+      "name": "ReceiveEmailME.In",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.ReceiveEmailME.In",
+      "minimalKeeps": [
+        "sender",
+        "receiver",
+        "subject",
+        "body"
+      ],
+      "interactionId": "ia-1a55c8d86e",
+      "fields": [
+        {
+          "id": "f-3fb7c5b3ff",
+          "name": "sender",
+          "type": "String",
+          "example": "\"peter.pan@demoland.com\""
+        },
+        {
+          "id": "f-96e849ac15",
+          "name": "receiver",
+          "type": "String",
+          "example": "\"customerservice@democompany.ch\""
+        },
+        {
+          "id": "f-1683510a14",
+          "name": "subject",
+          "type": "String",
+          "example": "\"RE: Missing Information for ordering creditcard.\""
+        },
+        {
+          "id": "f-732c07f6a3",
+          "name": "body",
+          "type": "String",
+          "example": "\"\"\"Hello\n          |\n          |Here the missing information:\n          | Birthday: 01.01.1990\n          | Gender: Male\n          |\"\"\".stripMargin"
+        }
+      ]
+    },
+    {
+      "id": "t-9902a3a50a",
+      "name": "CallClientTask.In",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.CallClientTask.In",
+      "minimals": {
+        "creditCardAccount": "CardAccount.exampleMinimal",
+        "mainCardHolder": "None"
+      },
+      "minimalKeeps": [
+        "client"
+      ],
+      "interactionId": "ia-cba9064864",
+      "fields": [
+        {
+          "id": "f-fb2e078113",
+          "name": "client",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client"
+        },
+        {
+          "id": "f-2d3de8fb4c",
+          "name": "creditCardAccount",
+          "type": "t-53701adca7"
+        },
+        {
+          "id": "f-ecce5eed13",
+          "name": "mainCardHolder",
+          "type": "t-d2b77d1728",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "t-ec29d3d5f0",
+      "name": "CallClientTask.Out",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.CallClientTask.Out",
+      "minimalKeeps": [
+        "approvedOnTelephone",
+        "approveOnTelephoneComment"
+      ],
+      "interactionId": "ia-cba9064864",
+      "fields": [
+        {
+          "id": "f-e82224e64a",
+          "name": "approvedOnTelephone",
+          "type": "Boolean",
+          "example": "true"
+        },
+        {
+          "id": "f-4688f68245",
+          "name": "approveOnTelephoneComment",
+          "type": "String",
+          "example": "\"Approved on telephone. Everything could be clarified.\""
+        }
+      ]
+    },
+    {
+      "id": "t-afba1ead00",
+      "name": "EvalResponse.In",
+      "kind": "enum",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.EvalResponse.In",
+      "codecCode": "CirceCodec.from(decoder, deriveInOutEncoder[In])",
+      "interactionId": "ia-6697da8530",
+      "values": [
+        {
+          "name": "None",
+          "emptyParams": true
+        },
+        {
+          "name": "Email",
+          "fields": [
+            {
+              "id": "f-5ffc4967eb",
+              "name": "emailBody",
+              "type": "String",
+              "example": "\"Hello\""
+            }
+          ],
+          "order": [
+            "emailBody"
+          ],
+          "minimalKeeps": [
+            "emailBody"
+          ]
+        },
+        {
+          "name": "Telephone",
+          "fields": [
+            {
+              "id": "f-344edafc42",
+              "name": "approvedOnTelephone",
+              "type": "Boolean",
+              "example": "true"
+            },
+            {
+              "id": "f-d244dfcd72",
+              "name": "approveOnTelephoneComment",
+              "type": "String",
+              "example": "\"Approved on telephone. Everything could be clarified.\""
+            }
+          ],
+          "order": [
+            "approvedOnTelephone",
+            "approveOnTelephoneComment"
+          ],
+          "minimalKeeps": [
+            "approvedOnTelephone",
+            "approveOnTelephoneComment"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t-c6c924da48",
+      "name": "EvalResponse.Out",
+      "kind": "case",
+      "status": "implemented",
+      "domainId": "democompany.cards.domain.orderCreditcard.v1.EvalResponse.Out",
+      "minimalKeeps": [
+        "orderCorrect"
+      ],
+      "interactionId": "ia-6697da8530",
+      "fields": [
+        {
+          "id": "f-156a1ddf2a",
+          "name": "orderCorrect",
+          "type": "Boolean",
+          "example": "true"
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "id": "ia-59ad1ac773",
+      "stepId": "CheckOrderTask",
+      "kind": "userTask",
+      "name": "CheckOrderTask",
+      "key": "CheckOrderTask",
+      "descr": "Check if the order can be done.",
+      "status": "implemented",
+      "inTypeId": "t-7a0d8984c3",
+      "outTypeId": "t-178a01d3e2"
+    },
+    {
+      "id": "ia-1a55c8d86e",
+      "stepId": "Event_1cvluvz",
+      "kind": "message",
+      "name": "ReceiveEmailME",
+      "key": "democompany-cards-orderCreditcardV1.ReceiveEmail",
+      "descr": "Mail Service calls us after response is received.",
+      "status": "implemented",
+      "inTypeId": "t-9d67aa2b9f"
+    },
+    {
+      "id": "ia-cba9064864",
+      "stepId": "CallClientTask",
+      "kind": "userTask",
+      "name": "CallClientTask",
+      "key": "CallClientTask",
+      "descr": "The Customer Service must call the client due to missing information.",
+      "status": "implemented",
+      "inTypeId": "t-9902a3a50a",
+      "outTypeId": "t-ec29d3d5f0"
+    },
+    {
+      "id": "ia-6697da8530",
+      "stepId": "Activity_1pu4c0k",
+      "kind": "customTask",
+      "name": "EvalResponse",
+      "key": "democompany-cards-orderCreditcardV1-EvalResponse",
+      "descr": "Evaluates the different responses if not approved.",
+      "status": "implemented",
+      "inTypeId": "t-afba1ead00",
+      "outTypeId": "t-c6c924da48"
+    }
+  ]
+}

@@ -5,24 +5,24 @@
   "title": "Put Client",
   "processId": "z9nai-finnovaNeoIs-clientMasterV1-PutClient",
   "project": "z9nai-finnovaNeoIs",
-  "engine": "c7",
+  "engine": "c8",
   "status": "draft",
-  "description": "",
+  "description": "If you want to persist a general Finnova Client (customer), you can use this worker - that takes care to call the correct services.",
   "createdAt": "2026-11-11T07:13:49+01:00",
-  "updatedAt": "2026-11-11T08:50:37+01:00",
+  "updatedAt": "2026-12-11T14:19:08+01:00",
   "variables": [],
   "steps": [
     {
       "id": "StartEvent",
       "kind": "start",
       "name": "Start",
-      "status": "draft"
+      "status": "accepted"
     },
     {
       "id": "Gateway_196f5ue",
       "kind": "gateway",
       "name": "has resource",
-      "status": "draft",
+      "status": "accepted",
       "gatewayType": "exclusive",
       "branches": [
         {
@@ -34,7 +34,7 @@
               "id": "Gateway_19wrsv7",
               "kind": "gateway",
               "name": "clientMainType?",
-              "status": "draft",
+              "status": "accepted",
               "gatewayType": "exclusive",
               "branches": [
                 {
@@ -43,31 +43,484 @@
                   "condition": "= client.clientMainTypeCode = \"CLIENT_MAIN_TYPE1_ORGANISATION\"",
                   "steps": [
                     {
+                      "id": "MapToOrganisationTask",
+                      "kind": "script",
+                      "name": "Map to Organisation",
+                      "status": "draft",
+                      "script": "= {organisation: {numberOfEmployees: client.numberOfEmployees, numberOfEmployeesAsAtDate: client.numberOfEmployeesAsAtDate, contactPerson: client.contactPerson, closingDate: client.closingDate, dissolutionDate: client.dissolutionDate, internalAnnotation: client.internalAnnotation, consultingFirmCode: client.consultingFirmCode, salutation: client.salutation, isOccupationalPension: client.isOccupationalPension, formattedClientNumber: client.formattedClientNumber, openingDate: client.openingDate, isFinancialIntermediary: client.isFinancialIntermediary, yearOfFoundation: client.yearOfFoundation, commercialRegisterEntryCode: client.commercialRegisterEntryCode, commercialRegisterEntry1stDate: client.commercialRegisterEntry1stDate, commercialRegisterEntryLastDate: client.commercialRegisterEntryLastDate, commercialRegisterEntryDeletionDate: client.commercialRegisterEntryDeletionDate, capitalStock: client.capitalStock, clientCategoryCode: client.clientCategoryCode, clientDesignation: client.clientDesignation, clientDesignationLong: client.clientDesignationLong, isListedOnStockExchange: client.isListedOnStockExchange, assetPotentialCode: client.assetPotentialCode, clientGroupTypeCode: client.clientGroupTypeCode, tradingCompanyCode: client.tradingCompanyCode, clientMainTypeCode: client.clientMainTypeCode, isInternationalVisibility: client.isInternationalVisibility, clientContactFrequencyCode: client.clientContactFrequencyCode, clientKey: client.clientKey, isBulkMailing: client.isBulkMailing, mifidCode: client.mifidCode, clientNumber: client.clientNumber, legalStatusCharacteristicCode: client.legalStatusCharacteristicCode, legalStatusCharacteristic2Code: client.legalStatusCharacteristic2Code, legalStatusCode: client.legalStatusCode, clientSegmentCode: client.clientSegmentCode, isDomiciliaryCompany: client.isDomiciliaryCompany, clientStatusCode: client.clientStatusCode, purposeBusRelationshipComment: client.purposeBusRelationshipComment, purposeBusRelationshipCode: client.purposeBusRelationshipCode, isVip: client.isVip, riskClassCode: client.riskClassCode, riskStateCode: client.riskStateCode, stateOfDomicileCode: client.stateOfDomicileCode, vatNumber: client.vatNumber, name: client.name, officialName: client.officialName, supplementNameCompany: client.supplementNameCompany, companyDomicileCode: client.companyDomicileCode, isQrBill: client.isQrBill, branchCode: client.branchCode, languageCode: client.languageCode, teledataId: client.teledataId, uidNumber: client.uidNumber, capitalStockCurrencyCode: client.capitalStockCurrencyCode, resourceVersionId: client.resourceVersionId, capitalStockLastChangeDate: client.capitalStockLastChangeDate, isComplexStructure: client.isComplexStructure, domiciliaryCompanyComment: client.domiciliaryCompanyComment, isMainBankDesignation: client.isMainBankDesignation, carreerProspects: client.carreerProspects, personalProspects: client.personalProspects, legalCategoryCode: client.legalCategoryCode, legalEntityId: client.legalEntityId, isDormant: client.isDormant, dormantSinceDate: client.dormantSinceDate, clientGuiTypeCode: client.clientGuiTypeCode, isContactBrokenOff: client.isContactBrokenOff, isDesiredClient: client.isDesiredClient, noga25Code: client.noga25Code, sectorCode: client.sectorCode, nogaCode: client.nogaCode}}",
+                      "fieldMapping": {
+                        "in": [
+                          {
+                            "id": "f-e86c7ea2dc",
+                            "name": "client",
+                            "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client",
+                            "enumCase": "Company"
+                          }
+                        ],
+                        "out": [
+                          {
+                            "id": "f-16d8bda741",
+                            "name": "organisation",
+                            "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.organisation.v1.schema.Organisation3"
+                          }
+                        ],
+                        "fields": [
+                          {
+                            "field": "organisation.numberOfEmployees",
+                            "from": [
+                              "client.numberOfEmployees"
+                            ]
+                          },
+                          {
+                            "field": "organisation.numberOfEmployeesAsAtDate",
+                            "from": [
+                              "client.numberOfEmployeesAsAtDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.contactPerson",
+                            "from": [
+                              "client.contactPerson"
+                            ]
+                          },
+                          {
+                            "field": "organisation.closingDate",
+                            "from": [
+                              "client.closingDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.dissolutionDate",
+                            "from": [
+                              "client.dissolutionDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.internalAnnotation",
+                            "from": [
+                              "client.internalAnnotation"
+                            ]
+                          },
+                          {
+                            "field": "organisation.consultingFirmCode",
+                            "from": [
+                              "client.consultingFirmCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.salutation",
+                            "from": [
+                              "client.salutation"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isOccupationalPension",
+                            "from": [
+                              "client.isOccupationalPension"
+                            ]
+                          },
+                          {
+                            "field": "organisation.formattedClientNumber",
+                            "from": [
+                              "client.formattedClientNumber"
+                            ]
+                          },
+                          {
+                            "field": "organisation.openingDate",
+                            "from": [
+                              "client.openingDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isFinancialIntermediary",
+                            "from": [
+                              "client.isFinancialIntermediary"
+                            ]
+                          },
+                          {
+                            "field": "organisation.yearOfFoundation",
+                            "from": [
+                              "client.yearOfFoundation"
+                            ]
+                          },
+                          {
+                            "field": "organisation.commercialRegisterEntryCode",
+                            "from": [
+                              "client.commercialRegisterEntryCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.commercialRegisterEntry1stDate",
+                            "from": [
+                              "client.commercialRegisterEntry1stDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.commercialRegisterEntryLastDate",
+                            "from": [
+                              "client.commercialRegisterEntryLastDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.commercialRegisterEntryDeletionDate",
+                            "from": [
+                              "client.commercialRegisterEntryDeletionDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.capitalStock",
+                            "from": [
+                              "client.capitalStock"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientCategoryCode",
+                            "from": [
+                              "client.clientCategoryCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientDesignation",
+                            "from": [
+                              "client.clientDesignation"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientDesignationLong",
+                            "from": [
+                              "client.clientDesignationLong"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isListedOnStockExchange",
+                            "from": [
+                              "client.isListedOnStockExchange"
+                            ]
+                          },
+                          {
+                            "field": "organisation.assetPotentialCode",
+                            "from": [
+                              "client.assetPotentialCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientGroupTypeCode",
+                            "from": [
+                              "client.clientGroupTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.tradingCompanyCode",
+                            "from": [
+                              "client.tradingCompanyCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientMainTypeCode",
+                            "from": [
+                              "client.clientMainTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isInternationalVisibility",
+                            "from": [
+                              "client.isInternationalVisibility"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientContactFrequencyCode",
+                            "from": [
+                              "client.clientContactFrequencyCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientKey",
+                            "from": [
+                              "client.clientKey"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isBulkMailing",
+                            "from": [
+                              "client.isBulkMailing"
+                            ]
+                          },
+                          {
+                            "field": "organisation.mifidCode",
+                            "from": [
+                              "client.mifidCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientNumber",
+                            "from": [
+                              "client.clientNumber"
+                            ]
+                          },
+                          {
+                            "field": "organisation.legalStatusCharacteristicCode",
+                            "from": [
+                              "client.legalStatusCharacteristicCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.legalStatusCharacteristic2Code",
+                            "from": [
+                              "client.legalStatusCharacteristic2Code"
+                            ]
+                          },
+                          {
+                            "field": "organisation.legalStatusCode",
+                            "from": [
+                              "client.legalStatusCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientSegmentCode",
+                            "from": [
+                              "client.clientSegmentCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isDomiciliaryCompany",
+                            "from": [
+                              "client.isDomiciliaryCompany"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientStatusCode",
+                            "from": [
+                              "client.clientStatusCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.purposeBusRelationshipComment",
+                            "from": [
+                              "client.purposeBusRelationshipComment"
+                            ]
+                          },
+                          {
+                            "field": "organisation.purposeBusRelationshipCode",
+                            "from": [
+                              "client.purposeBusRelationshipCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isVip",
+                            "from": [
+                              "client.isVip"
+                            ]
+                          },
+                          {
+                            "field": "organisation.riskClassCode",
+                            "from": [
+                              "client.riskClassCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.riskStateCode",
+                            "from": [
+                              "client.riskStateCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.stateOfDomicileCode",
+                            "from": [
+                              "client.stateOfDomicileCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.vatNumber",
+                            "from": [
+                              "client.vatNumber"
+                            ]
+                          },
+                          {
+                            "field": "organisation.name",
+                            "from": [
+                              "client.name"
+                            ]
+                          },
+                          {
+                            "field": "organisation.officialName",
+                            "from": [
+                              "client.officialName"
+                            ]
+                          },
+                          {
+                            "field": "organisation.supplementNameCompany",
+                            "from": [
+                              "client.supplementNameCompany"
+                            ]
+                          },
+                          {
+                            "field": "organisation.companyDomicileCode",
+                            "from": [
+                              "client.companyDomicileCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isQrBill",
+                            "from": [
+                              "client.isQrBill"
+                            ]
+                          },
+                          {
+                            "field": "organisation.branchCode",
+                            "from": [
+                              "client.branchCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.languageCode",
+                            "from": [
+                              "client.languageCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.teledataId",
+                            "from": [
+                              "client.teledataId"
+                            ]
+                          },
+                          {
+                            "field": "organisation.uidNumber",
+                            "from": [
+                              "client.uidNumber"
+                            ]
+                          },
+                          {
+                            "field": "organisation.capitalStockCurrencyCode",
+                            "from": [
+                              "client.capitalStockCurrencyCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.resourceVersionId",
+                            "from": [
+                              "client.resourceVersionId"
+                            ]
+                          },
+                          {
+                            "field": "organisation.capitalStockLastChangeDate",
+                            "from": [
+                              "client.capitalStockLastChangeDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isComplexStructure",
+                            "from": [
+                              "client.isComplexStructure"
+                            ]
+                          },
+                          {
+                            "field": "organisation.domiciliaryCompanyComment",
+                            "from": [
+                              "client.domiciliaryCompanyComment"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isMainBankDesignation",
+                            "from": [
+                              "client.isMainBankDesignation"
+                            ]
+                          },
+                          {
+                            "field": "organisation.carreerProspects",
+                            "from": [
+                              "client.carreerProspects"
+                            ]
+                          },
+                          {
+                            "field": "organisation.personalProspects",
+                            "from": [
+                              "client.personalProspects"
+                            ]
+                          },
+                          {
+                            "field": "organisation.legalCategoryCode",
+                            "from": [
+                              "client.legalCategoryCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.legalEntityId",
+                            "from": [
+                              "client.legalEntityId"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isDormant",
+                            "from": [
+                              "client.isDormant"
+                            ]
+                          },
+                          {
+                            "field": "organisation.dormantSinceDate",
+                            "from": [
+                              "client.dormantSinceDate"
+                            ]
+                          },
+                          {
+                            "field": "organisation.clientGuiTypeCode",
+                            "from": [
+                              "client.clientGuiTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isContactBrokenOff",
+                            "from": [
+                              "client.isContactBrokenOff"
+                            ]
+                          },
+                          {
+                            "field": "organisation.isDesiredClient",
+                            "from": [
+                              "client.isDesiredClient"
+                            ]
+                          },
+                          {
+                            "field": "organisation.noga25Code",
+                            "from": [
+                              "client.noga25Code"
+                            ]
+                          },
+                          {
+                            "field": "organisation.sectorCode",
+                            "from": [
+                              "client.sectorCode"
+                            ]
+                          },
+                          {
+                            "field": "organisation.nogaCode",
+                            "from": [
+                              "client.nogaCode"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
                       "id": "PutOrganisationTask",
                       "kind": "service",
                       "name": "Put Organisation",
                       "status": "changed",
                       "manualOutMapping": false,
-                      "serviceId": "z9nai-finnovaNeoIs-constructOrganisation2V1.PutUpdateOrganisation5",
-                      "topic": "z9nai-finnovaNeoIs-constructOrganisation2V1.PutUpdateOrganisation5",
+                      "serviceId": "z9nai-finnovaNeoIs-organisationV1.PutUpdateOrganisation5",
+                      "topic": "z9nai-finnovaNeoIs-organisationV1.PutUpdateOrganisation5",
                       "inputs": [
                         {
                           "name": "organisation",
-                          "expression": "= client",
+                          "expression": "= organisation",
                           "description": "Type CompanyOther3\n\nRequired Fields:\n * client_key\n * consulting_firm_code\n * is_financial_intermediary\n * is_domiciliary_company\n * branch_code\n * name\n * language_code\n * resource_version_id\n * is_qr_bill\n * is_desired_client\n\nIgnored Fields:\n * closing_date\n * formatted_client_number\n * opening_date\n * client_category_code\n * client_designation\n * client_designation_long\n * client_group_type_code\n * client_main_type_code\n * client_number\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * legal_status_code\n * client_gui_type_code\n * is_contact_broken_off\n\nsource: P_FirmenSonstige OBJECT_TYPE of KDYI_FIRMEN_SONSTIGE_3"
                         },
                         {
                           "name": "requestId",
-                          "expression": ""
-                        }
-                      ],
-                      "outputs": [
-                        {
-                          "name": "updateOrganisation5Response",
-                          "expression": "",
+                          "expression": "= requestId",
                           "disabled": true
                         }
-                      ]
+                      ],
+                      "outputs": []
                     }
                   ]
                 },
@@ -77,17 +530,655 @@
                   "condition": "= client.clientMainTypeCode = \"CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS\"",
                   "steps": [
                     {
+                      "id": "MapToMultipleNaturalPersonTask",
+                      "kind": "script",
+                      "name": "Map to Multiple Natural Person",
+                      "status": "draft",
+                      "script": "= {multipleNaturalPerson: {ahvNumber: client.ahvNumber, formOfAddressCode: client.formOfAddressCode, formOfAddressPartnerCode: client.formOfAddressPartnerCode, residencePermitCode: client.residencePermitCode, residencePermitPartnerCode: client.residencePermitPartnerCode, residencePermitDate: client.residencePermitDate, residencePermitPartnerDate: client.residencePermitPartnerDate, closingDate: client.closingDate, internalAnnotation: client.internalAnnotation, consultingFirmCode: client.consultingFirmCode, professionCode: client.professionCode, salutation: client.salutation, isOccupationalPension: client.isOccupationalPension, formattedClientNumber: client.formattedClientNumber, openingDate: client.openingDate, isFinancialIntermediary: client.isFinancialIntermediary, dateOfBirth: client.dateOfBirth, dateOfBirthPartner: client.dateOfBirthPartner, placeOfBirth: client.placeOfBirth, placeOfBirthPartner: client.placeOfBirthPartner, genderCode: client.genderCode, genderPartnerCode: client.genderPartnerCode, matrimonialPropertyRegimeCode: client.matrimonialPropertyRegimeCode, matrimonialPropertyRegimePartnerCode: client.matrimonialPropertyRegimePartnerCode, clientCategoryCode: client.clientCategoryCode, clientDesignation: client.clientDesignation, clientDesignationLong: client.clientDesignationLong, assetPotentialCode: client.assetPotentialCode, clientGroupTypeCode: client.clientGroupTypeCode, clientMainTypeCode: client.clientMainTypeCode, isInternationalVisibility: client.isInternationalVisibility, clientContactFrequencyCode: client.clientContactFrequencyCode, clientKey: client.clientKey, isBulkMailing: client.isBulkMailing, isAndConnection: client.isAndConnection, mifidCode: client.mifidCode, clientNumber: client.clientNumber, legalStatusCharacteristicCode: client.legalStatusCharacteristicCode, legalStatusCharacteristic2Code: client.legalStatusCharacteristic2Code, legalStatusCode: client.legalStatusCode, clientSegmentCode: client.clientSegmentCode, clientStatusCode: client.clientStatusCode, purposeBusRelationshipComment: client.purposeBusRelationshipComment, purposeBusRelationshipCode: client.purposeBusRelationshipCode, isVip: client.isVip, riskClassCode: client.riskClassCode, zekId: client.zekId, countryOfBirthCode: client.countryOfBirthCode, countryOfBirthPartnerCode: client.countryOfBirthPartnerCode, nationalityCode: client.nationalityCode, nationality2Code: client.nationality2Code, nationalityPartnerCode: client.nationalityPartnerCode, nationality2PartnerCode: client.nationality2PartnerCode, isNewNamingLaw: client.isNewNamingLaw, lastName: client.lastName, officialLastName: client.officialLastName, lastNamePartner: client.lastNamePartner, officialLastNamePartner: client.officialLastNamePartner, lastNameBeforeMarriage: client.lastNameBeforeMarriage, officialLastNameBeforeMarriage: client.officialLastNameBeforeMarriage, lastNameBeforeMarriagePartner: client.lastNameBeforeMarriagePartner, officialLastNameBeforeMarriagePartner: client.officialLastNameBeforeMarriagePartner, isLastNameWifePrefixed: client.isLastNameWifePrefixed, isLastNameHusbandPrefixed: client.isLastNameHusbandPrefixed, supplementNameCompany: client.supplementNameCompany, placeOfBirthCode: client.placeOfBirthCode, placeOfBirthPartnerCode: client.placeOfBirthPartnerCode, placeOfOriginCode: client.placeOfOriginCode, placeOfOrigin2Code: client.placeOfOrigin2Code, placeOfOriginPartnerCode: client.placeOfOriginPartnerCode, placeOfOrigin2PartnerCode: client.placeOfOrigin2PartnerCode, isQrBill: client.isQrBill, isSelfEmployed: client.isSelfEmployed, branchCode: client.branchCode, languageCode: client.languageCode, titleCode: client.titleCode, titlePartnerCode: client.titlePartnerCode, dateOfDeath: client.dateOfDeath, dateOfDeathPartner: client.dateOfDeathPartner, firstName: client.firstName, officialFirstName: client.officialFirstName, firstNamePartner: client.firstNamePartner, officialFirstNamePartner: client.officialFirstNamePartner, maritalStatusCode: client.maritalStatusCode, maritalStatusPartnerCode: client.maritalStatusPartnerCode, maritalStatusDate: client.maritalStatusDate, maritalStatusPartnerDate: client.maritalStatusPartnerDate, resourceVersionId: client.resourceVersionId, isMainBankDesignation: client.isMainBankDesignation, carreerProspects: client.carreerProspects, personalProspects: client.personalProspects, legalCategoryCode: client.legalCategoryCode, isDormant: client.isDormant, dormantSinceDate: client.dormantSinceDate, clientGuiTypeCode: client.clientGuiTypeCode, isContactBrokenOff: client.isContactBrokenOff, privateIndividualClientKey: client.privateIndividualClientKey, privateIndividualPartnerClientKey: client.privateIndividualPartnerClientKey, isDesiredClient: client.isDesiredClient, noga25Code: client.noga25Code, sectorCode: client.sectorCode, nogaCode: client.nogaCode}}",
+                      "fieldMapping": {
+                        "in": [
+                          {
+                            "id": "f-2c6f097e7c",
+                            "name": "client",
+                            "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client",
+                            "enumCase": "MultiplePersons"
+                          }
+                        ],
+                        "out": [
+                          {
+                            "id": "f-c06397d322",
+                            "name": "multipleNaturalPerson",
+                            "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.multipleNaturalPersons.v1.schema.MultipleNaturalPerson2"
+                          }
+                        ],
+                        "fields": [
+                          {
+                            "field": "multipleNaturalPerson.ahvNumber",
+                            "from": [
+                              "client.ahvNumber"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.formOfAddressCode",
+                            "from": [
+                              "client.formOfAddressCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.formOfAddressPartnerCode",
+                            "from": [
+                              "client.formOfAddressPartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.residencePermitCode",
+                            "from": [
+                              "client.residencePermitCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.residencePermitPartnerCode",
+                            "from": [
+                              "client.residencePermitPartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.residencePermitDate",
+                            "from": [
+                              "client.residencePermitDate"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.residencePermitPartnerDate",
+                            "from": [
+                              "client.residencePermitPartnerDate"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.closingDate",
+                            "from": [
+                              "client.closingDate"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.internalAnnotation",
+                            "from": [
+                              "client.internalAnnotation"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.consultingFirmCode",
+                            "from": [
+                              "client.consultingFirmCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.professionCode",
+                            "from": [
+                              "client.professionCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.salutation",
+                            "from": [
+                              "client.salutation"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isOccupationalPension",
+                            "from": [
+                              "client.isOccupationalPension"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.formattedClientNumber",
+                            "from": [
+                              "client.formattedClientNumber"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.openingDate",
+                            "from": [
+                              "client.openingDate"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isFinancialIntermediary",
+                            "from": [
+                              "client.isFinancialIntermediary"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.dateOfBirth",
+                            "from": [
+                              "client.dateOfBirth"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.dateOfBirthPartner",
+                            "from": [
+                              "client.dateOfBirthPartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.placeOfBirth",
+                            "from": [
+                              "client.placeOfBirth"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.placeOfBirthPartner",
+                            "from": [
+                              "client.placeOfBirthPartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.genderCode",
+                            "from": [
+                              "client.genderCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.genderPartnerCode",
+                            "from": [
+                              "client.genderPartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.matrimonialPropertyRegimeCode",
+                            "from": [
+                              "client.matrimonialPropertyRegimeCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.matrimonialPropertyRegimePartnerCode",
+                            "from": [
+                              "client.matrimonialPropertyRegimePartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientCategoryCode",
+                            "from": [
+                              "client.clientCategoryCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientDesignation",
+                            "from": [
+                              "client.clientDesignation"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientDesignationLong",
+                            "from": [
+                              "client.clientDesignationLong"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.assetPotentialCode",
+                            "from": [
+                              "client.assetPotentialCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientGroupTypeCode",
+                            "from": [
+                              "client.clientGroupTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientMainTypeCode",
+                            "from": [
+                              "client.clientMainTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isInternationalVisibility",
+                            "from": [
+                              "client.isInternationalVisibility"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientContactFrequencyCode",
+                            "from": [
+                              "client.clientContactFrequencyCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientKey",
+                            "from": [
+                              "client.clientKey"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isBulkMailing",
+                            "from": [
+                              "client.isBulkMailing"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isAndConnection",
+                            "from": [
+                              "client.isAndConnection"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.mifidCode",
+                            "from": [
+                              "client.mifidCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientNumber",
+                            "from": [
+                              "client.clientNumber"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.legalStatusCharacteristicCode",
+                            "from": [
+                              "client.legalStatusCharacteristicCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.legalStatusCharacteristic2Code",
+                            "from": [
+                              "client.legalStatusCharacteristic2Code"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.legalStatusCode",
+                            "from": [
+                              "client.legalStatusCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientSegmentCode",
+                            "from": [
+                              "client.clientSegmentCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientStatusCode",
+                            "from": [
+                              "client.clientStatusCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.purposeBusRelationshipComment",
+                            "from": [
+                              "client.purposeBusRelationshipComment"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.purposeBusRelationshipCode",
+                            "from": [
+                              "client.purposeBusRelationshipCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isVip",
+                            "from": [
+                              "client.isVip"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.riskClassCode",
+                            "from": [
+                              "client.riskClassCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.zekId",
+                            "from": [
+                              "client.zekId"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.countryOfBirthCode",
+                            "from": [
+                              "client.countryOfBirthCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.countryOfBirthPartnerCode",
+                            "from": [
+                              "client.countryOfBirthPartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.nationalityCode",
+                            "from": [
+                              "client.nationalityCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.nationality2Code",
+                            "from": [
+                              "client.nationality2Code"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.nationalityPartnerCode",
+                            "from": [
+                              "client.nationalityPartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.nationality2PartnerCode",
+                            "from": [
+                              "client.nationality2PartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isNewNamingLaw",
+                            "from": [
+                              "client.isNewNamingLaw"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.lastName",
+                            "from": [
+                              "client.lastName"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.officialLastName",
+                            "from": [
+                              "client.officialLastName"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.lastNamePartner",
+                            "from": [
+                              "client.lastNamePartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.officialLastNamePartner",
+                            "from": [
+                              "client.officialLastNamePartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.lastNameBeforeMarriage",
+                            "from": [
+                              "client.lastNameBeforeMarriage"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.officialLastNameBeforeMarriage",
+                            "from": [
+                              "client.officialLastNameBeforeMarriage"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.lastNameBeforeMarriagePartner",
+                            "from": [
+                              "client.lastNameBeforeMarriagePartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.officialLastNameBeforeMarriagePartner",
+                            "from": [
+                              "client.officialLastNameBeforeMarriagePartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isLastNameWifePrefixed",
+                            "from": [
+                              "client.isLastNameWifePrefixed"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isLastNameHusbandPrefixed",
+                            "from": [
+                              "client.isLastNameHusbandPrefixed"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.supplementNameCompany",
+                            "from": [
+                              "client.supplementNameCompany"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.placeOfBirthCode",
+                            "from": [
+                              "client.placeOfBirthCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.placeOfBirthPartnerCode",
+                            "from": [
+                              "client.placeOfBirthPartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.placeOfOriginCode",
+                            "from": [
+                              "client.placeOfOriginCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.placeOfOrigin2Code",
+                            "from": [
+                              "client.placeOfOrigin2Code"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.placeOfOriginPartnerCode",
+                            "from": [
+                              "client.placeOfOriginPartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.placeOfOrigin2PartnerCode",
+                            "from": [
+                              "client.placeOfOrigin2PartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isQrBill",
+                            "from": [
+                              "client.isQrBill"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isSelfEmployed",
+                            "from": [
+                              "client.isSelfEmployed"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.branchCode",
+                            "from": [
+                              "client.branchCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.languageCode",
+                            "from": [
+                              "client.languageCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.titleCode",
+                            "from": [
+                              "client.titleCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.titlePartnerCode",
+                            "from": [
+                              "client.titlePartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.dateOfDeath",
+                            "from": [
+                              "client.dateOfDeath"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.dateOfDeathPartner",
+                            "from": [
+                              "client.dateOfDeathPartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.firstName",
+                            "from": [
+                              "client.firstName"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.officialFirstName",
+                            "from": [
+                              "client.officialFirstName"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.firstNamePartner",
+                            "from": [
+                              "client.firstNamePartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.officialFirstNamePartner",
+                            "from": [
+                              "client.officialFirstNamePartner"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.maritalStatusCode",
+                            "from": [
+                              "client.maritalStatusCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.maritalStatusPartnerCode",
+                            "from": [
+                              "client.maritalStatusPartnerCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.maritalStatusDate",
+                            "from": [
+                              "client.maritalStatusDate"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.maritalStatusPartnerDate",
+                            "from": [
+                              "client.maritalStatusPartnerDate"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.resourceVersionId",
+                            "from": [
+                              "client.resourceVersionId"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isMainBankDesignation",
+                            "from": [
+                              "client.isMainBankDesignation"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.carreerProspects",
+                            "from": [
+                              "client.carreerProspects"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.personalProspects",
+                            "from": [
+                              "client.personalProspects"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.legalCategoryCode",
+                            "from": [
+                              "client.legalCategoryCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isDormant",
+                            "from": [
+                              "client.isDormant"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.dormantSinceDate",
+                            "from": [
+                              "client.dormantSinceDate"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.clientGuiTypeCode",
+                            "from": [
+                              "client.clientGuiTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isContactBrokenOff",
+                            "from": [
+                              "client.isContactBrokenOff"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.privateIndividualClientKey",
+                            "from": [
+                              "client.privateIndividualClientKey"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.privateIndividualPartnerClientKey",
+                            "from": [
+                              "client.privateIndividualPartnerClientKey"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.isDesiredClient",
+                            "from": [
+                              "client.isDesiredClient"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.noga25Code",
+                            "from": [
+                              "client.noga25Code"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.sectorCode",
+                            "from": [
+                              "client.sectorCode"
+                            ]
+                          },
+                          {
+                            "field": "multipleNaturalPerson.nogaCode",
+                            "from": [
+                              "client.nogaCode"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
                       "id": "PutMultipleNaturalPersonTask",
                       "kind": "service",
                       "name": "Put Multiple Natural Person",
-                      "status": "changed",
+                      "status": "accepted",
                       "manualOutMapping": false,
                       "serviceId": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PutUpdateMultipleNaturalPerson5",
                       "topic": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PutUpdateMultipleNaturalPerson5",
                       "inputs": [
                         {
                           "name": "multipleNaturalPerson",
-                          "expression": "= client",
+                          "expression": "= multipleNaturalPerson",
                           "description": "The client to be created\n\nRequired Fields:\n * client_key\n * consulting_firm_code\n * branch_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * last_name\n * language_code\n * is_desired_client\n * is_qr_bill\n * is_self_employed\n * resource_version_id\n\nIgnored Fields:\n * opening_date\n * closing_date\n * client_number\n * formatted_client_number\n * client_designation\n * client_designation_long\n * gender_code\n * gender_partner_code\n * client_category_code\n * legal_status_code\n * client_group_type_code\n * client_main_type_code\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * date_of_death\n * date_of_death_partner\n * client_gui_type_code\n * is_contact_broken_off\n * private_individual_client_key\n * private_individual_partner_client_key\n\nsource: P_MehrerePersonen OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2"
                         },
                         {
@@ -111,17 +1202,499 @@
                   "isDefault": true,
                   "steps": [
                     {
+                      "id": "MapToNaturalPersonTask",
+                      "kind": "script",
+                      "name": "Map to Natural Person",
+                      "status": "changed",
+                      "script": "= {naturalPerson: {ahvNumber: client.ahvNumber, formOfAddressCode: client.formOfAddressCode, residencePermitCode: client.residencePermitCode, residencePermitDate: client.residencePermitDate, closingDate: client.closingDate, internalAnnotation: client.internalAnnotation, consultingFirmCode: client.consultingFirmCode, professionCode: client.professionCode, salutation: client.salutation, isOccupationalPension: client.isOccupationalPension, openingDate: client.openingDate, formattedClientNumber: client.formattedClientNumber, isFinancialIntermediary: client.isFinancialIntermediary, dateOfBirth: client.dateOfBirth, placeOfBirth: client.placeOfBirth, genderCode: client.genderCode, matrimonialPropertyRegimeCode: client.matrimonialPropertyRegimeCode, clientCategoryCode: client.clientCategoryCode, clientDesignation: client.clientDesignation, clientDesignationLong: client.clientDesignationLong, assetPotentialCode: client.assetPotentialCode, clientGroupTypeCode: client.clientGroupTypeCode, clientMainTypeCode: client.clientMainTypeCode, isInternationalVisibility: client.isInternationalVisibility, clientContactFrequencyCode: client.clientContactFrequencyCode, clientKey: client.clientKey, isBulkMailing: client.isBulkMailing, mifidCode: client.mifidCode, clientNumber: client.clientNumber, legalStatusCharacteristicCode: client.legalStatusCharacteristicCode, legalStatusCharacteristic2Code: client.legalStatusCharacteristic2Code, legalStatusCode: client.legalStatusCode, clientSegmentCode: client.clientSegmentCode, clientStatusCode: client.clientStatusCode, purposeBusRelationshipComment: client.purposeBusRelationshipComment, purposeBusRelationshipCode: client.purposeBusRelationshipCode, isVip: client.isVip, riskClassCode: client.riskClassCode, zekId: client.zekId, countryOfBirthCode: client.countryOfBirthCode, nationalityCode: client.nationalityCode, nationality2Code: client.nationality2Code, isNewNamingLaw: client.isNewNamingLaw, lastName: client.lastName, officialLastName: client.officialLastName, lastNameBeforeMarriage: client.lastNameBeforeMarriage, officialLastNameBeforeMarriage: client.officialLastNameBeforeMarriage, isLastNameWifePrefixed: client.isLastNameWifePrefixed, isLastNameHusbandPrefixed: client.isLastNameHusbandPrefixed, supplementNameCompany: client.supplementNameCompany, placeOfBirthCode: client.placeOfBirthCode, placeOfOriginCode: client.placeOfOriginCode, placeOfOrigin2Code: client.placeOfOrigin2Code, isQrBill: client.isQrBill, isSelfEmployed: client.isSelfEmployed, branchCode: client.branchCode, languageCode: client.languageCode, titleCode: client.titleCode, dateOfDeath: client.dateOfDeath, firstName: client.firstName, officialFirstName: client.officialFirstName, maritalStatusCode: client.maritalStatusCode, maritalStatusDate: client.maritalStatusDate, resourceVersionId: client.resourceVersionId, isMainBankDesignation: client.isMainBankDesignation, carreerProspects: client.carreerProspects, personalProspects: client.personalProspects, legalCategoryCode: client.legalCategoryCode, isDormant: client.isDormant, dormantSinceDate: client.dormantSinceDate, clientGuiTypeCode: client.clientGuiTypeCode, isContactBrokenOff: client.isContactBrokenOff, isDesiredClient: client.isDesiredClient, noga25Code: client.noga25Code, sectorCode: client.sectorCode, nogaCode: client.nogaCode}}",
+                      "fieldMapping": {
+                        "in": [
+                          {
+                            "id": "f-f1ee906957",
+                            "name": "client",
+                            "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client",
+                            "enumCase": "Person"
+                          }
+                        ],
+                        "out": [
+                          {
+                            "id": "f-4028002e7a",
+                            "name": "naturalPerson",
+                            "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.naturalPerson.v1.schema.NaturalPerson3"
+                          }
+                        ],
+                        "fields": [
+                          {
+                            "field": "naturalPerson.ahvNumber",
+                            "from": [
+                              "client.ahvNumber"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.formOfAddressCode",
+                            "from": [
+                              "client.formOfAddressCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.residencePermitCode",
+                            "from": [
+                              "client.residencePermitCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.residencePermitDate",
+                            "from": [
+                              "client.residencePermitDate"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.closingDate",
+                            "from": [
+                              "client.closingDate"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.internalAnnotation",
+                            "from": [
+                              "client.internalAnnotation"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.consultingFirmCode",
+                            "from": [
+                              "client.consultingFirmCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.professionCode",
+                            "from": [
+                              "client.professionCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.salutation",
+                            "from": [
+                              "client.salutation"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isOccupationalPension",
+                            "from": [
+                              "client.isOccupationalPension"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.openingDate",
+                            "from": [
+                              "client.openingDate"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.formattedClientNumber",
+                            "from": [
+                              "client.formattedClientNumber"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isFinancialIntermediary",
+                            "from": [
+                              "client.isFinancialIntermediary"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.dateOfBirth",
+                            "from": [
+                              "client.dateOfBirth"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.placeOfBirth",
+                            "from": [
+                              "client.placeOfBirth"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.genderCode",
+                            "from": [
+                              "client.genderCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.matrimonialPropertyRegimeCode",
+                            "from": [
+                              "client.matrimonialPropertyRegimeCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientCategoryCode",
+                            "from": [
+                              "client.clientCategoryCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientDesignation",
+                            "from": [
+                              "client.clientDesignation"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientDesignationLong",
+                            "from": [
+                              "client.clientDesignationLong"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.assetPotentialCode",
+                            "from": [
+                              "client.assetPotentialCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientGroupTypeCode",
+                            "from": [
+                              "client.clientGroupTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientMainTypeCode",
+                            "from": [
+                              "client.clientMainTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isInternationalVisibility",
+                            "from": [
+                              "client.isInternationalVisibility"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientContactFrequencyCode",
+                            "from": [
+                              "client.clientContactFrequencyCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientKey",
+                            "from": [
+                              "client.clientKey"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isBulkMailing",
+                            "from": [
+                              "client.isBulkMailing"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.mifidCode",
+                            "from": [
+                              "client.mifidCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientNumber",
+                            "from": [
+                              "client.clientNumber"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.legalStatusCharacteristicCode",
+                            "from": [
+                              "client.legalStatusCharacteristicCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.legalStatusCharacteristic2Code",
+                            "from": [
+                              "client.legalStatusCharacteristic2Code"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.legalStatusCode",
+                            "from": [
+                              "client.legalStatusCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientSegmentCode",
+                            "from": [
+                              "client.clientSegmentCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientStatusCode",
+                            "from": [
+                              "client.clientStatusCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.purposeBusRelationshipComment",
+                            "from": [
+                              "client.purposeBusRelationshipComment"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.purposeBusRelationshipCode",
+                            "from": [
+                              "client.purposeBusRelationshipCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isVip",
+                            "from": [
+                              "client.isVip"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.riskClassCode",
+                            "from": [
+                              "client.riskClassCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.zekId",
+                            "from": [
+                              "client.zekId"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.countryOfBirthCode",
+                            "from": [
+                              "client.countryOfBirthCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.nationalityCode",
+                            "from": [
+                              "client.nationalityCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.nationality2Code",
+                            "from": [
+                              "client.nationality2Code"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isNewNamingLaw",
+                            "from": [
+                              "client.isNewNamingLaw"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.lastName",
+                            "from": [
+                              "client.lastName"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.officialLastName",
+                            "from": [
+                              "client.officialLastName"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.lastNameBeforeMarriage",
+                            "from": [
+                              "client.lastNameBeforeMarriage"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.officialLastNameBeforeMarriage",
+                            "from": [
+                              "client.officialLastNameBeforeMarriage"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isLastNameWifePrefixed",
+                            "from": [
+                              "client.isLastNameWifePrefixed"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isLastNameHusbandPrefixed",
+                            "from": [
+                              "client.isLastNameHusbandPrefixed"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.supplementNameCompany",
+                            "from": [
+                              "client.supplementNameCompany"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.placeOfBirthCode",
+                            "from": [
+                              "client.placeOfBirthCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.placeOfOriginCode",
+                            "from": [
+                              "client.placeOfOriginCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.placeOfOrigin2Code",
+                            "from": [
+                              "client.placeOfOrigin2Code"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isQrBill",
+                            "from": [
+                              "client.isQrBill"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isSelfEmployed",
+                            "from": [
+                              "client.isSelfEmployed"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.branchCode",
+                            "from": [
+                              "client.branchCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.languageCode",
+                            "from": [
+                              "client.languageCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.titleCode",
+                            "from": [
+                              "client.titleCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.dateOfDeath",
+                            "from": [
+                              "client.dateOfDeath"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.firstName",
+                            "from": [
+                              "client.firstName"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.officialFirstName",
+                            "from": [
+                              "client.officialFirstName"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.maritalStatusCode",
+                            "from": [
+                              "client.maritalStatusCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.maritalStatusDate",
+                            "from": [
+                              "client.maritalStatusDate"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.resourceVersionId",
+                            "from": [
+                              "client.resourceVersionId"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isMainBankDesignation",
+                            "from": [
+                              "client.isMainBankDesignation"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.carreerProspects",
+                            "from": [
+                              "client.carreerProspects"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.personalProspects",
+                            "from": [
+                              "client.personalProspects"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.legalCategoryCode",
+                            "from": [
+                              "client.legalCategoryCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isDormant",
+                            "from": [
+                              "client.isDormant"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.dormantSinceDate",
+                            "from": [
+                              "client.dormantSinceDate"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.clientGuiTypeCode",
+                            "from": [
+                              "client.clientGuiTypeCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isContactBrokenOff",
+                            "from": [
+                              "client.isContactBrokenOff"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.isDesiredClient",
+                            "from": [
+                              "client.isDesiredClient"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.noga25Code",
+                            "from": [
+                              "client.noga25Code"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.sectorCode",
+                            "from": [
+                              "client.sectorCode"
+                            ]
+                          },
+                          {
+                            "field": "naturalPerson.nogaCode",
+                            "from": [
+                              "client.nogaCode"
+                            ]
+                          }
+                        ]
+                      }
+                    },
+                    {
                       "id": "PutNaturalPersonTask",
                       "kind": "service",
                       "name": "Put Natural Person",
                       "status": "changed",
                       "manualOutMapping": false,
-                      "serviceId": "z9nai-finnovaNeoIs-constructNaturalPerson2V1.PutUpdateNaturalPerson4",
-                      "topic": "z9nai-finnovaNeoIs-constructNaturalPerson2V1.PutUpdateNaturalPerson4",
+                      "serviceId": "z9nai-finnovaNeoIs-naturalPersonV1.PutUpdateNaturalPerson4",
+                      "topic": "z9nai-finnovaNeoIs-naturalPersonV1.PutUpdateNaturalPerson4",
                       "inputs": [
                         {
                           "name": "naturalPerson",
-                          "expression": "= client",
+                          "expression": "= naturalPerson",
                           "description": "Required Fields:\n * client_key\n * consulting_firm_code\n * branch_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * last_name\n * language_code\n * is_desired_client\n * is_qr_bill\n * is_self_employed\n * resource_version_id\n\nIgnored Fields:\n * opening_date\n * closing_date\n * client_number\n * formatted_client_number\n * client_designation\n * client_designation_long\n * gender_code\n * client_category_code\n * legal_status_code\n * client_group_type_code\n * client_main_type_code\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * date_of_death\n * client_gui_type_code\n * is_contact_broken_off\n\nsource: P_Einzelperson OBJECT_TYPE of KDYI_EINZELPERSON_3"
                         }
                       ],
@@ -135,7 +1708,7 @@
               "id": "EndEvent",
               "kind": "end",
               "name": "Ende",
-              "status": "draft"
+              "status": "accepted"
             }
           ]
         },
@@ -148,7 +1721,8 @@
               "id": "ThrowsErrorEndEvent",
               "kind": "end",
               "name": "throws error",
-              "status": "changed",
+              "status": "accepted",
+              "asyncBefore": true,
               "inputs": [
                 {
                   "name": "_errorMessage",
@@ -174,7 +1748,7 @@
       "id": "t-c9fe52bc79",
       "name": "In",
       "kind": "case",
-      "status": "draft",
+      "status": "accepted",
       "root": true,
       "fields": [
         {
@@ -189,7 +1763,7 @@
       "id": "t-f8dac9402d",
       "name": "Out",
       "kind": "case",
-      "status": "draft",
+      "status": "accepted",
       "processOut": true,
       "fields": []
     }

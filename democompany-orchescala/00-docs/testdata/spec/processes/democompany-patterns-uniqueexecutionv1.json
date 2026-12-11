@@ -9,7 +9,7 @@
   "status": "draft",
   "description": "Beispiel für das Pattern «Einmalige Ausführung».\nDer Prozess startet über eine Nachricht (Name = Prozess-ID) mit einem `businessKey`. Solange er\nläuft, fängt ein nicht unterbrechender Ereignis-Subprozess dieselbe Nachricht - ein zweiter Start\nmit demselben `businessKey` landet in der laufenden Instanz (`alreadyRunning = true`) statt eine\nzweite zu starten.",
   "createdAt": "2026-11-02",
-  "updatedAt": "2026-11-06T16:00:39+01:00",
+  "updatedAt": "2026-12-02T13:06:49+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
