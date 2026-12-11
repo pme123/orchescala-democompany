@@ -11,7 +11,7 @@ object Settings {
   val customer = ProjectDef.org
   val customerOrchescalaV = "0.1.0-SNAPSHOT"
   // to override the version defined in customerOrchescala
-  val orchescalaV = "0.11.0-SNAPSHOT"
+  val orchescalaV = "0.11.0"
 
   // other dependencies
   // run worker
@@ -37,14 +37,6 @@ object Settings {
       "-language:implicitConversions", // allow feature - as the DSLs use it - otherwise there are feature warnings
       // "-rewrite", "-source", "3.4-migration", // migrate automatically to scala 3.4
       // "-Vprofile",
-    ),
-    javaOptions ++= Seq(
-      "-Xmx3g",
-      "-Xss2m",
-      "-XX:+UseG1GC",
-      "-XX:InitialCodeCacheSize=512m",
-      "-XX:ReservedCodeCacheSize=512m",
-      "-Dfile.encoding=UTF8"
     ),
     credentials ++= Seq(),
     resolvers ++= Seq(releaseRepo),
@@ -127,6 +119,17 @@ object Settings {
   )
   lazy val simulationSettings = Seq(
     Test / parallelExecution := false,
+    // own JVM: in sbt's JVM the HTTP clients of a simulation outlive its class loader
+    // (netty IllegalAccessError at the end) - and the JVM options apply only to a fork
+    Test / fork := true,
+    Test / javaOptions ++= Seq(
+      "-Xmx3g",
+      "-Xss2m",
+      "-XX:+UseG1GC",
+      "-XX:InitialCodeCacheSize=512m",
+      "-XX:ReservedCodeCacheSize=512m",
+      "-Dfile.encoding=UTF8"
+    ),
     testFrameworks += new TestFramework("orchescala.simulation.SimulationTestFramework")
   )
   lazy val zioTestSettings = Seq(
