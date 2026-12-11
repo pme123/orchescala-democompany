@@ -20,7 +20,7 @@ object ApiProjectCreator extends CompanyApiCreator:
       CheckOrderTask.example,
       CallClientTask.example,
       EvalResponse.example,
-      ReceiveEmailME.example,
-      CancelOrderSignal.example
+      ReceiveEmailME.example
     )
+  end orderCreditcardApi
 end ApiProjectCreator

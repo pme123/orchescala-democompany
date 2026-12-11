@@ -9,7 +9,7 @@
   "status": "changed",
   "description": "Demo Process to order a credit card.",
   "createdAt": "2026-12-11",
-  "updatedAt": "2026-12-11T16:25:40+01:00",
+  "updatedAt": "2026-12-11T16:31:42+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
@@ -438,10 +438,11 @@
           "id": "f-c4f28e2789",
           "name": "cards",
           "type": "t-212fbb5c79",
+          "collection": true,
+          "listConstraint": "MinLength[1]",
           "description": "The list of cards must have at least one _Card_.",
           "example": "refineUnsafe(List(ModuleCard.example))",
-          "collection": true,
-          "listConstraint": "MinLength[1]"
+          "exampleWhole": true
         }
       ]
     },
@@ -642,8 +643,8 @@
       "status": "implemented",
       "domainId": "democompany.cards.domain.orderCreditcard.v1.OrderCreditcard.Out",
       "minimals": {
-        "simpleValue": "None",
-        "creditCardAccount": "CardAccount.exampleMinimal"
+        "creditCardAccount": "CardAccount.exampleMinimal",
+        "simpleValue": "None"
       },
       "minimalKeeps": [
         "processStatus",
@@ -696,7 +697,7 @@
       "id": "t-7a0d8984c3",
       "name": "CheckOrderTask.In",
       "kind": "case",
-      "status": "implemented",
+      "status": "changed",
       "domainId": "democompany.cards.domain.orderCreditcard.v1.CheckOrderTask.In",
       "minimals": {
         "creditCardAccount": "CardAccount.exampleMinimal",
@@ -710,7 +711,7 @@
         {
           "id": "f-32c5491712",
           "name": "client",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client"
+          "type": "dom:democompany.services.domain.clients.v1.schema.Client"
         },
         {
           "id": "f-888746e603",
@@ -795,7 +796,7 @@
       "id": "t-9902a3a50a",
       "name": "CallClientTask.In",
       "kind": "case",
-      "status": "implemented",
+      "status": "changed",
       "domainId": "democompany.cards.domain.orderCreditcard.v1.CallClientTask.In",
       "minimals": {
         "creditCardAccount": "CardAccount.exampleMinimal",
@@ -809,7 +810,7 @@
         {
           "id": "f-fb2e078113",
           "name": "client",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client"
+          "type": "dom:democompany.services.domain.clients.v1.schema.Client"
         },
         {
           "id": "f-2d3de8fb4c",
@@ -854,7 +855,7 @@
       "id": "t-afba1ead00",
       "name": "EvalResponse.In",
       "kind": "enum",
-      "status": "implemented",
+      "status": "changed",
       "domainId": "democompany.cards.domain.orderCreditcard.v1.EvalResponse.In",
       "codecCode": "CirceCodec.from(decoder, deriveInOutEncoder[In])",
       "interactionId": "ia-6697da8530",
@@ -878,7 +879,8 @@
           ],
           "minimalKeeps": [
             "emailBody"
-          ]
+          ],
+          "codec": "In.Email"
         },
         {
           "name": "Telephone",
@@ -903,7 +905,8 @@
           "minimalKeeps": [
             "approvedOnTelephone",
             "approveOnTelephoneComment"
-          ]
+          ],
+          "codec": "In.Telephone"
         }
       ]
     },
