@@ -5,24 +5,24 @@
   "title": "Get Client",
   "processId": "z9nai-finnovaNeoIs-clientMasterV1-GetClientClientKey",
   "project": "z9nai-finnovaNeoIs",
-  "engine": "c7",
-  "status": "draft",
+  "engine": "c8",
+  "status": "changed",
   "description": "",
   "createdAt": "2026-11-04T08:07:13+01:00",
-  "updatedAt": "2026-11-19T14:54:45+01:00",
+  "updatedAt": "2026-12-11T08:38:43+01:00",
   "variables": [],
   "steps": [
     {
       "id": "StartEvent",
       "kind": "start",
       "name": "Start",
-      "status": "draft"
+      "status": "accepted"
     },
     {
       "id": "GetClientTypeTask",
       "kind": "service",
       "name": "Get Client Type",
-      "status": "changed",
+      "status": "accepted",
       "manualOutMapping": false,
       "serviceId": "z9nai-finnovaNeoIs-partnerV1.GetPartnerGetClientMainTypeByClient1",
       "topic": "z9nai-finnovaNeoIs-partnerV1.GetPartnerGetClientMainTypeByClient1",
@@ -49,7 +49,7 @@
       "id": "Gateway_0l5bn7t",
       "kind": "gateway",
       "name": "clientMainType?",
-      "status": "draft",
+      "status": "accepted",
       "gatewayType": "exclusive",
       "branches": [
         {
@@ -61,7 +61,7 @@
               "id": "Activity_0b2hnz2",
               "kind": "service",
               "name": "Read Person",
-              "status": "changed",
+              "status": "accepted",
               "manualOutMapping": false,
               "serviceId": "z9nai-finnovaNeoIs-naturalPersonV1.PostReadNaturalPerson2",
               "topic": "z9nai-finnovaNeoIs-naturalPersonV1.PostReadNaturalPerson2",
@@ -109,7 +109,7 @@
               "id": "Activity_1skixaf",
               "kind": "service",
               "name": "Read Multiple Person",
-              "status": "changed",
+              "status": "accepted",
               "manualOutMapping": false,
               "serviceId": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PostReadMultipleNaturalPerson2",
               "topic": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PostReadMultipleNaturalPerson2",
@@ -157,7 +157,7 @@
               "id": "Activity_17g43yf",
               "kind": "service",
               "name": "Read Company",
-              "status": "changed",
+              "status": "accepted",
               "manualOutMapping": false,
               "serviceId": "z9nai-finnovaNeoIs-organisationV1.PostReadOrganisation2",
               "topic": "z9nai-finnovaNeoIs-organisationV1.PostReadOrganisation2",
@@ -203,7 +203,7 @@
       "id": "EndEvent",
       "kind": "end",
       "name": "Ende",
-      "status": "draft"
+      "status": "accepted"
     }
   ],
   "types": [
@@ -214,13 +214,18 @@
       "status": "changed",
       "root": true,
       "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.GetClientClientKey.In",
+      "minimals": {
+        "readFromFcs": "None"
+      },
+      "minimalKeeps": [
+        "clientKey"
+      ],
       "fields": [
         {
           "id": "f-c1eab93b8d",
           "name": "clientKey",
           "type": "String",
-          "example": "defaultClientKey.toString",
-          "exampleImports": []
+          "example": "defaultClientKey.toString"
         },
         {
           "id": "f-3437b1be21",
@@ -239,19 +244,15 @@
       "status": "changed",
       "processOut": true,
       "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.GetClientClientKey.Out",
+      "minimalKeeps": [
+        "client"
+      ],
       "fields": [
         {
           "id": "f-f49099fc9b",
           "name": "client",
           "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client",
           "description": "Der gelesene Kunde: Person, mehrere Personen oder Firma"
-        },
-        {
-          "id": "f-b5bcf071e6",
-          "name": "composedClient",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ComposedClient",
-          "description": "Der gelesene Kunde strukturiert (gleiche Felder wie _client_): Person, mehrere Personen oder Firma",
-          "example": "ComposedClient.from(Client.example)"
         }
       ]
     }

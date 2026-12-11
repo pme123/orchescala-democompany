@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "slug": "z9nai-finnovaneois-clientmasterv1-putclient",
+  "name": "Put Client",
+  "title": "Put Client",
+  "processId": "z9nai-finnovaNeoIs-clientMasterV1-PutClient",
+  "project": "z9nai-finnovaNeoIs",
+  "engine": "c7",
+  "status": "draft",
+  "description": "",
+  "createdAt": "2026-11-11T07:13:49+01:00",
+  "updatedAt": "2026-11-11T08:50:37+01:00",
+  "variables": [],
+  "steps": [
+    {
+      "id": "StartEvent",
+      "kind": "start",
+      "name": "Start",
+      "status": "draft"
+    },
+    {
+      "id": "Gateway_196f5ue",
+      "kind": "gateway",
+      "name": "has resource",
+      "status": "draft",
+      "gatewayType": "exclusive",
+      "branches": [
+        {
+          "id": "Flow_0vjf1ic",
+          "label": "yes",
+          "isDefault": true,
+          "steps": [
+            {
+              "id": "Gateway_19wrsv7",
+              "kind": "gateway",
+              "name": "clientMainType?",
+              "status": "draft",
+              "gatewayType": "exclusive",
+              "branches": [
+                {
+                  "id": "Flow_0tuf3d5",
+                  "label": "organisation",
+                  "condition": "= client.clientMainTypeCode = \"CLIENT_MAIN_TYPE1_ORGANISATION\"",
+                  "steps": [
+                    {
+                      "id": "PutOrganisationTask",
+                      "kind": "service",
+                      "name": "Put Organisation",
+                      "status": "changed",
+                      "manualOutMapping": false,
+                      "serviceId": "z9nai-finnovaNeoIs-constructOrganisation2V1.PutUpdateOrganisation5",
+                      "topic": "z9nai-finnovaNeoIs-constructOrganisation2V1.PutUpdateOrganisation5",
+                      "inputs": [
+                        {
+                          "name": "organisation",
+                          "expression": "= client",
+                          "description": "Type CompanyOther3\n\nRequired Fields:\n * client_key\n * consulting_firm_code\n * is_financial_intermediary\n * is_domiciliary_company\n * branch_code\n * name\n * language_code\n * resource_version_id\n * is_qr_bill\n * is_desired_client\n\nIgnored Fields:\n * closing_date\n * formatted_client_number\n * opening_date\n * client_category_code\n * client_designation\n * client_designation_long\n * client_group_type_code\n * client_main_type_code\n * client_number\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * legal_status_code\n * client_gui_type_code\n * is_contact_broken_off\n\nsource: P_FirmenSonstige OBJECT_TYPE of KDYI_FIRMEN_SONSTIGE_3"
+                        },
+                        {
+                          "name": "requestId",
+                          "expression": ""
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "updateOrganisation5Response",
+                          "expression": "",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Flow_15zv8gd",
+                  "label": "multiple person",
+                  "condition": "= client.clientMainTypeCode = \"CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS\"",
+                  "steps": [
+                    {
+                      "id": "PutMultipleNaturalPersonTask",
+                      "kind": "service",
+                      "name": "Put Multiple Natural Person",
+                      "status": "changed",
+                      "manualOutMapping": false,
+                      "serviceId": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PutUpdateMultipleNaturalPerson5",
+                      "topic": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PutUpdateMultipleNaturalPerson5",
+                      "inputs": [
+                        {
+                          "name": "multipleNaturalPerson",
+                          "expression": "= client",
+                          "description": "The client to be created\n\nRequired Fields:\n * client_key\n * consulting_firm_code\n * branch_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * last_name\n * language_code\n * is_desired_client\n * is_qr_bill\n * is_self_employed\n * resource_version_id\n\nIgnored Fields:\n * opening_date\n * closing_date\n * client_number\n * formatted_client_number\n * client_designation\n * client_designation_long\n * gender_code\n * gender_partner_code\n * client_category_code\n * legal_status_code\n * client_group_type_code\n * client_main_type_code\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * date_of_death\n * date_of_death_partner\n * client_gui_type_code\n * is_contact_broken_off\n * private_individual_client_key\n * private_individual_partner_client_key\n\nsource: P_MehrerePersonen OBJECT_TYPE of KDYI_MEHRERE_PERSONEN_2"
+                        },
+                        {
+                          "name": "requestId",
+                          "expression": ""
+                        }
+                      ],
+                      "outputs": [
+                        {
+                          "name": "updateMultipleNaturalPerson5Response",
+                          "expression": "",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "Flow_0q4mb04",
+                  "label": "person",
+                  "isDefault": true,
+                  "steps": [
+                    {
+                      "id": "PutNaturalPersonTask",
+                      "kind": "service",
+                      "name": "Put Natural Person",
+                      "status": "changed",
+                      "manualOutMapping": false,
+                      "serviceId": "z9nai-finnovaNeoIs-constructNaturalPerson2V1.PutUpdateNaturalPerson4",
+                      "topic": "z9nai-finnovaNeoIs-constructNaturalPerson2V1.PutUpdateNaturalPerson4",
+                      "inputs": [
+                        {
+                          "name": "naturalPerson",
+                          "expression": "= client",
+                          "description": "Required Fields:\n * client_key\n * consulting_firm_code\n * branch_code\n * is_financial_intermediary\n * matrimonial_property_regime_code\n * last_name\n * language_code\n * is_desired_client\n * is_qr_bill\n * is_self_employed\n * resource_version_id\n\nIgnored Fields:\n * opening_date\n * closing_date\n * client_number\n * formatted_client_number\n * client_designation\n * client_designation_long\n * gender_code\n * client_category_code\n * legal_status_code\n * client_group_type_code\n * client_main_type_code\n * legal_status_characteristic_code\n * legal_status_characteristic2_code\n * date_of_death\n * client_gui_type_code\n * is_contact_broken_off\n\nsource: P_Einzelperson OBJECT_TYPE of KDYI_EINZELPERSON_3"
+                        }
+                      ],
+                      "outputs": []
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "EndEvent",
+              "kind": "end",
+              "name": "Ende",
+              "status": "draft"
+            }
+          ]
+        },
+        {
+          "id": "Flow_1iefe02",
+          "label": "no",
+          "condition": "= client.resourceVersionId = null",
+          "steps": [
+            {
+              "id": "ThrowsErrorEndEvent",
+              "kind": "end",
+              "name": "throws error",
+              "status": "changed",
+              "inputs": [
+                {
+                  "name": "_errorMessage",
+                  "expression": "To put a client, the resourceVersionId must be set."
+                }
+              ],
+              "patterns": [
+                {
+                  "id": "stop-with-error",
+                  "params": {
+                    "message": "To put a client, the resourceVersionId must be set."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "types": [
+    {
+      "id": "t-c9fe52bc79",
+      "name": "In",
+      "kind": "case",
+      "status": "draft",
+      "root": true,
+      "fields": [
+        {
+          "id": "f-d5a2cee399",
+          "name": "client",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client",
+          "description": "Der gelesene Kunde: Person, mehrere Personen oder Firma"
+        }
+      ]
+    },
+    {
+      "id": "t-f8dac9402d",
+      "name": "Out",
+      "kind": "case",
+      "status": "draft",
+      "processOut": true,
+      "fields": []
+    }
+  ],
+  "service": {
+    "api": "clientMaster",
+    "apiVersion": 1,
+    "name": "PutClient"
+  },
+  "interactions": []
+}

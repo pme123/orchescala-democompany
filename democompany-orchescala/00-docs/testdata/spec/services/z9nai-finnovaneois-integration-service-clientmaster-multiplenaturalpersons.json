@@ -8,7 +8,7 @@
   "apiVersion": 1,
   "status": "draft",
   "createdAt": "2026-11-05T13:55:30+01:00",
-  "updatedAt": "2026-11-11T08:40:19+01:00",
+  "updatedAt": "2026-12-11T08:14:52+01:00",
   "types": [
     {
       "id": "t-cd39ed7a94",
@@ -17,9 +17,13 @@
       "status": "implemented",
       "description": "Request message for ReadMultipleNaturalPerson2",
       "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.multipleNaturalPersons.v1.schema.ReadMultipleNaturalPerson2Request",
+      "minimals": {
+        "clientKeys": "None",
+        "readFromFcs": "None"
+      },
       "fields": [
         {
-          "id": "f-6875c4c55e",
+          "id": "f-95fe427338",
           "name": "clientKeys",
           "type": "String",
           "optional": true,
@@ -28,7 +32,7 @@
           "example": "\"Beispiel\""
         },
         {
-          "id": "f-3800ca1322",
+          "id": "f-e3681dcfac",
           "name": "readFromFcs",
           "type": "Boolean",
           "optional": true,
@@ -42,71 +46,183 @@
       "name": "MultipleNaturalPerson2",
       "kind": "case",
       "status": "implemented",
+      "description": "This type contains attributes for a two-person master record.\n\nsource: KDYI_MEHRERE_PERSONEN_2 MultipleNaturalPerson2",
       "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.multipleNaturalPersons.v1.schema.MultipleNaturalPerson2",
+      "minimals": {
+        "ahvNumber": "None",
+        "formOfAddressCode": "None",
+        "formOfAddressPartnerCode": "None",
+        "residencePermitCode": "None",
+        "residencePermitPartnerCode": "None",
+        "residencePermitDate": "None",
+        "residencePermitPartnerDate": "None",
+        "closingDate": "None",
+        "internalAnnotation": "None",
+        "consultingFirmCode": "None",
+        "professionCode": "None",
+        "salutation": "None",
+        "isOccupationalPension": "None",
+        "formattedClientNumber": "None",
+        "openingDate": "None",
+        "isFinancialIntermediary": "None",
+        "dateOfBirth": "None",
+        "dateOfBirthPartner": "None",
+        "placeOfBirth": "None",
+        "placeOfBirthPartner": "None",
+        "genderCode": "None",
+        "genderPartnerCode": "None",
+        "matrimonialPropertyRegimeCode": "None",
+        "matrimonialPropertyRegimePartnerCode": "None",
+        "clientCategoryCode": "None",
+        "clientDesignation": "None",
+        "clientDesignationLong": "None",
+        "assetPotentialCode": "None",
+        "clientGroupTypeCode": "None",
+        "clientMainTypeCode": "None",
+        "isInternationalVisibility": "None",
+        "clientContactFrequencyCode": "None",
+        "clientKey": "None",
+        "isBulkMailing": "None",
+        "isAndConnection": "None",
+        "mifidCode": "None",
+        "clientNumber": "None",
+        "legalStatusCharacteristicCode": "None",
+        "legalStatusCharacteristic2Code": "None",
+        "legalStatusCode": "None",
+        "clientSegmentCode": "None",
+        "clientStatusCode": "None",
+        "purposeBusRelationshipComment": "None",
+        "purposeBusRelationshipCode": "None",
+        "isVip": "None",
+        "riskClassCode": "None",
+        "zekId": "None",
+        "countryOfBirthCode": "None",
+        "countryOfBirthPartnerCode": "None",
+        "nationalityCode": "None",
+        "nationality2Code": "None",
+        "nationalityPartnerCode": "None",
+        "nationality2PartnerCode": "None",
+        "isNewNamingLaw": "None",
+        "lastName": "None",
+        "officialLastName": "None",
+        "lastNamePartner": "None",
+        "officialLastNamePartner": "None",
+        "lastNameBeforeMarriage": "None",
+        "officialLastNameBeforeMarriage": "None",
+        "lastNameBeforeMarriagePartner": "None",
+        "officialLastNameBeforeMarriagePartner": "None",
+        "isLastNameWifePrefixed": "None",
+        "isLastNameHusbandPrefixed": "None",
+        "supplementNameCompany": "None",
+        "placeOfBirthCode": "None",
+        "placeOfBirthPartnerCode": "None",
+        "placeOfOriginCode": "None",
+        "placeOfOrigin2Code": "None",
+        "placeOfOriginPartnerCode": "None",
+        "placeOfOrigin2PartnerCode": "None",
+        "isQrBill": "None",
+        "isSelfEmployed": "None",
+        "branchCode": "None",
+        "languageCode": "None",
+        "titleCode": "None",
+        "titlePartnerCode": "None",
+        "dateOfDeath": "None",
+        "dateOfDeathPartner": "None",
+        "firstName": "None",
+        "officialFirstName": "None",
+        "firstNamePartner": "None",
+        "officialFirstNamePartner": "None",
+        "maritalStatusCode": "None",
+        "maritalStatusPartnerCode": "None",
+        "maritalStatusDate": "None",
+        "maritalStatusPartnerDate": "None",
+        "resourceVersionId": "None",
+        "isMainBankDesignation": "None",
+        "carreerProspects": "None",
+        "personalProspects": "None",
+        "legalCategoryCode": "None",
+        "isDormant": "None",
+        "dormantSinceDate": "None",
+        "clientGuiTypeCode": "None",
+        "isContactBrokenOff": "None",
+        "privateIndividualClientKey": "None",
+        "privateIndividualPartnerClientKey": "None",
+        "isDesiredClient": "None",
+        "noga25Code": "None",
+        "sectorCode": "None",
+        "nogaCode": "None"
+      },
       "fields": [
         {
-          "id": "f-ad9a47c977",
+          "id": "f-31a1c1d2b2",
           "name": "ahvNumber",
           "type": "String",
           "optional": true,
           "description": "AHV/AVS number (social insurance)\n\nMax length: 20 characters\nCID\n\nsource: AHV_NR VARCHAR2(20)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-9249313493",
+          "id": "f-be2f00e205",
           "name": "formOfAddressCode",
           "type": "Int",
           "optional": true,
           "description": "Form of address type\n\nMax digits: 4\nRelated lookup-view: FormOfAddress2\n\nsource: ANREDE_TYP NUMBER(4)",
-          "example": "1"
+          "example": "2"
         },
         {
-          "id": "f-3af4969983",
+          "id": "f-57a520a048",
           "name": "formOfAddressPartnerCode",
           "type": "Int",
           "optional": true,
           "description": "Partner's form of address type\n\nMax digits: 4\nRelated lookup-view: FormOfAddress2\n\nsource: ANREDE_TYP_P NUMBER(4)",
-          "example": "1"
+          "example": "2"
         },
         {
-          "id": "f-97f91de65a",
+          "id": "f-9b737adf65",
           "name": "residencePermitCode",
           "type": "Int",
           "optional": true,
           "description": "Type of residence permit\n\nMax digits: 2\nRelated lookup-view: ResidencePermit2\n\nsource: AUFENT_BEWI_CD NUMBER(2)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-ae9668c9e3",
+          "id": "f-f5c4e69751",
           "name": "residencePermitPartnerCode",
           "type": "Int",
           "optional": true,
           "description": "Partner's residence permit category\n\nMax digits: 2\nRelated lookup-view: ResidencePermit2\n\nsource: AUFENT_BEWI_CD_PTN NUMBER(2)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-a964e3e729",
+          "id": "f-60624f589a",
           "name": "residencePermitDate",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Residence permit date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFENT_BEWI_DAT DATE"
+          "description": "Residence permit date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFENT_BEWI_DAT DATE",
+          "example": "None"
         },
         {
-          "id": "f-83542a8581",
+          "id": "f-2283b201fc",
           "name": "residencePermitPartnerDate",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Partner's residence permit date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFENT_BEW_DAT_PTN DATE"
+          "description": "Partner's residence permit date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFENT_BEW_DAT_PTN DATE",
+          "example": "None"
         },
         {
-          "id": "f-2b2dea2bd7",
+          "id": "f-d8f8c6a7f9",
           "name": "closingDate",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Inactivation date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFHEB_DAT DATE"
+          "description": "Inactivation date\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: AUFHEB_DAT DATE",
+          "example": "NeoValueWrapper.exampleDate",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.schema.NeoValueWrapper"
+          ]
         },
         {
-          "id": "f-7475078017",
+          "id": "f-1e140f7ab7",
           "name": "internalAnnotation",
           "type": "String",
           "optional": true,
@@ -114,628 +230,674 @@
           "example": "\"Beispiel\""
         },
         {
-          "id": "f-97e50b7633",
+          "id": "f-d86472ccf0",
           "name": "consultingFirmCode",
           "type": "Int",
           "optional": true,
           "description": "Consulting firm\n\nMax digits: 4\nRelated lookup-view: ConsultingFirmSec1\n\nsource: BERFIRMA_NR NUMBER(4)",
-          "example": "1"
+          "example": "0"
         },
         {
-          "id": "f-064e2016d9",
+          "id": "f-522c938c8e",
           "name": "professionCode",
           "type": "String",
           "optional": true,
           "description": "Code of the professional designation\n\nMax length: 10 characters\nRelated lookup-view: Profession1\n\nsource: BERUF_CD VARCHAR2(10)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-5b449d73fa",
+          "id": "f-0a6da216f3",
           "name": "salutation",
           "type": "String",
           "optional": true,
           "description": "Salutation\n\nMax length: 500 characters\nCID\n\nsource: BRIEFANR VARCHAR2(500)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-980ccad4aa",
+          "id": "f-f48d67032a",
           "name": "isOccupationalPension",
           "type": "Boolean",
           "optional": true,
           "description": "The client is covered by a BVG/LPP pension plan; if 'null', it is unknown\n\nsource: BVG_CD NUMBER(1)",
-          "example": "true"
+          "example": "None"
         },
         {
-          "id": "f-4f08fc8539",
+          "id": "f-5cf6644ffc",
           "name": "formattedClientNumber",
           "type": "String",
           "optional": true,
           "description": "External representation of the client number\n\nMax length: 20 characters\nCID\n\nsource: EDIT_KD_NR VARCHAR2(20)",
-          "example": "\"Beispiel\""
+          "example": "defaultFormattedClientNumber"
         },
         {
-          "id": "f-0a65d80352",
+          "id": "f-28010e0c49",
           "name": "openingDate",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Date of opening of the client\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: EROEFF_DAT DATE"
+          "description": "Date of opening of the client\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: EROEFF_DAT DATE",
+          "example": "LocalDate.parse(\"2006-05-10\")",
+          "exampleImports": [
+            "java.time.LocalDate"
+          ]
         },
         {
-          "id": "f-bb74f0163d",
+          "id": "f-931ef4c507",
           "name": "isFinancialIntermediary",
           "type": "Boolean",
           "optional": true,
           "description": "Is the client a financial intermediary?\n\nsource: FIN_VOLLM_CD NUMBER(1)",
-          "example": "true"
+          "example": "false"
         },
         {
-          "id": "f-30b259be49",
+          "id": "f-d22bbec146",
           "name": "dateOfBirth",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Date of birth\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: GEBURT_DAT DATE"
+          "description": "Date of birth\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: GEBURT_DAT DATE",
+          "example": "defaultDateOfBirth"
         },
         {
-          "id": "f-dca24e1171",
+          "id": "f-f5ffd65cce",
           "name": "dateOfBirthPartner",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Partner's date of birth\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: GEBURT_DAT_P DATE"
+          "description": "Partner's date of birth\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: GEBURT_DAT_P DATE",
+          "example": "defaultDateOfBirthPartner"
         },
         {
-          "id": "f-37b42f4cf6",
+          "id": "f-d09509af2e",
           "name": "placeOfBirth",
           "type": "String",
           "optional": true,
           "description": "Place of birth, free text\n\nMax length: 35 characters\nCID\n\nsource: GEBURT_ORT VARCHAR2(35)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-3441d16787",
+          "id": "f-8de054c029",
           "name": "placeOfBirthPartner",
           "type": "String",
           "optional": true,
           "description": "Partner's place of birth, free text\n\nMax length: 35 characters\nCID\n\nsource: GEBURT_ORT_P VARCHAR2(35)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-8662fdb688",
+          "id": "f-981ba3a08a",
           "name": "genderCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.Gender1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Gender1",
           "optional": true,
           "description": "Gender\n\nMax digits: 1\nValues from enum: Gender1\n\nsource: GESCHLECHT_CD NUMBER(1)",
-          "example": "Gender1.GENDER1_NONE"
+          "example": "None"
         },
         {
-          "id": "f-832dd3850d",
+          "id": "f-84ec8bea43",
           "name": "genderPartnerCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.Gender1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Gender1",
           "optional": true,
           "description": "Partner's gender\n\nMax digits: 1\nValues from enum: Gender1\n\nsource: GESCHLECHT_CD_P NUMBER(1)",
-          "example": "Gender1.GENDER1_NONE"
+          "example": "None"
         },
         {
-          "id": "f-c54ec45d7f",
+          "id": "f-2b4d5a4a5c",
           "name": "matrimonialPropertyRegimeCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.MatrimonialPropertyRegime1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MatrimonialPropertyRegime1",
           "optional": true,
           "description": "Matrimonial property regime\n\nMax digits: 1\nValues from enum: MatrimonialPropertyRegime1\n\nsource: GUETSTAND_CD NUMBER(1)",
-          "example": "MatrimonialPropertyRegime1.MATRIMONIAL_PROPERTY_REGIME1_NONE"
+          "example": "MatrimonialPropertyRegime1.MATRIMONIAL_PROPERTY_REGIME1_NONE",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MatrimonialPropertyRegime1"
+          ]
         },
         {
-          "id": "f-fac7bed9b1",
+          "id": "f-bf0ef9319d",
           "name": "matrimonialPropertyRegimePartnerCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.MatrimonialPropertyRegime1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MatrimonialPropertyRegime1",
           "optional": true,
           "description": "Partner's matrimonial property regime\n\nMax digits: 1\nValues from enum: MatrimonialPropertyRegime1\n\nsource: GUETSTAND_CD_P NUMBER(1)",
-          "example": "MatrimonialPropertyRegime1.MATRIMONIAL_PROPERTY_REGIME1_NONE"
+          "example": "MatrimonialPropertyRegime1.MATRIMONIAL_PROPERTY_REGIME1_NONE",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MatrimonialPropertyRegime1"
+          ]
         },
         {
-          "id": "f-702441ae43",
+          "id": "f-d114cde521",
           "name": "clientCategoryCode",
           "type": "Int",
           "optional": true,
           "description": "Client category\n\nMax digits: 2\nRelated lookup-view: ClientCategory2\n\nsource: KDKAT_CD NUMBER(2)",
-          "example": "1"
+          "example": "defaultClientCategoryCode"
         },
         {
-          "id": "f-1c2839adbc",
+          "id": "f-88a00074f2",
           "name": "clientDesignation",
           "type": "String",
           "optional": true,
           "description": "Designation of the client\n\nMax length: 35 characters\nCID\n\nsource: KD_BEZ VARCHAR2(35)",
-          "example": "defaultClientDesignation",
-          "exampleImports": []
+          "example": "defaultClientDesignation"
         },
         {
-          "id": "f-b60ba9fc7e",
+          "id": "f-bc7b0f336c",
           "name": "clientDesignationLong",
           "type": "String",
           "optional": true,
           "description": "Long designation of the client (is prepared in the client language)\n\nMax length: 120 characters\nCID\n\nsource: KD_BEZ_LANG VARCHAR2(120)",
-          "example": "\"Beispiel\""
+          "example": "s\"Herr $defaultFirstName $defaultLastName, Lenzburg\""
         },
         {
-          "id": "f-b85be062ff",
+          "id": "f-fa3916905a",
           "name": "assetPotentialCode",
           "type": "String",
           "optional": true,
           "description": "Development potential of the asset status\n\nMax length: 2 characters\nRelated lookup-view: AssetPotential1\n\nsource: KD_ENTWPOT_CD VARCHAR2(2)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-3339490d0c",
+          "id": "f-b1b9e4164b",
           "name": "clientGroupTypeCode",
           "type": "Int",
           "optional": true,
           "description": "Client group type\n\nMax digits: 3\nRelated lookup-view: ClientGroupType1\n\nsource: KD_GRP_ART_CD NUMBER(3)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-b19664a60e",
+          "id": "f-6624578756",
           "name": "clientMainTypeCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.ClientMainType1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientMainType1",
           "optional": true,
           "description": "Main client type\n\nMax digits: 1\nValues from enum: ClientMainType1\n\nsource: KD_HTYP_CD NUMBER(1)",
-          "example": "ClientMainType1.CLIENT_MAIN_TYPE1_UNSPECIFIED"
+          "example": "ClientMainType1.CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientMainType1"
+          ]
         },
         {
-          "id": "f-d48f71ed9e",
+          "id": "f-79f313c47f",
           "name": "isInternationalVisibility",
           "type": "Boolean",
           "optional": true,
           "description": "May client identifications be displayed abroad?\n\nsource: KD_ID_AUSL_CD NUMBER(1)",
-          "example": "true"
+          "example": "None"
         },
         {
-          "id": "f-2dd08b5203",
+          "id": "f-42b65fb161",
           "name": "clientContactFrequencyCode",
           "type": "Int",
           "optional": true,
           "description": "Frequency of client contact\n\nMax digits: 2\nRelated lookup-view: ClientContactFrequency1\n\nsource: KD_KONT_HAUEFI_CD NUMBER(2)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-c30ff5c578",
+          "id": "f-84c4412c05",
           "name": "clientKey",
           "type": "String",
           "optional": true,
           "description": "Technical client key\n\nMax length: 22 characters\n\nsource: KD_LNR NUMBER(22)",
-          "example": "\"Beispiel\""
+          "example": "defaultClientKey.toString"
         },
         {
-          "id": "f-0c5d5f01a7",
+          "id": "f-98a254f46d",
           "name": "isBulkMailing",
           "type": "Boolean",
           "optional": true,
           "description": "Is the client to be included in bulk mailing?\n\nsource: KD_MASS_MAIL_CD NUMBER(1)",
-          "example": "true"
+          "example": "false"
         },
         {
-          "id": "f-a904dff04d",
+          "id": "f-e0ef00abf6",
           "name": "isAndConnection",
           "type": "Boolean",
           "optional": true,
           "description": "Married couple with 'AND' connection\n\nsource: KD_MENGE_CD NUMBER(1)",
-          "example": "true"
+          "example": "None"
         },
         {
-          "id": "f-02acab38a4",
+          "id": "f-3a7153ba11",
           "name": "mifidCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.Mifid1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Mifid1",
           "optional": true,
           "description": "MiFID code (Markets in Financial Instruments Directive)\n\nMax digits: 1\nValues from enum: Mifid1\n\nsource: KD_MIFID_CD NUMBER(1)",
-          "example": "Mifid1.MIFID1_UNSPECIFIED"
+          "example": "Mifid1.MIFID1_PRIVATE_CLIENT",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Mifid1"
+          ]
         },
         {
-          "id": "f-ed860b8298",
+          "id": "f-ab8b9dd067",
           "name": "clientNumber",
           "type": "String",
           "optional": true,
           "description": "Client number\n\nMax length: 12 characters\nCID\n\nsource: KD_NR VARCHAR2(12)",
-          "example": "\"Beispiel\""
+          "example": "defaultClientNumber.toString"
         },
         {
-          "id": "f-de00418c15",
+          "id": "f-742e2bda4f",
           "name": "legalStatusCharacteristicCode",
           "type": "Int",
           "optional": true,
           "description": "Characteristic of the legal status\n\nMax digits: 4\nRelated lookup-view: LegalStatusCharacteristic1\n\nsource: KD_RSTAT_AUSP_CD NUMBER(4)",
-          "example": "1"
+          "example": "36"
         },
         {
-          "id": "f-7ea643dd8c",
+          "id": "f-9f967a8971",
           "name": "legalStatusCharacteristic2Code",
           "type": "Int",
           "optional": true,
           "description": "Legal status characteristic II\n\nMax digits: 4\nRelated lookup-view: LegalStatusCharacteristic1\n\nsource: KD_RSTAT_AUSP_CD_2 NUMBER(4)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-45fbe43e8c",
+          "id": "f-d35c7405a6",
           "name": "legalStatusCode",
           "type": "Int",
           "optional": true,
           "description": "Legal status\n\nMax digits: 4\nRelated lookup-view: LegalStatus2\n\nsource: KD_RSTAT_CD NUMBER(4)",
-          "example": "1"
+          "example": "36"
         },
         {
-          "id": "f-46faf539b1",
+          "id": "f-980b5f1a04",
           "name": "clientSegmentCode",
           "type": "Int",
           "optional": true,
           "description": "Client segment\n\nMax digits: 2\nRelated lookup-view: ClientSegment1\n\nsource: KD_SEGM_CD NUMBER(2)",
-          "example": "1"
+          "example": "defaultClientSegmentCode"
         },
         {
-          "id": "f-72c900c321",
+          "id": "f-ae498e1d73",
           "name": "clientStatusCode",
           "type": "Int",
           "optional": true,
           "description": "Client status\n\nMax digits: 4\nRelated lookup-view: ClientStatus1\n\nsource: KD_STAT_CD NUMBER(4)",
-          "example": "1"
+          "example": "0"
         },
         {
-          "id": "f-4aece0c8ee",
+          "id": "f-bb732ac2f5",
           "name": "purposeBusRelationshipComment",
           "type": "String",
           "optional": true,
           "description": "Comment regarding type and purpose of business relationship\n\nMax length: 4000 characters\nCID\n\nsource: KD_VERB_ZWECK_BEM VARCHAR2(4000)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-3ab6e64fed",
+          "id": "f-8f2d73c477",
           "name": "purposeBusRelationshipCode",
           "type": "String",
           "optional": true,
           "description": "Type and purpose of business relationship\n\nMax length: 4 characters\nRelated lookup-view: ClientPurposeBusRelationship1\n\nsource: KD_VERB_ZWECK_CD VARCHAR2(4)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-fe2060b1a3",
+          "id": "f-6a4a97d17b",
           "name": "isVip",
           "type": "Boolean",
           "optional": true,
           "description": "Is the client master a VIP? (Can only be activated with CRM and MY_CLIENTS)\n\nsource: KD_VIP_CD NUMBER(1)",
-          "example": "true"
+          "example": "false"
         },
         {
-          "id": "f-9dcbf28fe0",
+          "id": "f-28e010eb25",
           "name": "riskClassCode",
           "type": "Int",
           "optional": true,
           "description": "Risk class\n\nMax digits: 3\nRelated lookup-view: ClientRiskClassification2\n\nsource: KD_VW_CD NUMBER(3)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-5e3f4205f2",
+          "id": "f-cdc7507bef",
           "name": "zekId",
           "type": "String",
           "optional": true,
           "description": "ZEK (Central Office for Credit Information) Client ID\n\nMax length: 12 characters\nCID\n\nsource: KD_ZEK_ID VARCHAR2(12)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-ec26addcc4",
+          "id": "f-c94d98ca5f",
           "name": "countryOfBirthCode",
           "type": "Int",
           "optional": true,
           "description": "Country of place of birth\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_GEBURT NUMBER(4)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-7b4f5278b4",
+          "id": "f-173256d40e",
           "name": "countryOfBirthPartnerCode",
           "type": "Int",
           "optional": true,
           "description": "Partner's country of place of birth\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_GEBURT_P NUMBER(4)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-fae5948262",
+          "id": "f-7a739d6efe",
           "name": "nationalityCode",
           "type": "Int",
           "optional": true,
           "description": "Nationality\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT NUMBER(4)",
-          "example": "1"
+          "example": "defaultNationalityCode"
         },
         {
-          "id": "f-426b39bb90",
+          "id": "f-fc9a4a3bc6",
           "name": "nationality2Code",
           "type": "Int",
           "optional": true,
           "description": "Nationality in the case of dual nationals\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT_2 NUMBER(4)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-0c271df171",
+          "id": "f-5de0cf412b",
           "name": "nationalityPartnerCode",
           "type": "Int",
           "optional": true,
           "description": "Partner's nationality\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT_P NUMBER(4)",
-          "example": "1"
+          "example": "defaultNationalityPartnerCode"
         },
         {
-          "id": "f-dcd9b2b884",
+          "id": "f-52c35fd54d",
           "name": "nationality2PartnerCode",
           "type": "Int",
           "optional": true,
           "description": "Nationality of partner in the case of dual nationals\n\nMax digits: 4\nRelated lookup-view: Country1\n\nsource: LAND_LNR_NAT_P_2 NUMBER(4)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-ea57bf9138",
+          "id": "f-b26a96b6af",
           "name": "isNewNamingLaw",
           "type": "Boolean",
           "optional": true,
           "description": "Determines the new naming law or wife's last name/last name before marriage placed in front; if null, information is taken over from the individual master records. Is only taken into account for one married couple; ignored for others.\n\nsource: NAMENSRECHT_NEU NUMBER(1)",
-          "example": "true"
+          "example": "false"
         },
         {
-          "id": "f-eddc1567ee",
+          "id": "f-368774f490",
           "name": "lastName",
           "type": "String",
           "optional": true,
           "description": "Last name\n\nMax length: 35 characters\nCID\n\nsource: NAME_1 VARCHAR2(35)",
-          "example": "defaultLastName",
-          "exampleImports": []
+          "example": "defaultLastName"
         },
         {
-          "id": "f-0ea6511369",
+          "id": "f-98d659d15c",
           "name": "officialLastName",
           "type": "String",
           "optional": true,
           "description": "Official last name\n\nMax length: 80 characters\nCID\n\nsource: NAME_1_L VARCHAR2(80)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-326977aefd",
+          "id": "f-21b930b952",
           "name": "lastNamePartner",
           "type": "String",
           "optional": true,
           "description": "Partner's last name\n\nMax length: 35 characters\nCID\n\nsource: NAME_1_P VARCHAR2(35)",
-          "example": "\"Beispiel\""
+          "example": "defaultLastNamePartner"
         },
         {
-          "id": "f-78222b36d1",
+          "id": "f-8a2b7455ea",
           "name": "officialLastNamePartner",
           "type": "String",
           "optional": true,
           "description": "Partner's official last name\n\nMax length: 80 characters\nCID\n\nsource: NAME_1_P_L VARCHAR2(80)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-403ef6f46e",
+          "id": "f-66ed9b25ef",
           "name": "lastNameBeforeMarriage",
           "type": "String",
           "optional": true,
           "description": "Last name before marriage\n\nMax length: 35 characters\nCID\n\nsource: NAME_HEIRAT VARCHAR2(35)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-ea348405c3",
+          "id": "f-82337c5450",
           "name": "officialLastNameBeforeMarriage",
           "type": "String",
           "optional": true,
           "description": "Official last name before marriage\n\nMax length: 80 characters\nCID\n\nsource: NAME_HEIRAT_L VARCHAR2(80)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-0dd15bf50a",
+          "id": "f-bb40d6d3ed",
           "name": "lastNameBeforeMarriagePartner",
           "type": "String",
           "optional": true,
           "description": "Partner's last name before marriage\n\nMax length: 35 characters\nCID\n\nsource: NAME_HEIRAT_P VARCHAR2(35)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-be31e7b1f1",
+          "id": "f-997012101c",
           "name": "officialLastNameBeforeMarriagePartner",
           "type": "String",
           "optional": true,
           "description": "Partner's official last name before marriage\n\nMax length: 80 characters\nCID\n\nsource: NAME_HEIRAT_P_L VARCHAR2(80)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-a5419eaf54",
+          "id": "f-267172a2ff",
           "name": "isLastNameWifePrefixed",
           "type": "Boolean",
           "optional": true,
           "description": "The last name before marriage is placed in front (only relevant in the case of married women/without new naming law)\n\nsource: NAME_VORANG_FRAU NUMBER(1)",
-          "example": "true"
+          "example": "false"
         },
         {
-          "id": "f-26e064f14f",
+          "id": "f-fec2aae64d",
           "name": "isLastNameHusbandPrefixed",
           "type": "Boolean",
           "optional": true,
           "description": "Is the last name of the husband placed in front?\n\nsource: NAME_VORANG_MANN NUMBER(1)",
-          "example": "true"
+          "example": "false"
         },
         {
-          "id": "f-e35521eadc",
+          "id": "f-fb45a8d537",
           "name": "supplementNameCompany",
           "type": "String",
           "optional": true,
           "description": "Name supplement\n\nMax length: 35 characters\nCID\n\nsource: NAME_ZUS VARCHAR2(35)",
-          "example": "\"Beispiel\""
+          "example": "\"Cool Running SA\""
         },
         {
-          "id": "f-6948f09b03",
+          "id": "f-a7bdb9b9c9",
           "name": "placeOfBirthCode",
           "type": "String",
           "optional": true,
           "description": "Place of birth\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_GEBURT NUMBER(22)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-814a624436",
+          "id": "f-aacda7855c",
           "name": "placeOfBirthPartnerCode",
           "type": "String",
           "optional": true,
           "description": "Partner's place of birth\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_GEBURT_P NUMBER(22)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-f7f205e0b2",
+          "id": "f-f876b8c4e3",
           "name": "placeOfOriginCode",
           "type": "String",
           "optional": true,
           "description": "Place of origin of client\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT NUMBER(22)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-fbe02f967d",
+          "id": "f-3077822b0d",
           "name": "placeOfOrigin2Code",
           "type": "String",
           "optional": true,
           "description": "Second place of origin\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT_2 NUMBER(22)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-d9e6779162",
+          "id": "f-c0509fd834",
           "name": "placeOfOriginPartnerCode",
           "type": "String",
           "optional": true,
           "description": "Partner's place of origin\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT_P NUMBER(22)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-93b512a568",
+          "id": "f-dd59f79220",
           "name": "placeOfOrigin2PartnerCode",
           "type": "String",
           "optional": true,
           "description": "Second place of origin of partner\n\nMax length: 22 characters\nRelated lookup-view: Place1\n\nsource: ORT_LNR_HEIMAT_2_P NUMBER(22)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-909e29696a",
+          "id": "f-f81d871f37",
           "name": "isQrBill",
           "type": "Boolean",
           "optional": true,
           "description": "Does the client want QR-bills instead of ISR/IS?\n\nsource: QR_RECHNUNG NUMBER(1)",
-          "example": "true"
+          "example": "false"
         },
         {
-          "id": "f-204ed9fe41",
+          "id": "f-c7335f8a05",
           "name": "isSelfEmployed",
           "type": "Boolean",
           "optional": true,
           "description": "Is the client self-employed?\n\nsource: SELBSTAENDIG NUMBER(1)",
-          "example": "true"
+          "example": "false"
         },
         {
-          "id": "f-55783ae33d",
+          "id": "f-66a81f0538",
           "name": "branchCode",
           "type": "Int",
           "optional": true,
           "description": "Number of the location/branch (within the bank)\n\nMax digits: 4\nRelated lookup-view: Branch1\n\nsource: SITZ_NR NUMBER(4)",
-          "example": "1"
+          "example": "defaultBranchCode"
         },
         {
-          "id": "f-bba2447f17",
+          "id": "f-f7f93b17cd",
           "name": "languageCode",
           "type": "Int",
           "optional": true,
           "description": "Client language\n\nMax digits: 4\nRelated lookup-view: Language1\n\nsource: SPRACHE_CD NUMBER(4)",
-          "example": "1"
+          "example": "defaultLanguageCode"
         },
         {
-          "id": "f-50fb1f4c62",
+          "id": "f-484e428934",
           "name": "titleCode",
           "type": "Int",
           "optional": true,
           "description": "Title\n\nMax digits: 4\nRelated lookup-view: ClientTitel1\n\nsource: TITEL_CD NUMBER(4)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-cd21b4273f",
+          "id": "f-c6b87cf808",
           "name": "titlePartnerCode",
           "type": "Int",
           "optional": true,
           "description": "Partner's title\n\nMax digits: 4\nRelated lookup-view: ClientTitel1\n\nsource: TITEL_CD_P NUMBER(4)",
-          "example": "1"
+          "example": "None"
         },
         {
-          "id": "f-15aea1b2c1",
+          "id": "f-3b6a21eb56",
           "name": "dateOfDeath",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Date of death\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: TOD_DAT DATE"
+          "description": "Date of death\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: TOD_DAT DATE",
+          "example": "None"
         },
         {
-          "id": "f-da97a7a640",
+          "id": "f-7ad70cc8a7",
           "name": "dateOfDeathPartner",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Date of death of partner\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: TOD_DAT_P DATE"
+          "description": "Date of death of partner\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\nCID\n\nsource: TOD_DAT_P DATE",
+          "example": "None"
         },
         {
-          "id": "f-a858f5f946",
+          "id": "f-efea891716",
           "name": "firstName",
           "type": "String",
           "optional": true,
           "description": "First name\n\nMax length: 15 characters\nCID\n\nsource: VORNAME VARCHAR2(15)",
-          "example": "defaultFirstName",
-          "exampleImports": []
+          "example": "defaultFirstName"
         },
         {
-          "id": "f-9b7cf4a46a",
+          "id": "f-c5a9bdb781",
           "name": "officialFirstName",
           "type": "String",
           "optional": true,
           "description": "Official first name\n\nMax length: 80 characters\nCID\n\nsource: VORNAME_L VARCHAR2(80)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-812cc87653",
+          "id": "f-c9966dfe24",
           "name": "firstNamePartner",
           "type": "String",
           "optional": true,
           "description": "First name of the partner\n\nMax length: 15 characters\nCID\n\nsource: VORNAME_P VARCHAR2(15)",
-          "example": "defaultFirstNamePartner",
-          "exampleImports": []
+          "example": "defaultFirstNamePartner"
         },
         {
-          "id": "f-6d59759996",
+          "id": "f-7b1703d543",
           "name": "officialFirstNamePartner",
           "type": "String",
           "optional": true,
           "description": "Partner's official first name\n\nMax length: 80 characters\nCID\n\nsource: VORNAME_P_L VARCHAR2(80)",
-          "example": "\"Beispiel\""
+          "example": "None",
+          "exampleScala": "None"
         },
         {
-          "id": "f-0bb06a2fb7",
+          "id": "f-1405c0d2bc",
           "name": "maritalStatusCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.MaritalStatus1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MaritalStatus1",
           "optional": true,
           "description": "Marital status\n\nMax digits: 2\nValues from enum: MaritalStatus1\n\nsource: ZIVILSTAND_CD NUMBER(2)",
-          "example": "MaritalStatus1.MARITAL_STATUS1_NONE"
+          "example": "MaritalStatus1.MARITAL_STATUS1_MARRIED",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MaritalStatus1"
+          ]
         },
         {
-          "id": "f-ba685d3441",
+          "id": "f-ccbaae2990",
           "name": "maritalStatusPartnerCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.MaritalStatus1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MaritalStatus1",
           "optional": true,
           "description": "Partner's marital status\n\nMax digits: 2\nValues from enum: MaritalStatus1\n\nsource: ZIVILSTAND_CD_P NUMBER(2)",
-          "example": "MaritalStatus1.MARITAL_STATUS1_NONE"
+          "example": "MaritalStatus1.MARITAL_STATUS1_MARRIED",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.MaritalStatus1"
+          ]
         },
         {
-          "id": "f-d5efa30435",
+          "id": "f-43d6744f11",
           "name": "maritalStatusDate",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Marital status since\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: ZIVILSTAND_SEIT DATE"
+          "description": "Marital status since\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: ZIVILSTAND_SEIT DATE",
+          "example": "None"
         },
         {
-          "id": "f-817517c7ea",
+          "id": "f-7414eb33ca",
           "name": "maritalStatusPartnerDate",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Partner's marital status since\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: ZIVILSTAND_SEIT_P DATE"
+          "description": "Partner's marital status since\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: ZIVILSTAND_SEIT_P DATE",
+          "example": "None"
         },
         {
-          "id": "f-7a21f6dba0",
+          "id": "f-14968a1599",
           "name": "resourceVersionId",
           "type": "String",
           "optional": true,
@@ -743,7 +905,7 @@
           "example": "\"Beispiel\""
         },
         {
-          "id": "f-c8cc87f8f5",
+          "id": "f-1178c01c7b",
           "name": "isMainBankDesignation",
           "type": "Boolean",
           "optional": true,
@@ -751,7 +913,7 @@
           "example": "true"
         },
         {
-          "id": "f-781a43559d",
+          "id": "f-818c87c8bb",
           "name": "carreerProspects",
           "type": "String",
           "optional": true,
@@ -759,7 +921,7 @@
           "example": "\"Beispiel\""
         },
         {
-          "id": "f-2efdb2be61",
+          "id": "f-c946e05161",
           "name": "personalProspects",
           "type": "String",
           "optional": true,
@@ -767,15 +929,18 @@
           "example": "\"Beispiel\""
         },
         {
-          "id": "f-d2e41fbd68",
+          "id": "f-6a2073f39a",
           "name": "legalCategoryCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.LegalCategoryClient2",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.LegalCategoryClient2",
           "optional": true,
           "description": "Counterparty category according to CAO\n\nMax digits: 2\nValues from enum: LegalCategoryClient2\n\nsource: EB_LEGAL_KAT_CD NUMBER(2)",
-          "example": "LegalCategoryClient2.LEGAL_CATEGORY_CLIENT2_UNDEFINED"
+          "example": "LegalCategoryClient2.LEGAL_CATEGORY_CLIENT2_UNDEFINED",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.LegalCategoryClient2"
+          ]
         },
         {
-          "id": "f-45a0e2f4a7",
+          "id": "f-4e2a6ac09f",
           "name": "isDormant",
           "type": "Boolean",
           "optional": true,
@@ -783,22 +948,29 @@
           "example": "true"
         },
         {
-          "id": "f-040fd5c3b2",
+          "id": "f-80092a3f5d",
           "name": "dormantSinceDate",
-          "type": "dom:z9nai.finnovaNeoIs.domain.schema.TypeDateWrapper",
+          "type": "LocalDate",
           "optional": true,
-          "description": "Check date for isDormant\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: KD_MSG_NO_CTL_DAT DATE"
+          "description": "Check date for isDormant\n\nNot time-zoned (ISO8601 e.g. 2025-06-27)\n\nsource: KD_MSG_NO_CTL_DAT DATE",
+          "example": "NeoValueWrapper.exampleDate",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.schema.NeoValueWrapper"
+          ]
         },
         {
-          "id": "f-b2ed790274",
+          "id": "f-0cf3ba5e64",
           "name": "clientGuiTypeCode",
-          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.schema.ClientGuiType1",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientGuiType1",
           "optional": true,
           "description": "Client type on GUI\n\nMax digits: 4\nValues from enum: ClientGuiType1\n\nsource: KD_TYP_CD NUMBER(4)",
-          "example": "ClientGuiType1.CLIENT_GUI_TYPE1_PRIVATE_INDIVIDUAL"
+          "example": "ClientGuiType1.CLIENT_GUI_TYPE1_PRIVATE_INDIVIDUAL",
+          "exampleImports": [
+            "z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ClientGuiType1"
+          ]
         },
         {
-          "id": "f-1e5a717f00",
+          "id": "f-6dbec29a02",
           "name": "isContactBrokenOff",
           "type": "Boolean",
           "optional": true,
@@ -806,7 +978,7 @@
           "example": "true"
         },
         {
-          "id": "f-77806df4d2",
+          "id": "f-7661d55dae",
           "name": "privateIndividualClientKey",
           "type": "String",
           "optional": true,
@@ -814,7 +986,7 @@
           "example": "\"Beispiel\""
         },
         {
-          "id": "f-2b5ff2357d",
+          "id": "f-0f99dc7c4b",
           "name": "privateIndividualPartnerClientKey",
           "type": "String",
           "optional": true,
@@ -822,7 +994,7 @@
           "example": "\"Beispiel\""
         },
         {
-          "id": "f-02886b50f6",
+          "id": "f-021fe8d26b",
           "name": "isDesiredClient",
           "type": "Boolean",
           "optional": true,
@@ -830,15 +1002,15 @@
           "example": "true"
         },
         {
-          "id": "f-8a572f1d37",
+          "id": "f-b126571b44",
           "name": "noga25Code",
           "type": "String",
           "optional": true,
           "description": "Sector/NOGA code (economic sector) acc. to 2025 version\n\nMax length: 6 characters\nRelated lookup-view: Noga25Code1\n\nsource: NOGA_CD_25 VARCHAR2(6)",
-          "example": "\"Beispiel\""
+          "example": "defaultNoga25Code"
         },
         {
-          "id": "f-59fb2df4c5",
+          "id": "f-80ceb519bf",
           "name": "sectorCode",
           "type": "String",
           "optional": true,
@@ -846,34 +1018,36 @@
           "example": "\"Beispiel\""
         },
         {
-          "id": "f-dbb6246767",
+          "id": "f-ba96cfa6e8",
           "name": "nogaCode",
           "type": "String",
           "optional": true,
           "description": "NOGA code (economic sector) acc. to 2008 version\n\nMax length: 6 characters\nRelated lookup-view: Noga08Code1\n\nsource: NOGA_CD VARCHAR2(6)",
-          "example": "defaultNogaCode",
-          "exampleImports": []
+          "example": "None",
+          "exampleScala": "None"
         }
-      ],
-      "description": "This type contains attributes for a two-person master record.\n\nsource: KDYI_MEHRERE_PERSONEN_2 MultipleNaturalPerson2"
+      ]
     },
     {
       "id": "t-dfbf6ab411",
       "name": "ReadMultipleNaturalPerson2Response",
       "kind": "case",
       "status": "implemented",
+      "description": "Response message for ReadMultipleNaturalPerson2\n\nsource: return COLLECTION of KDYI_MEHRERE_PERSONEN_2",
       "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.multipleNaturalPersons.v1.schema.ReadMultipleNaturalPerson2Response",
+      "minimals": {
+        "multipleNaturalPersons": "None"
+      },
       "fields": [
         {
-          "id": "f-475e387218",
+          "id": "f-65e355baf7",
           "name": "multipleNaturalPersons",
           "type": "t-cbd3c60eeb",
           "optional": true,
           "collection": true,
           "description": "Collection from client data regarding a two-person master record\n\nsource: return COLLECTION of KDYI_MEHRERE_PERSONEN_2"
         }
-      ],
-      "description": "Response message for ReadMultipleNaturalPerson2\n\nsource: return COLLECTION of KDYI_MEHRERE_PERSONEN_2"
+      ]
     },
     {
       "id": "t-5de2e6d7ce",
@@ -898,6 +1072,10 @@
             "readFromFcs",
             "clientKeys"
           ],
+          "minimals": {
+            "readFromFcs": "None",
+            "clientKeys": "None"
+          },
           "fields": [
             {
               "id": "f-e2e09cdd9f",
@@ -917,14 +1095,19 @@
             "readFromFcs",
             "clientKey"
           ],
+          "minimals": {
+            "readFromFcs": "None"
+          },
+          "minimalKeeps": [
+            "clientKey"
+          ],
           "fields": [
             {
               "id": "f-a703a18ff6",
               "name": "clientKey",
               "type": "String",
               "description": "Max length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
-              "example": "defaultClientKey.toString",
-              "exampleImports": []
+              "example": "defaultClientKey.toString"
             }
           ]
         }
@@ -942,6 +1125,9 @@
           "order": [
             "multipleNaturalPersons"
           ],
+          "minimals": {
+            "multipleNaturalPersons": "Seq.empty"
+          },
           "fields": [
             {
               "id": "f-abf7efbc28",
@@ -954,6 +1140,9 @@
         {
           "name": "ClientKey",
           "order": [
+            "multipleNaturalPerson"
+          ],
+          "minimalKeeps": [
             "multipleNaturalPerson"
           ],
           "fields": [
@@ -1048,7 +1237,7 @@
       "api": "clientMaster.multipleNaturalPersons",
       "apiVersion": 1,
       "status": "draft",
-      "description": "The interface reads all fields from the client master that are relevant for a two-person master record for a collection from technical numbers of the client of two-person master records and returns these as a collection.\nTransferred client keys need to be available on the database and as main type 2 (multiple private individuals).\nThis version must be used if ClientParametrisation2.isNoga25Enabled has been set to 1.\nThis method reads data from BORD if the feature is enabled, the collection is available, and read_from_fcs is not set to true.\n\nError handling:\nThis method may return the following gRPC error codes with additional error details:\nDisclaimer: When data is read from BORD, only BORD related exceptions and annotation-based invalid argument exceptions will be thrown.\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation for the reading of clients as two-person master records has failed. The parameter 'clientKeys' contains invalid technical numbers or the transferred client keys are not available in the database as main type 2 (multiple private individuals).\n \n@since 7.2024\n\nsource: F_ReadMehrerePersonen_2 returns return COLLECTION of KDYI_MEHRERE_PERSONEN_2",
+      "description": "The interface reads all fields from the client master that are relevant for a two-person master record for a collection from technical numbers of the client of two-person master records and returns these as a collection.\nTransferred client keys need to be available on the database and as main type 2 (multiple private individuals).\nThis version must be used if ClientParametrisation2.isNoga25Enabled has been set to 1.\nThis method reads data from BORD if the feature is enabled, the collection is available, and read_from_fcs is not set to true.\n\nError handling:\nThis method may return the following gRPC error codes with additional error details:\nDisclaimer: When data is read from BORD, only BORD related exceptions and annotation-based invalid argument exceptions will be thrown.\n\n- INVALID_ARGUMENT\n  * common.finnova.com.ValidationFailed:\n    The transmitted data does not conform to the validation requirements.\n    The validation for the reading of clients as two-person master records has failed. The parameter 'clientKeys' contains invalid technical numbers or the transferred client keys are not available in the database as main type 2 (multiple private individuals).\n\n@since 7.2024\n\nsource: F_ReadMehrerePersonen_2 returns return COLLECTION of KDYI_MEHRERE_PERSONEN_2",
       "method": "POST",
       "path": "/api/ClientMaster/v1/MultipleNaturalPersons/ReadMultipleNaturalPerson2",
       "operationId": "MultipleNaturalPersons_ReadMultipleNaturalPerson2",

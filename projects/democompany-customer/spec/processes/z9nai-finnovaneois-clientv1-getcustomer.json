@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "slug": "z9nai-finnovaneois-clientv1-getcustomer",
+  "name": "Get Customer",
+  "title": "Get Customer",
+  "processId": "z9nai-finnovaNeoIs-clientV1-GetCustomer",
+  "project": "z9nai-finnovaNeoIs",
+  "engine": "c8",
+  "status": "draft",
+  "description": "",
+  "createdAt": "2026-11-11T14:48:44+01:00",
+  "updatedAt": "2026-11-13T06:43:10+01:00",
+  "variables": [],
+  "steps": [
+    {
+      "id": "StartEvent",
+      "kind": "start",
+      "name": "Start",
+      "status": "draft"
+    },
+    {
+      "id": "KundenHaupttypErmittelnTask",
+      "kind": "service",
+      "name": "Kunden haupttyp ermitteln",
+      "status": "draft",
+      "topic": "z9nai-finnovaNeoIs-partnerV1.GetPartnerGetClientMainTypeByClient1",
+      "manualOutMapping": false,
+      "inputs": [
+        {
+          "name": "clientKey",
+          "expression": "= clientKey",
+          "description": "Client key\n\nMax length: 22 characters\n\nsource: P_KdLnr NUMBER(22)"
+        },
+        {
+          "name": "readFromFcs",
+          "expression": "= readFromFcs",
+          "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source.",
+          "disabled": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clientMainType",
+          "expression": "= clientMainType",
+          "disabled": true,
+          "fromService": true
+        }
+      ]
+    },
+    {
+      "id": "KundenhaupttypGateway",
+      "kind": "gateway",
+      "name": "Kundenhaupttyp?",
+      "status": "draft",
+      "gatewayType": "exclusive",
+      "branches": [
+        {
+          "id": "Flow_KundenhaupttypGateway_EndEvent",
+          "label": "Einzelperson",
+          "condition": "= clientMainType = \"NATURAL_PERSON\"",
+          "steps": [
+            {
+              "id": "EinzelpersonLesenTask",
+              "kind": "service",
+              "name": "Einzelperson lesen",
+              "status": "draft",
+              "topic": "z9nai-finnovaNeoIs-constructNaturalPerson2V1.PostReadNaturalPerson2",
+              "manualOutMapping": false,
+              "inputs": [
+                {
+                  "name": "readFromFcs",
+                  "expression": "= readFromFcs",
+                  "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source.",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKeys",
+                  "expression": "= clientKeys",
+                  "description": "Collection from client keys\n\nMax length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKey",
+                  "expression": "= clientKey",
+                  "description": "Max length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "naturalPersons",
+                  "expression": "= naturalPersons",
+                  "disabled": true,
+                  "fromService": true
+                },
+                {
+                  "name": "naturalPerson",
+                  "expression": "= naturalPerson",
+                  "disabled": true,
+                  "fromService": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "Flow_KundenhaupttypGateway_ZweierstammEndEvent",
+          "label": "Zweierstamm",
+          "condition": "= clientMainType = \"MULTIPLE_NATURAL_PERSON\"",
+          "steps": [
+            {
+              "id": "ZweierstammLesenTask",
+              "kind": "service",
+              "name": "Zweierstamm lesen",
+              "status": "draft",
+              "topic": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PostReadMultipleNaturalPerson2",
+              "manualOutMapping": false,
+              "inputs": [
+                {
+                  "name": "readFromFcs",
+                  "expression": "= readFromFcs",
+                  "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source.",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKeys",
+                  "expression": "= clientKeys",
+                  "description": "Collection from client keys\n\nMax length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKey",
+                  "expression": "= clientKey",
+                  "description": "Max length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "multipleNaturalPersons",
+                  "expression": "= multipleNaturalPersons",
+                  "disabled": true,
+                  "fromService": true
+                },
+                {
+                  "name": "client",
+                  "expression": "= multipleNaturalPerson",
+                  "fromService": true
+                }
+              ],
+              "outVariant": "ClientKey"
+            }
+          ]
+        },
+        {
+          "id": "Flow_KundenhaupttypGateway_FirmaUbrigeEndEvent",
+          "label": "Firma/Übrige",
+          "isDefault": true,
+          "steps": [
+            {
+              "id": "OrganisationLesenTask",
+              "kind": "service",
+              "name": "Organisation lesen",
+              "status": "draft",
+              "topic": "z9nai-finnovaNeoIs-organisationV1.PostReadOrganisation2",
+              "manualOutMapping": false,
+              "inputs": [
+                {
+                  "name": "readFromFcs",
+                  "expression": "= readFromFcs",
+                  "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source.",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKeys",
+                  "expression": "= clientKeys",
+                  "description": "Collection from client keys\n\nMax length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKey",
+                  "expression": "= clientKey",
+                  "description": "Max length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "organisations",
+                  "expression": "= organisations",
+                  "disabled": true,
+                  "fromService": true
+                },
+                {
+                  "name": "organisation",
+                  "expression": "= organisation",
+                  "disabled": true,
+                  "fromService": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Activity_0z1wcpy",
+      "kind": "script",
+      "name": "Activity_0z1wcpy",
+      "status": "changed"
+    },
+    {
+      "id": "EndeEndEvent",
+      "kind": "end",
+      "name": "ende",
+      "status": "draft"
+    }
+  ],
+  "types": [
+    {
+      "id": "t-f278d1cdac",
+      "name": "In",
+      "kind": "case",
+      "status": "draft",
+      "root": true,
+      "fields": []
+    },
+    {
+      "id": "t-27dfdd4d70",
+      "name": "Out",
+      "kind": "case",
+      "status": "draft",
+      "processOut": true,
+      "fields": []
+    }
+  ],
+  "service": {
+    "api": "client",
+    "apiVersion": 1,
+    "name": "GetCustomer"
+  }
+}

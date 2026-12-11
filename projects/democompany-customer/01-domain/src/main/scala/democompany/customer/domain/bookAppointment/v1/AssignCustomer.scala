@@ -5,9 +5,9 @@ import democompany.customer.domain.bookAppointment.v1.schema.*
 object AssignCustomer extends CompanyBpmnCustomTaskDsl:
 
   val topicName = "democompany-customer-bookAppointmentV1-AssignCustomer"
-  val descr: String = "Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest: nach dem Opt-in läuft sie nicht mehr ab, bis der Berater entschieden hat."
+  val descr: String = "Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest."
 
-  /** Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest: nach dem Opt-in läuft sie nicht mehr ab, bis der Berater entschieden hat. */
+  /** Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest. */
   case class In(
       @description("Kontaktdaten aus dem Formular")
       contact: Contact,
@@ -31,7 +31,7 @@ object AssignCustomer extends CompanyBpmnCustomTaskDsl:
     )
   end In
 
-  /** Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest: nach dem Opt-in läuft sie nicht mehr ab, bis der Berater entschieden hat. */
+  /** Ordnet die Anfrage einem Kunden zu (Kunden-Nr. oder E-Mail), sonst Interessent - und hält die Reservierung fest. */
   case class Out(
       @description("Kunde oder Interessent")
       customerStatus: CustomerStatus,

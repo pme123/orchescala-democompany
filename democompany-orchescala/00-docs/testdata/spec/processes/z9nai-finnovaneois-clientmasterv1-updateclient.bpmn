@@ -8,21 +8,21 @@
       <bpmn:incoming>Flow_0uez8s8</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent" targetRef="GetClientClientKeyTask" />
-    <bpmn:sequenceFlow id="Flow_1nrvg2w" sourceRef="GetClientClientKeyTask" targetRef="AddResourceVersionIdTask" />
+    <bpmn:sequenceFlow id="Flow_1nrvg2w" sourceRef="GetClientClientKeyTask" targetRef="VersionUbernehmenTask" />
     <bpmn:serviceTask id="GetClientClientKeyTask" name="Get Client Client Key">
       <bpmn:incoming>Flow_1</bpmn:incoming>
       <bpmn:outgoing>Flow_1nrvg2w</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:sequenceFlow id="Flow_0uez8s8" sourceRef="PutClientTask" targetRef="EndEvent" />
     <bpmn:serviceTask id="PutClientTask" name="Put Client">
-      <bpmn:incoming>Flow_19m2swh</bpmn:incoming>
+      <bpmn:incoming>Flow_VersionUbernehmenTask_PutClientTask</bpmn:incoming>
       <bpmn:outgoing>Flow_0uez8s8</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:task id="AddResourceVersionIdTask" name="Add resource Version Id">
+    <bpmn:scriptTask id="VersionUbernehmenTask" name="Version übernehmen">
       <bpmn:incoming>Flow_1nrvg2w</bpmn:incoming>
-      <bpmn:outgoing>Flow_19m2swh</bpmn:outgoing>
-    </bpmn:task>
-    <bpmn:sequenceFlow id="Flow_19m2swh" sourceRef="AddResourceVersionIdTask" targetRef="PutClientTask" />
+      <bpmn:outgoing>Flow_VersionUbernehmenTask_PutClientTask</bpmn:outgoing>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="Flow_VersionUbernehmenTask_PutClientTask" sourceRef="VersionUbernehmenTask" targetRef="PutClientTask" />
     <bpmn:textAnnotation id="TextAnnotation_1cdoux6">
       <bpmn:text>holt lediglich die resourceId</bpmn:text>
     </bpmn:textAnnotation>
@@ -36,23 +36,22 @@
           <dc:Bounds x="-92" y="138" width="24" height="14" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="EndEvent_di" bpmnElement="EndEvent">
-        <dc:Bounds x="582" y="102" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="587" y="138" width="26" height="14" />
-        </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_007lo60_di" bpmnElement="GetClientClientKeyTask">
         <dc:Bounds x="20" y="80" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_di" bpmnElement="EndEvent">
+        <dc:Bounds x="512" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="517" y="138" width="26" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="Activity_1gtfn55_di" bpmnElement="PutClientTask">
-        <dc:Bounds x="390" y="80" width="100" height="80" />
+        <dc:Bounds x="320" y="80" width="100" height="80" />
         <bpmndi:BPMNLabel />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Activity_1xtf8av_di" bpmnElement="AddResourceVersionIdTask">
-        <dc:Bounds x="190" y="80" width="100" height="80" />
-        <bpmndi:BPMNLabel />
+      <bpmndi:BPMNShape id="VersionUbernehmenTask_di" bpmnElement="VersionUbernehmenTask">
+        <dc:Bounds x="170" y="80" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="TextAnnotation_1cdoux6_di" bpmnElement="TextAnnotation_1cdoux6">
         <dc:Bounds x="100" y="-20" width="103.99305725097656" height="43" />
@@ -64,15 +63,15 @@
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_1nrvg2w_di" bpmnElement="Flow_1nrvg2w">
         <di:waypoint x="120" y="120" />
-        <di:waypoint x="190" y="120" />
+        <di:waypoint x="170" y="120" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_0uez8s8_di" bpmnElement="Flow_0uez8s8">
-        <di:waypoint x="490" y="120" />
-        <di:waypoint x="582" y="120" />
+        <di:waypoint x="420" y="120" />
+        <di:waypoint x="512" y="120" />
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_19m2swh_di" bpmnElement="Flow_19m2swh">
-        <di:waypoint x="290" y="120" />
-        <di:waypoint x="390" y="120" />
+      <bpmndi:BPMNEdge id="Flow_VersionUbernehmenTask_PutClientTask_di" bpmnElement="Flow_VersionUbernehmenTask_PutClientTask">
+        <di:waypoint x="270" y="120" />
+        <di:waypoint x="320" y="120" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Association_03uwjlv_di" bpmnElement="Association_03uwjlv">
         <di:waypoint x="97" y="80" />

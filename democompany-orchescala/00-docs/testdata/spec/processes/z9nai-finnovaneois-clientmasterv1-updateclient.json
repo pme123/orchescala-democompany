@@ -5,11 +5,11 @@
   "title": "Update Client",
   "processId": "z9nai-finnovaNeoIs-clientMasterV1-UpdateClient",
   "project": "z9nai-finnovaNeoIs",
-  "engine": "c7",
+  "engine": "c8",
   "status": "draft",
   "description": "",
   "createdAt": "2026-11-11T06:43:08+01:00",
-  "updatedAt": "2026-11-17T16:10:14+01:00",
+  "updatedAt": "2026-12-11T11:13:09+01:00",
   "variables": [],
   "steps": [
     {
@@ -29,7 +29,7 @@
       "inputs": [
         {
           "name": "clientKey",
-          "expression": ""
+          "expression": "= client.clientKey"
         },
         {
           "name": "readFromFcs",
@@ -39,8 +39,8 @@
       ],
       "outputs": [
         {
-          "name": "existingClient",
-          "expression": "= client"
+          "name": "clientResourceId",
+          "expression": "= client.resourceVersionId"
         },
         {
           "name": "composedClient",
@@ -49,29 +49,72 @@
           "disabled": true,
           "fromService": true
         }
-      ]
+      ],
+      "description": "Liest den bestehenden Kunden aus dem Kundenstamm – mit dem Kundenschlüssel des neuen Kunden aus dem In der Orchestrierung.\n\nVom Ergebnis wird `client.resourceVersionId` gebraucht: Sie wird vor «Put Client» in den neuen `client` übernommen."
     },
     {
-      "id": "AddResourceVersionIdTask",
-      "kind": "manual",
-      "name": "Add resource Version Id",
+      "id": "VersionUbernehmenTask",
+      "kind": "script",
+      "name": "Version übernehmen",
       "status": "draft",
-      "inputs": [
-        {
-          "name": "resourceVersionId",
-          "expression": "= existingClient.resourceVersionId"
-        },
-        {
-          "name": "client",
-          "expression": "= client"
-        }
-      ],
-      "outputs": [
-        {
-          "name": "newClient",
-          "expression": "= newClient"
-        }
-      ]
+      "description": "Übernimmt die aktuelle `resourceVersionId` des bestehenden Kunden (`clientResourceId`) in eine Kopie des neuen Kunden (`newClient`) – so akzeptiert der Kundenstamm das Update (optimistische Sperre).",
+      "script": "= {newClient: context merge([client, {resourceVersionId: clientResourceId}])}",
+      "fieldMapping": {
+        "in": [
+          {
+            "id": "f-8c6d322e24",
+            "name": "client",
+            "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client"
+          },
+          {
+            "id": "f-03fc7bcb86",
+            "name": "clientResourceId",
+            "type": "String",
+            "optional": true
+          }
+        ],
+        "out": [
+          {
+            "id": "f-ff05b3db0c",
+            "name": "newClient",
+            "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client"
+          }
+        ],
+        "fields": [
+          {
+            "field": "newClient",
+            "from": [
+              "client"
+            ]
+          },
+          {
+            "field": "newClient.resourceVersionId",
+            "from": [
+              "clientResourceId"
+            ]
+          }
+        ],
+        "caseLinks": [
+          {
+            "field": "newClient",
+            "from": "client",
+            "cases": [
+              {
+                "from": "Person",
+                "to": "Person"
+              },
+              {
+                "from": "MultiplePersons",
+                "to": "MultiplePersons"
+              },
+              {
+                "from": "Company",
+                "to": "Company"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "PutClientTask",
@@ -84,11 +127,17 @@
       "inputs": [
         {
           "name": "client",
-          "expression": "= client",
+          "expression": "= newClient",
           "description": "Der gelesene Kunde: Person, mehrere Personen oder Firma"
+        },
+        {
+          "name": "resourceVersionId",
+          "expression": "= clientResourceId",
+          "disabled": true
         }
       ],
-      "outputs": []
+      "outputs": [],
+      "description": "Speichert den neuen Kunden (`client` aus dem In der Orchestrierung) im Kundenstamm.\n\nVor dem Aufruf wird die `resourceVersionId` des bestehenden Kunden (Out von «Get Client Client Key», `client.resourceVersionId`) in den neuen `client` übernommen – damit greift die Versionsprüfung im Kundenstamm."
     },
     {
       "id": "EndEvent",

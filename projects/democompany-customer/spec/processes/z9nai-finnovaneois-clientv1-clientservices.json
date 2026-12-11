@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "slug": "z9nai-finnovaneois-clientv1-clientservices",
+  "name": "z9nai-finnovaNeoIs-clientMasterV1-GetClientClientKey",
+  "title": "Get Client",
+  "processId": "z9nai-finnovaNeoIs-clientMasterV1-GetClientClientKey",
+  "project": "z9nai-finnovaNeoIs",
+  "engine": "c7",
+  "status": "draft",
+  "description": "",
+  "createdAt": "2026-11-04T08:07:13+01:00",
+  "updatedAt": "2026-11-19T14:54:45+01:00",
+  "variables": [],
+  "steps": [
+    {
+      "id": "StartEvent",
+      "kind": "start",
+      "name": "Start",
+      "status": "draft"
+    },
+    {
+      "id": "GetClientTypeTask",
+      "kind": "service",
+      "name": "Get Client Type",
+      "status": "changed",
+      "manualOutMapping": false,
+      "serviceId": "z9nai-finnovaNeoIs-partnerV1.GetPartnerGetClientMainTypeByClient1",
+      "topic": "z9nai-finnovaNeoIs-partnerV1.GetPartnerGetClientMainTypeByClient1",
+      "inputs": [
+        {
+          "name": "clientKey",
+          "expression": "= clientKey",
+          "description": "Client key\n\nMax length: 22 characters\n\nsource: P_KdLnr NUMBER(22)"
+        },
+        {
+          "name": "readFromFcs",
+          "expression": "= readFromFcs",
+          "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clientMainType",
+          "expression": "= clientMainType"
+        }
+      ]
+    },
+    {
+      "id": "Gateway_0l5bn7t",
+      "kind": "gateway",
+      "name": "clientMainType?",
+      "status": "draft",
+      "gatewayType": "exclusive",
+      "branches": [
+        {
+          "id": "Flow_1cyt3sc",
+          "label": "Person",
+          "condition": "= clientMainType = \"CLIENT_MAIN_TYPE1_NATURAL_PERSON\"",
+          "steps": [
+            {
+              "id": "Activity_0b2hnz2",
+              "kind": "service",
+              "name": "Read Person",
+              "status": "changed",
+              "manualOutMapping": false,
+              "serviceId": "z9nai-finnovaNeoIs-naturalPersonV1.PostReadNaturalPerson2",
+              "topic": "z9nai-finnovaNeoIs-naturalPersonV1.PostReadNaturalPerson2",
+              "inputs": [
+                {
+                  "name": "readFromFcs",
+                  "expression": "= readFromFcs",
+                  "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source."
+                },
+                {
+                  "name": "clientKeys",
+                  "expression": "= clientKeys",
+                  "description": "Collection from client keys\n\nMax length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKey",
+                  "expression": "= clientKey",
+                  "description": "Max length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "client",
+                  "expression": "= naturalPerson"
+                },
+                {
+                  "name": "naturalPersons",
+                  "expression": "= naturalPersons",
+                  "disabled": true,
+                  "fromService": true
+                }
+              ],
+              "inVariant": "ClientKey",
+              "outVariant": "ClientKey"
+            }
+          ]
+        },
+        {
+          "id": "Flow_0vel2gf",
+          "label": "Multiple Persons",
+          "condition": "= clientMainType = \"CLIENT_MAIN_TYPE1_MULTIPLE_NATURAL_PERSONS\"",
+          "steps": [
+            {
+              "id": "Activity_1skixaf",
+              "kind": "service",
+              "name": "Read Multiple Person",
+              "status": "changed",
+              "manualOutMapping": false,
+              "serviceId": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PostReadMultipleNaturalPerson2",
+              "topic": "z9nai-finnovaNeoIs-multipleNaturalPersonsV1.PostReadMultipleNaturalPerson2",
+              "inputs": [
+                {
+                  "name": "readFromFcs",
+                  "expression": "= readFromFcs",
+                  "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source."
+                },
+                {
+                  "name": "clientKeys",
+                  "expression": "= clientKeys",
+                  "description": "Collection from client keys\n\nMax length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKey",
+                  "expression": "= clientKey",
+                  "description": "Max length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1"
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "client",
+                  "expression": "= multipleNaturalPerson"
+                },
+                {
+                  "name": "multipleNaturalPersons",
+                  "expression": "= multipleNaturalPersons",
+                  "disabled": true,
+                  "fromService": true
+                }
+              ],
+              "inVariant": "ClientKey",
+              "outVariant": "ClientKey"
+            }
+          ]
+        },
+        {
+          "id": "Flow_0sq2chk",
+          "label": "Company",
+          "condition": "= clientMainType = \"CLIENT_MAIN_TYPE1_ORGANISATION\"",
+          "steps": [
+            {
+              "id": "Activity_17g43yf",
+              "kind": "service",
+              "name": "Read Company",
+              "status": "changed",
+              "manualOutMapping": false,
+              "serviceId": "z9nai-finnovaNeoIs-organisationV1.PostReadOrganisation2",
+              "topic": "z9nai-finnovaNeoIs-organisationV1.PostReadOrganisation2",
+              "inputs": [
+                {
+                  "name": "readFromFcs",
+                  "expression": "= readFromFcs",
+                  "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source.",
+                  "disabled": true
+                },
+                {
+                  "name": "clientKey",
+                  "expression": "= clientKey",
+                  "description": "Max length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1"
+                },
+                {
+                  "name": "clientKeys",
+                  "expression": "= clientKeys",
+                  "description": "Collection from client keys\n\nMax length: 22 characters\n\nsource: P_KdLnrs COLLECTION of SRYI_I22_1",
+                  "disabled": true
+                }
+              ],
+              "outputs": [
+                {
+                  "name": "client",
+                  "expression": "= organisation"
+                },
+                {
+                  "name": "organisations",
+                  "expression": "= organisations",
+                  "disabled": true,
+                  "fromService": true
+                }
+              ],
+              "inVariant": "ClientKey",
+              "outVariant": "ClientKey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "EndEvent",
+      "kind": "end",
+      "name": "Ende",
+      "status": "draft"
+    }
+  ],
+  "types": [
+    {
+      "id": "t-fa55a180d0",
+      "name": "In",
+      "kind": "case",
+      "status": "changed",
+      "root": true,
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.GetClientClientKey.In",
+      "fields": [
+        {
+          "id": "f-c1eab93b8d",
+          "name": "clientKey",
+          "type": "String",
+          "example": "defaultClientKey.toString",
+          "exampleImports": []
+        },
+        {
+          "id": "f-3437b1be21",
+          "name": "readFromFcs",
+          "type": "Boolean",
+          "optional": true,
+          "description": "If set to true, the data is read from FCS (consistent). If set to false, the data might be read from an eventually consistent source. Default is _false_.",
+          "example": "true"
+        }
+      ]
+    },
+    {
+      "id": "t-097dcf4be3",
+      "name": "Out",
+      "kind": "case",
+      "status": "changed",
+      "processOut": true,
+      "domainId": "z9nai.finnovaNeoIs.domain.clientMaster.v1.GetClientClientKey.Out",
+      "fields": [
+        {
+          "id": "f-f49099fc9b",
+          "name": "client",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.Client",
+          "description": "Der gelesene Kunde: Person, mehrere Personen oder Firma"
+        },
+        {
+          "id": "f-b5bcf071e6",
+          "name": "composedClient",
+          "type": "dom:z9nai.finnovaNeoIs.domain.clientMaster.v1.schema.ComposedClient",
+          "description": "Der gelesene Kunde strukturiert (gleiche Felder wie _client_): Person, mehrere Personen oder Firma",
+          "example": "ComposedClient.from(Client.example)"
+        }
+      ]
+    }
+  ],
+  "service": {
+    "api": "clientMaster",
+    "apiVersion": 1,
+    "name": "GetClientClientKey"
+  },
+  "interactions": []
+}
