@@ -14,10 +14,7 @@ object OrderCreditcard extends CompanyBpmnProcessDsl:
       clientId: Long,
       creditCardAccount: CardAccount,
       mainCardHolder: Option[CardHolder],
-      @description(
-        "A way to override process configuration.\n\n**SHOULD NOT BE USED on Production!**"
-      )
-      inConfig: Option[InConfig]
+      inConfig: Option[InConfig] = None
   ) extends WithConfig[InConfig]:
     lazy val defaultConfig = InConfig()
   end In
@@ -27,8 +24,7 @@ object OrderCreditcard extends CompanyBpmnProcessDsl:
     lazy val example = In(
       clientId = 1000,
       creditCardAccount = CardAccount.example,
-      mainCardHolder = Some(CardHolder.example),
-      inConfig = None
+      mainCardHolder = Some(CardHolder.example)
     )
     lazy val exampleMinimal = example.copy(
       creditCardAccount = CardAccount.exampleMinimal,
@@ -72,6 +68,7 @@ object OrderCreditcard extends CompanyBpmnProcessDsl:
       initCreditCardAccount: CardAccount,
       simpleValue: Option[String]
   )
+
   object Out:
     given ApiSchema[Out]  = deriveApiSchema
     given InOutCodec[Out] = deriveInOutCodec
@@ -82,8 +79,8 @@ object OrderCreditcard extends CompanyBpmnProcessDsl:
       simpleValue = Some("PETER PAN")
     )
     lazy val exampleMinimal = example.copy(
-      simpleValue = None,
       creditCardAccount = CardAccount.exampleMinimal,
+      simpleValue = None
     )
 
   lazy val example = process(

@@ -1,6 +1,8 @@
 package democompany.cards
 package domain.orderCreditcard.v1
 
+import democompany.cards.domain.orderCreditcard.v1.schema.*
+
 object EvalResponse extends CompanyBpmnCustomTaskDsl:
 
   val topicName     = "democompany-cards-orderCreditcardV1-EvalResponse"
@@ -14,6 +16,8 @@ object EvalResponse extends CompanyBpmnCustomTaskDsl:
   object In:
     given ApiSchema[In]  = deriveApiSchema
     given InOutCodec[In] = CirceCodec.from(decoder, deriveInOutEncoder[In])
+    given InOutCodec[In.Email] = deriveInOutCodec
+    given InOutCodec[In.Telephone] = deriveInOutCodec
 
     // manual because of no delimiter
     lazy val decoder = new Decoder[In]:
@@ -49,6 +53,9 @@ object EvalResponse extends CompanyBpmnCustomTaskDsl:
       )
       lazy val exampleMinimal        = example
     end Telephone
+
+    lazy val example: In = In.None.example
+    lazy val exampleMinimal: In = In.None.example
   end In
 
   case class Out(
@@ -60,13 +67,13 @@ object EvalResponse extends CompanyBpmnCustomTaskDsl:
     lazy val example        = Out(
       orderCorrect = true
     )
-    lazy val exampleMinimal = example // .copy(..=None)
+    lazy val exampleMinimal = example
   end Out
 
   lazy val example = customTask(
-    In.Email.example.asInstanceOf[In],
+    In.example,
     Out.example
-  ).withEnumInExample(In.Telephone.example)
+  ).withEnumInExample(In.Email.example).withEnumInExample(In.Telephone.example)
 
   lazy val exampleMinimal = customTask(
     In.Email.exampleMinimal.asInstanceOf[In],

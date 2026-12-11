@@ -1,11 +1,6 @@
 package democompany.cards.domain
 package orderCreditcard.v1.schema
 
-
-
-type CardsV = collection.MinLength[1]
-type Cards = List[ModuleCard] :| CardsV
-
 case class ModuleCard(
     categoryType: CategoryType,
     cardLimit: Option[Double],

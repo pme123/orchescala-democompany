@@ -36,7 +36,7 @@ object CheckOrderTask extends CompanyBpmnUserTaskDsl:
     given ApiSchema[Out]    = deriveApiSchema
     given InOutCodec[Out]   = deriveInOutCodec
     lazy val example        = Out(approved = true, approveComment = "Approved with no issues.")
-    lazy val exampleMinimal = example // .copy(..=None)
+    lazy val exampleMinimal = example
   end Out
 
   lazy val example = userTask(

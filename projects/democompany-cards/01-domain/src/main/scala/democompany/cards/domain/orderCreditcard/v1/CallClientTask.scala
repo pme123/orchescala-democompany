@@ -3,6 +3,7 @@ package domain.orderCreditcard.v1
 
 import democompany.cards.domain.orderCreditcard.v1.schema.{CardAccount, CardHolder}
 import democompany.services.domain.clients.v1.schema.Client
+import democompany.cards.domain.orderCreditcard.v1.schema.*
 
 object CallClientTask extends CompanyBpmnUserTaskDsl:
 
@@ -22,7 +23,6 @@ object CallClientTask extends CompanyBpmnUserTaskDsl:
     given InOutCodec[In] = deriveInOutCodec
     lazy val example = In(
       client = Client.example,
-   //   approveComment = "Approved with no issues.",
       creditCardAccount = CardAccount.example,
       mainCardHolder = Some(CardHolder.example)
     )
@@ -43,7 +43,7 @@ object CallClientTask extends CompanyBpmnUserTaskDsl:
       approvedOnTelephone = true,
       approveOnTelephoneComment = "Approved on telephone. Everything could be clarified."
     )
-    lazy val exampleMinimal = example //.copy(..=None)
+    lazy val exampleMinimal = example
 
 
 

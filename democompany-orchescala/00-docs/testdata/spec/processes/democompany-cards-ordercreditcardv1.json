@@ -9,7 +9,7 @@
   "status": "changed",
   "description": "Demo Process to order a credit card.",
   "createdAt": "2026-12-11",
-  "updatedAt": "2026-12-11T15:51:40+01:00",
+  "updatedAt": "2026-12-11T16:25:40+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
@@ -439,7 +439,9 @@
           "name": "cards",
           "type": "t-212fbb5c79",
           "description": "The list of cards must have at least one _Card_.",
-          "example": "refineUnsafe(List(ModuleCard.example))"
+          "example": "refineUnsafe(List(ModuleCard.example))",
+          "collection": true,
+          "listConstraint": "MinLength[1]"
         }
       ]
     },

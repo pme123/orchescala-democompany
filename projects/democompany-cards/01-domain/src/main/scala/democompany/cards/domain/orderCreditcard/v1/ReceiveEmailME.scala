@@ -1,6 +1,8 @@
 package democompany.cards
 package domain.orderCreditcard.v1
 
+import democompany.cards.domain.orderCreditcard.v1.schema.*
+
 object ReceiveEmailME extends CompanyBpmnMessageEventDsl:
 
   val messageName   =

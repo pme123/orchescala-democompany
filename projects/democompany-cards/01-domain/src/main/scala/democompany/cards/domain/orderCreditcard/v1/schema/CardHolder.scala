@@ -2,9 +2,9 @@ package democompany.cards.domain.orderCreditcard.v1.schema
 
 
 case class CardHolder(
-  clientInformation: ClientInfo,
-  @description("The list of cards must have at least one _Card_.")
-  cards: Cards
+    clientInformation: ClientInfo,
+    @description("The list of cards must have at least one _Card_.")
+    cards: Seq[ModuleCard] :| MinLength[1]
 )
 object CardHolder:
   given ApiSchema[CardHolder] = deriveApiSchema
