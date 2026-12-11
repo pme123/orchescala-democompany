@@ -2,7 +2,7 @@
 // DO NOT ADJUST. This file is replaced by `./helperCompany.scala init`.
 
 //> using scala 3.10.1
-//> using dep io.github.pme123::orchescala-helper:0.7.0-SNAPSHOT
+//> using dep io.github.pme123::orchescala-helper:0.11.0
 
 import orchescala.helper.dev.DevCompanyHelper
 
