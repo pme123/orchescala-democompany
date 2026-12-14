@@ -9,7 +9,7 @@
   "status": "draft",
   "description": "",
   "createdAt": "2026-10-06",
-  "updatedAt": "2026-11-03T09:38:25+01:00",
+  "updatedAt": "2026-12-14T14:28:06+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
@@ -17,7 +17,8 @@
       "id": "StartProcessStartEvent",
       "kind": "start",
       "name": "Termin reserviert",
-      "status": "implemented"
+      "status": "implemented",
+      "asyncAfter": true
     },
     {
       "id": "InitProcessTask",
@@ -203,6 +204,11 @@
                           "code": "nach 1 Arbeitstag",
                           "interrupting": false,
                           "boundary": true,
+                          "timer": {
+                            "kind": "duration",
+                            "expression": "= timerConfirmReminder"
+                          },
+                          "boundaryId": "ConfirmReminderEvent",
                           "steps": [
                             {
                               "id": "SendReminderTask",
@@ -241,12 +247,7 @@
                               "name": "erinnert",
                               "status": "implemented"
                             }
-                          ],
-                          "timer": {
-                            "kind": "duration",
-                            "expression": "= timerConfirmReminder"
-                          },
-                          "boundaryId": "ConfirmReminderEvent"
+                          ]
                         }
                       ]
                     },

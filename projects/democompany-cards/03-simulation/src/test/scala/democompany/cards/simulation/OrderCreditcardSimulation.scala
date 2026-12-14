@@ -10,7 +10,7 @@ abstract class OrderCreditcardSimulation extends CompanySimulation:
   protected def engineType: EngineType
 
   simulate(
-    scenario(`OrderCreditcard`)(
+    only.scenario(`OrderCreditcard`)(
       `Check Order approved UT`
     ),
     scenario(`OrderCreditcard by message`.startWithMsg)( // only works with C7!

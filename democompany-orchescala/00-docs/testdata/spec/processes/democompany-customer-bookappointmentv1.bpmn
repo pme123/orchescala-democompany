@@ -17,7 +17,7 @@
       <bpmn:incoming>Flow_StartProcessStartEvent_InitProcessTask</bpmn:incoming>
       <bpmn:outgoing>Flow_InitProcessTask_SendVerificationEmailTask</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:boundaryEvent id="OutputmockedBoundaryEvent" name="output-mocked" cancelActivity="true" attachedToRef="InitProcessTask">
+    <bpmn:boundaryEvent id="OutputmockedBoundaryEvent" name="output-mocked" attachedToRef="InitProcessTask">
       <bpmn:extensionElements />
       <bpmn:outgoing>Flow_OutputmockedBoundaryEvent_OutputmockedEvent1</bpmn:outgoing>
       <bpmn:errorEventDefinition id="ErrorEventDefinition_output-mocked" errorRef="Error_output-mocked" />
@@ -74,7 +74,7 @@
       <bpmn:incoming>Flow_EmailVerifiedEvent_AssignCustomerTask</bpmn:incoming>
       <bpmn:outgoing>Flow_AssignCustomerTask_AppointmentRulesTask</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:businessRuleTask id="AppointmentRulesTask" name="Terminregeln" camunda:decisionRef="democompany-customer-bookAppointmentV1-AppointmentRules" camunda:resultVariable="rules" camunda:mapDecisionResult="singleResult">
+    <bpmn:businessRuleTask id="AppointmentRulesTask" name="Terminregeln" camunda:resultVariable="rules" camunda:decisionRef="democompany-customer-bookAppointmentV1-AppointmentRules" camunda:mapDecisionResult="singleResult">
       <bpmn:extensionElements />
       <bpmn:incoming>Flow_AssignCustomerTask_AppointmentRulesTask</bpmn:incoming>
       <bpmn:outgoing>Flow_AppointmentRulesTask_ConfirmationRequiredGateway</bpmn:outgoing>
@@ -85,17 +85,6 @@
       <bpmn:outgoing>ConfirmationFlow</bpmn:outgoing>
       <bpmn:outgoing>NoConfirmationFlow</bpmn:outgoing>
     </bpmn:exclusiveGateway>
-    <bpmn:serviceTask id="NotifyAdvisorTask" name="Berater benachrichtigen" camunda:type="external" camunda:topic="democompany-services-smtpV1-SendMail">
-      <bpmn:extensionElements>
-        <camunda:inputOutput>
-          <camunda:inputParameter name="to">#{advisorEmail}</camunda:inputParameter>
-          <camunda:inputParameter name="subject">Neue Terminanfrage</camunda:inputParameter>
-          <camunda:inputParameter name="body">Neue Terminanfrage von #{customerName}: #{appointmentText}\n\nBitte bestätigen oder ablehnen:\n#{confirmLink}</camunda:inputParameter>
-        </camunda:inputOutput>
-      </bpmn:extensionElements>
-      <bpmn:incoming>ConfirmationFlow</bpmn:incoming>
-      <bpmn:outgoing>Flow_NotifyAdvisorTask_ConfirmAppointmentTask</bpmn:outgoing>
-    </bpmn:serviceTask>
     <bpmn:userTask id="ConfirmAppointmentTask" name="Termin bestätigen" camunda:candidateGroups="kundenberater">
       <bpmn:extensionElements />
       <bpmn:incoming>Flow_NotifyAdvisorTask_ConfirmAppointmentTask</bpmn:incoming>
@@ -215,6 +204,17 @@
     <bpmn:sequenceFlow id="Flow_BookReservationTask_SendInvitationTask" sourceRef="BookReservationTask" targetRef="SendInvitationTask" />
     <bpmn:sequenceFlow id="Flow_SendInvitationTask_SucceededEndEvent" sourceRef="SendInvitationTask" targetRef="SucceededEndEvent" />
     <bpmn:sequenceFlow id="Flow_OutputmockedEvent_OutputmockedEndEvent" sourceRef="OutputmockedEvent" targetRef="OutputmockedEndEvent" />
+    <bpmn:serviceTask id="NotifyAdvisorTask" name="Berater benachrichtigen" camunda:type="external" camunda:topic="democompany-services-smtpV1-SendMail">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="to">#{advisorEmail}</camunda:inputParameter>
+          <camunda:inputParameter name="subject">Neue Terminanfrage</camunda:inputParameter>
+          <camunda:inputParameter name="body">Neue Terminanfrage von #{customerName}: #{appointmentText}\n\nBitte bestätigen oder ablehnen:\n#{confirmLink}</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>ConfirmationFlow</bpmn:incoming>
+      <bpmn:outgoing>Flow_NotifyAdvisorTask_ConfirmAppointmentTask</bpmn:outgoing>
+    </bpmn:serviceTask>
   </bpmn:process>
   <bpmn:message id="Message_emailVerified" name="democompany-customer-bookAppointmentV1-emailVerified" />
   <bpmn:error id="Error_validation-failed" name="validation-failed" errorCode="validation-failed" camunda:errorMessage="${validationErrors.toString()}" />
@@ -232,12 +232,6 @@
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="InitProcessTask_di" bpmnElement="InitProcessTask" color:background-color="#D5D5D5">
         <dc:Bounds x="360" y="120" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="OutputmockedBoundaryEvent_di" bpmnElement="OutputmockedBoundaryEvent" color:background-color="#D5D5D5">
-        <dc:Bounds x="430" y="182" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="400" y="222" width="96" height="27" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="OutputmockedEvent1_di" bpmnElement="OutputmockedEvent1" color:background-color="#D5D5D5">
         <dc:Bounds x="552" y="272" width="36" height="36" />
@@ -281,20 +275,11 @@
       <bpmndi:BPMNShape id="ConfirmationRequiredGateway_di" bpmnElement="ConfirmationRequiredGateway" isMarkerVisible="true">
         <dc:Bounds x="1345" y="135" width="50" height="50" />
         <bpmndi:BPMNLabel>
-          <dc:Bounds x="1315" y="189" width="110" height="27" />
+          <dc:Bounds x="1315" y="111" width="110" height="14" />
         </bpmndi:BPMNLabel>
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="NotifyAdvisorTask_di" bpmnElement="NotifyAdvisorTask" color:background-color="#ffffcc">
-        <dc:Bounds x="1480" y="302" width="100" height="80" />
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="ConfirmAppointmentTask_di" bpmnElement="ConfirmAppointmentTask">
         <dc:Bounds x="1640" y="302" width="100" height="80" />
-      </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="ConfirmReminderEvent_di" bpmnElement="ConfirmReminderEvent">
-        <dc:Bounds x="1710" y="364" width="36" height="36" />
-        <bpmndi:BPMNLabel>
-          <dc:Bounds x="1680" y="404" width="96" height="27" />
-        </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
       <bpmndi:BPMNShape id="SendReminderTask_di" bpmnElement="SendReminderTask" color:background-color="#ffffcc">
         <dc:Bounds x="1800" y="458" width="100" height="80" />
@@ -350,6 +335,21 @@
           <dc:Bounds x="2282" y="520" width="96" height="27" />
         </bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="NotifyAdvisorTask_di" bpmnElement="NotifyAdvisorTask" color:background-color="#ffffcc">
+        <dc:Bounds x="1430" y="302" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ConfirmReminderEvent_di" bpmnElement="ConfirmReminderEvent">
+        <dc:Bounds x="1710" y="364" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1680" y="404" width="96" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="OutputmockedBoundaryEvent_di" bpmnElement="OutputmockedBoundaryEvent" color:background-color="#D5D5D5">
+        <dc:Bounds x="430" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="400" y="222" width="96" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Flow_OutputmockedBoundaryEvent_OutputmockedEvent1_di" bpmnElement="Flow_OutputmockedBoundaryEvent_OutputmockedEvent1">
         <di:waypoint x="448" y="218" />
         <di:waypoint x="448" y="290" />
@@ -399,14 +399,17 @@
       <bpmndi:BPMNEdge id="ConfirmationFlow_di" bpmnElement="ConfirmationFlow">
         <di:waypoint x="1370" y="185" />
         <di:waypoint x="1370" y="342" />
-        <di:waypoint x="1480" y="342" />
+        <di:waypoint x="1430" y="342" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1381" y="254" width="9" height="14" />
+        </bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="NoConfirmationFlow_di" bpmnElement="NoConfirmationFlow">
         <di:waypoint x="1395" y="160" />
         <di:waypoint x="1985" y="160" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_NotifyAdvisorTask_ConfirmAppointmentTask_di" bpmnElement="Flow_NotifyAdvisorTask_ConfirmAppointmentTask">
-        <di:waypoint x="1580" y="342" />
+        <di:waypoint x="1530" y="342" />
         <di:waypoint x="1640" y="342" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_ConfirmAppointmentTask_AcceptedGateway_di" bpmnElement="Flow_ConfirmAppointmentTask_AcceptedGateway">
