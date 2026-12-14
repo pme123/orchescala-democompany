@@ -9,7 +9,7 @@
   "status": "draft",
   "description": "Demo Process to order a credit card.",
   "createdAt": "2026-12-11",
-  "updatedAt": "2026-12-14T08:41:17+01:00",
+  "updatedAt": "2026-12-14T09:32:10+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
@@ -307,14 +307,14 @@
               "name": "Eval Response",
               "status": "implemented",
               "topic": "democompany-cards-orderCreditcardV1-EvalResponse",
-              "manualOutMapping": false,
-              "inVariant": "Email",
               "inputs": [
                 {
                   "name": "emailBody",
                   "expression": "= emailBody"
                 }
-              ]
+              ],
+              "manualOutMapping": false,
+              "inVariant": "Email"
             },
             {
               "id": "Gateway_1rlu19i",
@@ -380,6 +380,7 @@
       },
       "minimalKeeps": [
         "clientId",
+        "email",
         "inConfig"
       ],
       "root": true,
@@ -393,7 +394,8 @@
         {
           "id": "f-117d3a192f",
           "name": "email",
-          "type": "String"
+          "type": "String",
+          "example": "\"peter@muster.xy\""
         },
         {
           "id": "f-3e973e0fe2",
@@ -774,7 +776,7 @@
       "id": "t-9d67aa2b9f",
       "name": "ReceiveEmailME.In",
       "kind": "case",
-      "status": "draft",
+      "status": "changed",
       "domainId": "democompany.cards.domain.orderCreditcard.v1.ReceiveEmailME.In",
       "minimalKeeps": [
         "sender",
@@ -967,7 +969,7 @@
       "name": "ReceiveEmailME",
       "key": "democompany-cards-orderCreditcardV1.ReceiveEmail",
       "descr": "Mail Service calls us after response is received.",
-      "status": "draft",
+      "status": "changed",
       "inTypeId": "t-9d67aa2b9f"
     },
     {
