@@ -17,14 +17,13 @@
       <bpmn:incoming>Flow_1tnbvod</bpmn:incoming>
       <bpmn:linkEventDefinition id="LinkEventDefinition_147ix62" name="output-mocked" />
     </bpmn:intermediateThrowEvent>
-    <bpmn:serviceTask id="GetClientTask" name="Get Client" camunda:modelerTemplate="democompany-services-clientsV1-GetClientsClientId" camunda:modelerTemplateVersion="0" camunda:type="external" camunda:topic="democompany-services-clientsV1-GetClientsClientId">
+    <bpmn:serviceTask id="GetClientTask" name="Get Client" camunda:modelerTemplate="democompany-services-clientsV1-GetClientsClientId" camunda:modelerTemplateVersion="0" camunda:type="external" camunda:topic="z9nai-finnovaNeoIs-clientMasterV1.GetClientClientKey">
       <bpmn:extensionElements>
         <camunda:inputOutput>
-          <camunda:inputParameter name="clientId">#{clientId}</camunda:inputParameter>
-          <camunda:inputParameter name="outputVariables">client, email</camunda:inputParameter>
-          <camunda:inputParameter name="outputServiceMock">${execution.getVariable("getClientMock")}</camunda:inputParameter>
-          <camunda:inputParameter name="handledErrors">404</camunda:inputParameter>
-          <camunda:outputParameter name="readyToCheckOrder">${true}</camunda:outputParameter>
+          <camunda:inputParameter name="clientKey">${"".concat(clientId)}</camunda:inputParameter>
+          <camunda:inputParameter name="_manualOutMapping">#{true}</camunda:inputParameter>
+          <camunda:inputParameter name="_outputVariables">client</camunda:inputParameter>
+          <camunda:outputParameter name="client">${client}</camunda:outputParameter>
         </camunda:inputOutput>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_151h2k5</bpmn:incoming>
@@ -85,6 +84,7 @@
       <bpmn:outgoing>Flow_0hupf9b</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="Activity_1pu4c0k" name="Eval Response" camunda:type="external" camunda:topic="democompany-cards-orderCreditcardV1-EvalResponse">
+      <bpmn:extensionElements />
       <bpmn:incoming>Flow_0jjk146</bpmn:incoming>
       <bpmn:outgoing>Flow_06p7rqj</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -151,7 +151,7 @@
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="YesSequenceFlow1" name="yes" sourceRef="HasEmailGateway" targetRef="SendEmailTask" />
     <bpmn:sequenceFlow id="NoSequenceFlow1" name="no" sourceRef="HasEmailGateway" targetRef="CallClientTask">
-      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${email == null}</bpmn:conditionExpression>
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${execution.getVariable("email") == null}</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="Flow_05cmhsv" sourceRef="SendEmailTask" targetRef="Gateway_1gtwzio" />
     <bpmn:sequenceFlow id="Flow_100et5x" sourceRef="Gateway_1gtwzio" targetRef="Event_1cvluvz" />

@@ -9,7 +9,7 @@
   "status": "draft",
   "description": "If you want to persist a general Finnova Client (customer), you can use this worker - that takes care to call the correct services.",
   "createdAt": "2026-11-11T07:13:49+01:00",
-  "updatedAt": "2026-12-11T14:19:08+01:00",
+  "updatedAt": "2026-12-14T06:38:30+01:00",
   "variables": [],
   "steps": [
     {
@@ -520,7 +520,8 @@
                           "disabled": true
                         }
                       ],
-                      "outputs": []
+                      "outputs": [],
+                      "description": ""
                     }
                   ]
                 },

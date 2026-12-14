@@ -6,10 +6,10 @@
   "processId": "democompany-cards-orderCreditcardV1",
   "project": "democompany-cards",
   "engine": "c7",
-  "status": "changed",
+  "status": "draft",
   "description": "Demo Process to order a credit card.",
   "createdAt": "2026-12-11",
-  "updatedAt": "2026-12-11T16:31:42+01:00",
+  "updatedAt": "2026-12-14T08:41:17+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
@@ -77,7 +77,7 @@
       "inputs": [
         {
           "name": "clientKey",
-          "expression": "= string(clientId)"
+          "expression": "= \"\" + string(clientId)"
         },
         {
           "name": "readFromFcs",
@@ -92,7 +92,10 @@
           "expression": "= client"
         }
       ],
-      "manualOutMapping": false,
+      "outputVariables": [
+        "client"
+      ],
+      "manualOutMapping": true,
       "errors": [
         {
           "code": "error get client",
@@ -248,10 +251,16 @@
                               "id": "Event_1cvluvz",
                               "kind": "event",
                               "name": "Receive Email",
-                              "status": "implemented",
+                              "status": "draft",
                               "eventKind": "message",
                               "eventDirection": "catch",
-                              "messageName": "democompany-cards-orderCreditcardV1.ReceiveEmail"
+                              "messageName": "democompany-cards-orderCreditcardV1.ReceiveEmail",
+                              "outputs": [
+                                {
+                                  "name": "emailBody",
+                                  "expression": "= body"
+                                }
+                              ]
                             }
                           ]
                         },
@@ -298,7 +307,14 @@
               "name": "Eval Response",
               "status": "implemented",
               "topic": "democompany-cards-orderCreditcardV1-EvalResponse",
-              "manualOutMapping": false
+              "manualOutMapping": false,
+              "inVariant": "Email",
+              "inputs": [
+                {
+                  "name": "emailBody",
+                  "expression": "= emailBody"
+                }
+              ]
             },
             {
               "id": "Gateway_1rlu19i",
@@ -354,7 +370,7 @@
       "id": "t-533cd67384",
       "name": "In",
       "kind": "case",
-      "status": "implemented",
+      "status": "changed",
       "classClause": "extends WithConfig[InConfig]",
       "classBody": "lazy val defaultConfig = InConfig()",
       "domainId": "democompany.cards.domain.orderCreditcard.v1.OrderCreditcard.In",
@@ -373,6 +389,11 @@
           "name": "clientId",
           "type": "Long",
           "example": "1000"
+        },
+        {
+          "id": "f-117d3a192f",
+          "name": "email",
+          "type": "String"
         },
         {
           "id": "f-3e973e0fe2",
@@ -404,16 +425,14 @@
           "id": "f-28664fbf1f",
           "name": "clientId",
           "type": "Long",
-          "example": "defaultClientId",
-          "exampleImports": []
+          "example": "defaultClientId"
         },
         {
           "id": "f-a1fe5afaba",
           "name": "accountId",
           "type": "Long",
           "optional": true,
-          "example": "defaultAccountId",
-          "exampleImports": []
+          "example": "defaultAccountId"
         }
       ]
     },
@@ -464,8 +483,7 @@
           "id": "f-180dc77b56",
           "name": "clientId",
           "type": "Long",
-          "example": "defaultClientId",
-          "exampleImports": []
+          "example": "defaultClientId"
         },
         {
           "id": "f-78c881ee86",
@@ -756,7 +774,7 @@
       "id": "t-9d67aa2b9f",
       "name": "ReceiveEmailME.In",
       "kind": "case",
-      "status": "implemented",
+      "status": "draft",
       "domainId": "democompany.cards.domain.orderCreditcard.v1.ReceiveEmailME.In",
       "minimalKeeps": [
         "sender",
@@ -949,7 +967,7 @@
       "name": "ReceiveEmailME",
       "key": "democompany-cards-orderCreditcardV1.ReceiveEmail",
       "descr": "Mail Service calls us after response is received.",
-      "status": "implemented",
+      "status": "draft",
       "inTypeId": "t-9d67aa2b9f"
     },
     {

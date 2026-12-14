@@ -6,7 +6,7 @@ import sbtbuildinfo.BuildInfoPlugin.autoImport.{BuildInfoKey, buildInfoKeys, bui
 object Settings {
 
   val scalaV       = "3.10.1"
-  val orchescalaV  = "0.11.0"
+  val orchescalaV  = "0.12.0-SNAPSHOT"
   val camundaV     = "7.24.0" // only as info
   val mUnitVersion = "1.2.4"
   val zioVersion = "2.1.24"
