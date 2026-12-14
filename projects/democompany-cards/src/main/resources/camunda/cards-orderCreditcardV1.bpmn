@@ -24,6 +24,7 @@
           <camunda:inputParameter name="_manualOutMapping">#{true}</camunda:inputParameter>
           <camunda:inputParameter name="_outputVariables">client</camunda:inputParameter>
           <camunda:outputParameter name="client">${client}</camunda:outputParameter>
+          <camunda:outputParameter name="okidoki">hallo</camunda:outputParameter>
         </camunda:inputOutput>
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_151h2k5</bpmn:incoming>

@@ -9,7 +9,7 @@
   "status": "draft",
   "description": "Demo Process to order a credit card.",
   "createdAt": "2026-12-11",
-  "updatedAt": "2026-12-14T09:32:10+01:00",
+  "updatedAt": "2026-12-14T10:49:24+01:00",
   "variables": [],
   "timeToLive": "5",
   "steps": [
@@ -90,6 +90,10 @@
         {
           "name": "client",
           "expression": "= client"
+        },
+        {
+          "name": "okidoki",
+          "expression": "hallo"
         }
       ],
       "outputVariables": [
