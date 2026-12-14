@@ -62,6 +62,11 @@
       <bpmn:outgoing>Flow_0k28ktg</bpmn:outgoing>
     </bpmn:eventBasedGateway>
     <bpmn:intermediateCatchEvent id="Event_1cvluvz" name="Receive Email">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:outputParameter name="emailBody">${body}</camunda:outputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_100et5x</bpmn:incoming>
       <bpmn:outgoing>Flow_10rju9z</bpmn:outgoing>
       <bpmn:messageEventDefinition id="MessageEventDefinition_13taqam" messageRef="Message_1clo8gd" />
@@ -84,7 +89,11 @@
       <bpmn:outgoing>Flow_0hupf9b</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="Activity_1pu4c0k" name="Eval Response" camunda:type="external" camunda:topic="democompany-cards-orderCreditcardV1-EvalResponse">
-      <bpmn:extensionElements />
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="emailBody">${emailBody}</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
       <bpmn:incoming>Flow_0jjk146</bpmn:incoming>
       <bpmn:outgoing>Flow_06p7rqj</bpmn:outgoing>
     </bpmn:serviceTask>

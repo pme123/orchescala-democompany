@@ -12,6 +12,7 @@ object OrderCreditcard extends CompanyBpmnProcessDsl:
 
   case class In(
       clientId: Long,
+      email: String,
       creditCardAccount: CardAccount,
       mainCardHolder: Option[CardHolder],
       inConfig: Option[InConfig] = None
@@ -23,6 +24,7 @@ object OrderCreditcard extends CompanyBpmnProcessDsl:
     given InOutCodec[In] = deriveInOutCodec
     lazy val example = In(
       clientId = 1000,
+      email = "peter@muster.xy",
       creditCardAccount = CardAccount.example,
       mainCardHolder = Some(CardHolder.example)
     )

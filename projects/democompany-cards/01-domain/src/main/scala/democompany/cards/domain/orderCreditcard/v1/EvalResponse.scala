@@ -36,7 +36,7 @@ object EvalResponse extends CompanyBpmnCustomTaskDsl:
     object None:
       given InOutCodec[In.None] = deriveInOutCodec
       lazy val example: In.None = In.None()
-      lazy val exampleMinimal   = example // .copy(..=None)
+      lazy val exampleMinimal = example
     object Email:
       given InOutCodec[In.Email] = deriveInOutCodec
       lazy val example: In.Email = In.Email(
@@ -55,7 +55,7 @@ object EvalResponse extends CompanyBpmnCustomTaskDsl:
     end Telephone
 
     lazy val example: In = In.None.example
-    lazy val exampleMinimal: In = In.None.example
+    lazy val exampleMinimal: In = In.None.exampleMinimal
   end In
 
   case class Out(
