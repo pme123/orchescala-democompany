@@ -13,3 +13,7 @@ projects/democompany-customer/03-worker/src/main/resources/ui/
 
 # macOS
 .DS_Store
+
+# Orch Spec: the change log (Verlauf) next to each spec - local only, it names who was signed in
+*.audit.jsonl
+*.audit-*.jsonl

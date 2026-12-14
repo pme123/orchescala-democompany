@@ -30,7 +30,7 @@
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="GetClientsClientIdTask" name="Get Clients Client Id" zeebe:modelerTemplate="democompany-services-clientsV1-GetClientsClientId" zeebe:modelerTemplateVersion="0">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="democompany-services-clientsV1-GetClientsClientId" retries="0" />
+        <zeebe:taskDefinition type="democompany-services-clientsV1-GetClientsClientId" />
         <zeebe:ioMapping>
           <zeebe:input target="InputVariable_30khk66" />
           <zeebe:input source="=clientId" target="clientId" />
@@ -60,7 +60,7 @@
     </bpmn:exclusiveGateway>
     <bpmn:serviceTask id="SendEmailTask" name="Send Email" zeebe:modelerTemplate="democompany-services-mailsV1-SendEmail" zeebe:modelerTemplateVersion="0">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="democompany-services-mailsV1-SendEmail" retries="0" />
+        <zeebe:taskDefinition type="democompany-services-mailsV1-SendEmail" />
         <zeebe:ioMapping>
           <zeebe:input source="=&#34;Missing Information for ordering creditcard.&#34;" target="subject" />
           <zeebe:input source="=&#34;Dear &#34; + client.salutation + &#34;\\n\\n&#34; + &#34;Regards Demo Company&#34;" target="body" />
@@ -109,7 +109,7 @@
     </bpmn:intermediateCatchEvent>
     <bpmn:serviceTask id="EvalResponseTask" name="Eval Response">
       <bpmn:extensionElements>
-        <zeebe:taskDefinition type="democompany-cards-orderCreditcardV1-EvalResponse" retries="0" />
+        <zeebe:taskDefinition type="democompany-cards-orderCreditcardV1-EvalResponse" />
       </bpmn:extensionElements>
       <bpmn:incoming>Flow_1d8pt6p</bpmn:incoming>
       <bpmn:outgoing>Flow_1rdazoa</bpmn:outgoing>
@@ -203,7 +203,7 @@
     <bpmn:startEvent id="StartStartEvent" name="start">
       <bpmn:extensionElements>
         <zeebe:executionListeners>
-          <zeebe:executionListener eventType="end" retries="0" type="democompany-cards-orderCreditcardV1" />
+          <zeebe:executionListener eventType="end" type="democompany-cards-orderCreditcardV1" />
         </zeebe:executionListeners>
       </bpmn:extensionElements>
       <bpmn:outgoing>Flow_1gt1qt5</bpmn:outgoing>
